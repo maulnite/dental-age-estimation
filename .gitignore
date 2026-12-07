@@ -5,6 +5,7 @@
 *.pem
 *.key
 .netrc
+/.secrets/
 
 # Original Kaggle notebooks contain embedded radiographs and outputs.
 /reference-notebook/
@@ -33,4 +34,3 @@ build/
 dist/
 .coverage
 .DS_Store
-

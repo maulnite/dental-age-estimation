@@ -1,0 +1,137 @@
+# Server operating guide
+
+Run commands from the repository root. Use `.venv/bin/python`, not an
+unqualified `python`: the shell's active `orie` environment does not contain its
+own Python executable on this server, so it resolves to `/opt/conda/bin/python`.
+
+The project venv reuses the existing PyTorch CUDA 11.6 installation through
+`--system-site-packages`. Additional tools were installed only inside `.venv`;
+shared packages were not changed. This is a server-compatible bootstrap, not
+a portable container image. `requirements/server.txt` captures the relevant
+tested versions for a later clean environment.
+
+## Credentials
+
+```bash
+hf-orie auth whoami
+.venv/bin/python scripts/login_wandb.py
+```
+
+The W&B helper prompts with hidden input and validates the account through the
+API. It creates `.secrets/wandb-api-key` with mode 0600; `.secrets/` is ignored
+by Git. It does not update `~/.netrc` or replace the shared server's W&B account.
+Never paste keys into commits, YAML, or chat. Training defaults to the project
+credential; an explicitly supplied `WANDB_API_KEY` can also be used.
+
+Hugging Face uses the `hf-orie` profile. On intake, the supplied dataset URL
+returned 404 with the current fine-grained token. A 404 cannot distinguish
+missing repositories from insufficient private-repo permissions. Verify the
+token's read permission for the dataset in the HF web account, then retry:
+
+```bash
+.venv/bin/python scripts/fetch_hf.py
+```
+
+The fetch helper resolves `main` to a commit SHA and downloads through
+`hf-orie --revision <sha>`. It only records a successful download. To use the
+HF source, set `data_root: data/raw/hf` and
+`source_record: data/raw/hf/source.json` in a new data config; prepare into a
+new output directory. Do not overwrite frozen manifests. Confirm metadata and
+ordered image digests match before calling it equivalent to the Kaggle source.
+
+## Dataset fallback used for initial validation
+
+```bash
+kaggle-orie datasets download orieabyanmaulana/dental-riset -p data/downloads -q
+.venv/bin/python scripts/extract_kaggle.py
+```
+
+The extraction helper retains only the combined images/metadata and records
+the downloaded ZIP's SHA-256. The CLI downloads the currently available Kaggle
+version; the ZIP hash identifies the exact retrieved bytes. Keep that archive
+until an independently retrievable, pinned source is confirmed.
+
+## Data preparation
+
+```bash
+.venv/bin/python -m dental_age.cli prepare \
+  --config configs/data.yaml \
+  --output data/processed/legacy-v1
+```
+
+Preparation hashes and decodes every raw image, validates the notebook data
+contract, reconstructs the two historical split protocols, and saves a
+development-only training manifest. It refuses to overwrite an existing output
+directory. A mismatch stops the command; inspect the source and dependency
+versions instead of changing expected counts to make it pass.
+
+W&B starts before data preparation. When deliberately working without an
+authenticated research account, `--tracking-mode offline` creates an explicit
+local W&B run. It does not claim cloud tracking or use the shared account.
+After login, sync it with the project-aware helper:
+
+```bash
+.venv/bin/python scripts/sync_wandb.py \
+  runs/data-audit/wandb/offline-run-<timestamp>-<id>
+```
+
+## First training milestone
+
+```bash
+# Bounded GPU validation: 2 train + 2 validation batches, one epoch.
+.venv/bin/python -m dental_age.cli train --smoke
+
+# Scientific development baseline: up to 20 epochs, patience 5.
+.venv/bin/python -m dental_age.cli train --config configs/baseline.yaml --fold 0
+```
+
+The verified training implementation currently covers the Notebook 01
+torchvision model recipe on the **07B development split**, with a clear
+deviation recorded in the config. It does not yet implement the complete
+historical ablation/dual-view/stacking suite. Those notebooks remain reference
+code; follow the staged reproduction order in `research-map.md`.
+
+The baseline loads only `development.csv`, verifies its frozen digest and
+current image hashes, and rejects holdout rows or group leakage. Models select
+by validation MAE. It records an early-stopping validation estimate, not a
+final test score and not a complete five-fold OOF result.
+
+On this shared A100, the default allocator cap is 20% of device memory and the
+CPU thread cap is 4. Other GPU processes are preserved. A smoke run uses batch
+size 2; normal baseline batch size is 16. Configuration changes need a new run.
+
+Each unique run directory holds config, environment/Git provenance, history,
+dummy baseline, best/last full-state checkpoints, validation predictions,
+subgroup metrics, checksums, and a completion record. Best checkpoints are
+logged to W&B as improvements occur; the final versioned bundle backs up best
+and last checkpoints plus numeric predictions. No radiographs are uploaded.
+The saved optimizer/scaler/RNG states support future recovery tooling; the CLI
+does **not yet expose automatic training resumption**.
+
+Smoke runs are marked `scope=smoke-only` in all provenance and W&B records.
+Their metrics are pipeline checks, not scientific results.
+
+## Validation and commits
+
+```bash
+.venv/bin/python -m pytest -q
+.venv/bin/python -m compileall -q src scripts
+git status --short
+git add <source-config-doc-files>
+git commit -m '<meaningful milestone>'
+git -c 'credential.helper=!gh-orie auth git-credential' push
+```
+
+Commit scientific code before expensive training. Record the run URL, Git SHA,
+config, split digest, metrics, and deviations in `experiment-ledger.md` after
+each milestone. Avoid storing individual images/ages/predictions in Git.
+
+The GitHub Actions definition is supplied as a template in `ci/`; it is not
+active because the current GitHub OAuth token lacks the `workflow` scope.
+Local checks do not depend on that permission.
+
+## Documentation references
+
+- [W&B initialization](https://docs.wandb.ai/models/ref/python/functions/init)
+- [W&B artifact versioning](https://docs.wandb.ai/models/artifacts)
+- [HF download and revision pinning](https://huggingface.co/docs/huggingface_hub/v0.36.0/en/guides/download)

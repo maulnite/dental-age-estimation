@@ -9,7 +9,7 @@ FKG Universitas Brawijaya × International Islamic University Malaysia
 ![Evaluation](https://img.shields.io/badge/evaluation-group_aware_OOF-4477AA)
 [![W&B](https://img.shields.io/badge/tracking-Weights_%26_Biases-F5C542)](https://wandb.ai/rizalespeub-brawijaya-university/orie-dental-age-estimation)
 
-**[Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Experiment ledger](docs/experiment-ledger.md) · [Notebook archive](notebooks/)**
+**[Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Run guide](docs/operations.md) · [Experiment ledger](docs/experiment-ledger.md)**
 
 </div>
 
@@ -68,10 +68,30 @@ Model artifacts provide a remote backup. Raw radiographs stay on the server.
 
 ## Start here
 
-The first milestone establishes data provenance and a bounded development
-baseline. Exact commands and server validation results are added as the
-pipeline is verified. Follow the [experiment ledger](docs/experiment-ledger.md)
-for the actual state of reproduction.
+The first milestone implements verified data preparation and a checkpointed
+torchvision development baseline. The remaining historical experiment suite is
+mapped in the research plan and is not yet ported to the server CLI.
+
+```bash
+# Use the prepared project environment on this server.
+.venv/bin/python scripts/login_wandb.py
+.venv/bin/python -m pytest -q
+.venv/bin/python -m dental_age.cli train --smoke
+.venv/bin/python -m dental_age.cli train --config configs/baseline.yaml --fold 0
+```
+
+For a fresh dataset, source access, immutable download provenance, and manifest
+preparation, follow the [run guide](docs/operations.md). The current HF profile
+returns 404 for the supplied dataset; the initial audit uses the original
+notebooks' Kaggle source and records this deviation explicitly.
+
+| Server milestone | State |
+| :-- | :-- |
+| 21 notebook references + original SHA-256 provenance | Archived; original files preserved |
+| Raw file hashes and image decoding | 2,123 / 2,123 verified |
+| CLEAN V3 and grouped development split | 2,015 images; 1,727 development; leakage 0 |
+| Cloud W&B access | Research-account login pending; shared server account unused |
+| Scientific baseline / full reproduction | Pending authenticated run; see ledger |
 
 This is research software. Dataset access and redistribution follow the
 source institutions' permissions; no dataset or license grant is bundled here.

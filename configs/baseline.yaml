@@ -1,0 +1,42 @@
+name: baseline-efficientnet-development
+reference: 01-strong-baseline-age-regression
+deviation: "Notebook 01 model recipe on 07B development folds; not an exact historical score reproduction."
+seed: 20260903
+data:
+  prepared_dir: data/processed/legacy-v1
+  manifest: development.csv
+validation_fold: 0
+model:
+  library: torchvision
+  name: efficientnet_b0
+  pretrained: true
+image:
+  height: 256
+  width: 512
+  augmentation: baseline
+training:
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  num_workers: 2
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  min_lr: 0.000001
+  huber_delta: 5.0
+  clip_grad_norm: 5.0
+  lds_sampling: false
+  selection: mae
+  amp: true
+  deterministic: true
+  device: cuda
+  cpu_threads: 4
+  gpu_memory_fraction: 0.20
+tracking:
+  entity: rizalespeub-brawijaya-university
+  project: orie-dental-age-estimation
+  base_url: https://api.wandb.ai
+  group: server-01-development-baseline
+  mode: online
+  upload_checkpoints: true
+  upload_predictions: true
+

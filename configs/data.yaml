@@ -1,0 +1,75 @@
+data_root: data/raw/kaggle/fkg-ub-iium-panoramic-full
+source_record: data/source-info/source.json
+preferred_hf_repo: dental-research-filkom/fkg-ub-iium-panoramic-full
+minimum_age: 3.0
+exclude_ids:
+- iium_000317
+- iium_000415
+- iium_000935
+- iium_000954
+- iium_001093
+- iium_001290
+- iium_001458
+- iium_001462
+- iium_001644
+near_duplicate_pairs:
+- - fkg_ub_000061
+  - fkg_ub_000185
+- - fkg_ub_000102
+  - fkg_ub_000206
+- - iium_000068
+  - iium_000164
+- - iium_000138
+  - iium_000605
+- - iium_000142
+  - iium_000516
+- - iium_000160
+  - iium_000798
+- - iium_000180
+  - iium_000225
+- - iium_000232
+  - iium_000233
+- - iium_000280
+  - iium_001368
+- - iium_000280
+  - iium_001604
+- - iium_000437
+  - iium_000751
+- - iium_000455
+  - iium_001564
+- - iium_000481
+  - iium_001435
+- - iium_000512
+  - iium_000626
+- - iium_000538
+  - iium_001267
+- - iium_000567
+  - iium_001645
+- - iium_000609
+  - iium_000709
+- - iium_000654
+  - iium_000675
+- - iium_000675
+  - iium_000835
+- - iium_000709
+  - iium_000798
+- - iium_000738
+  - iium_001386
+- - iium_000989
+  - iium_000990
+- - iium_001074
+  - iium_001284
+- - iium_001368
+  - iium_001604
+expected:
+  raw: 2123
+  clean_v2: 2024
+  clean_v3: 2015
+  development: 1727
+  holdout: 288
+tracking:
+  entity: rizalespeub-brawijaya-university
+  project: orie-dental-age-estimation
+  base_url: https://api.wandb.ai
+  group: server-00-data-audit
+  mode: online

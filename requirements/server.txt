@@ -1,0 +1,16 @@
+# Relevant tested server environment, Python 3.10 / Linux x86_64.
+# Install in a NEW isolated environment, never into the shared server Python.
+--extra-index-url https://download.pytorch.org/whl/cu116
+torch==1.13.1+cu116
+torchvision==0.14.1+cu116
+numpy==1.24.1
+scipy==1.10.0
+pandas==1.5.3
+scikit-learn==1.2.1
+Pillow==9.4.0
+PyYAML==6.0.3
+timm==1.0.30
+huggingface-hub==0.36.2
+wandb==0.23.1
+pytest==8.4.2
+

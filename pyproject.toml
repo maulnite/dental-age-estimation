@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dental-age-research"
+version = "0.1.0"
+description = "Traceable dental age estimation research on FKG UB × IIUM panoramas"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<2", "pandas>=1.5,<2", "scikit-learn==1.2.1",
+  "Pillow>=9.4", "PyYAML>=6", "torch>=1.13", "torchvision>=0.14",
+  "timm==1.0.30", "wandb==0.23.1", "huggingface-hub>=0.34,<1",
+]
+
+[project.scripts]
+dental-age = "dental_age.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

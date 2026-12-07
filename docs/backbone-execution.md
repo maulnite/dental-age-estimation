@@ -18,6 +18,18 @@ technical checks and do not enter the study tables. The
 [baseline reuse audit](../configs/backbone-baseline-reuse.json) covers all five
 completed folds and their restored bundles.
 
+Execution revision 2 fixes CSV precision for frozen probes. The first launch
+stopped after its completed EfficientNet probe: pandas' float32 CSV formatting
+changed read-back tail metrics by about 0.0000002 years, which correctly
+failed the strict numerical guard. The original execution specification,
+local attempt, and cloud bundle `629ccd82` are preserved. The revised spec
+pins that bundle, feature-cache SHA and fitted Ridge pipeline; recovery
+recomputes the exact original predictions without fitting or GPU work, writes
+full-precision CSV, and publishes a new bundle with original-artifact lineage.
+Future probes use the same checked CSV round-trip. All 56 tests pass after
+this correction. No backbone, preprocessing, loss, optimizer, split, seed or
+GPU computation changed; the passed GPU preflight remains applicable.
+
 ## Launch and inspect
 
 Run from this project root using its existing `.venv`:

@@ -11,9 +11,23 @@ import yaml
 
 from dental_age.backbones import REGISTRY, DIAGNOSTIC_MODELS, StandardizedHead, StandardizedHuber
 from dental_age.backbone_study import jobs, verify_study, checked_payload
-from dental_age.backbone_probes import fit_probe
+from dental_age.backbone_probes import fit_probe, persist_probe_predictions
 from dental_age.backbone_reporting import paired_group_bootstrap
 from dental_age.provenance import environment, file_hash
+
+
+def test_probe_float32_csv_roundtrip_preserves_original_values_and_small_bias(tmp_path):
+    from dental_age.cross_validation import named_metrics, _same_metrics
+    prediction = np.array([7.1234567, 16.987655, 27.123455, 38.987656, 57.123455, 68.987656], dtype=np.float32)
+    frame = pd.DataFrame({'age_years':prediction.astype(np.float64) + .01})
+    path = tmp_path / 'predictions.csv'
+    saved, metrics = persist_probe_predictions(frame, prediction, path)
+    assert saved.prediction.dtype == np.float64
+    assert np.array_equal(saved.prediction, prediction.astype(np.float64))
+    assert _same_metrics(metrics, named_metrics(frame.age_years, prediction))
+    restored = pd.read_csv(path)
+    assert _same_metrics(metrics, named_metrics(restored.age_years, restored.prediction))
+    assert abs(metrics['bias'] + .01) < 1e-12
 
 
 @pytest.mark.parametrize("masked", [False, True])

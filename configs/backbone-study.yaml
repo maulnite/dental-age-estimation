@@ -48,7 +48,7 @@ source_sha256:
   scripts/run_backbone_study.py: 03bc5df39e039c14a36eae3faba4aa6876ee7ef5e1c6ef8a035ff392d60886a3
   scripts/status_backbone_study.py: dc7be539cddf1d82318e76a4b53f90f871407df0d7b87cddedd75e6632bd98b5
   src/dental_age/__init__.py: 29eee518b68756b5f51113c0c875d87191c9611f77821a9f47c429cb8445eb59
-  src/dental_age/backbone_probes.py: 85b39eaec1d5748c45bcba28e9fd9404ada38aebb39fcaa8a43f08248436b3f6
+  src/dental_age/backbone_probes.py: 85b74fb19fd87b8e50dcd652d91e02f21a1b560449d7f3f9f4eb99aaecf52730
   src/dental_age/backbone_reporting.py: 85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88
   src/dental_age/backbone_study.py: 77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f
   src/dental_age/backbone_training.py: 3718227250300f3d5cc81487f89ce14b180e471b07312c52915de5d300ee6e4a
@@ -65,3 +65,19 @@ source_sha256:
 policy_sha256: 929b2577bb08dd923ec67727eafc1b9a66e8926a325e87b9d78ac037269b86af
 weights_sha256: d050016887d811767917b3c57103c1d1af7a9af4afe104cf9d6fbe909cfb7dc3
 preflight_sha256: 1b8120ef58b9447a287456c66efed4f9ba5cf2a113e5127c2a8cb8ef3a88675e
+execution_revision: 2
+amendment:
+  original_specification: configs/execution-archive/backbone-study-initial-launch.yaml
+  original_sha256: 62e6901079c33b785dfb3f883233e7e2d93a59d27ba501dc32a96d733e949b7e
+  reason: Preserve exact float32 probe predictions in float64 CSV; recover first probe
+    without refitting or GPU work; scientific recipe unchanged
+  prior_attempt: runs/backbone-study-single-seed-v1-attempt-1-probe-serialization
+probe_serialization_recovery:
+  efficientnet_b0_imagenet:
+    directory: runs/backbone-study-single-seed-v1-attempt-1-probe-serialization/jobs/probe-efficientnet_b0_imagenet
+    run_id: 629ccd82
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-efficientnet_b0_imagenet-629ccd82:v0
+    original_study: configs/execution-archive/backbone-study-initial-launch.yaml
+    original_study_sha256: 62e6901079c33b785dfb3f883233e7e2d93a59d27ba501dc32a96d733e949b7e
+    checksums_sha256: 5d804a915eaa7c5db6421db59fdea5b23c5152ce992a6985a751df6623946276
+    features_sha256: b90dbf224452e87935698bee4743270e3c5fbea1cda1997126ade1e89b867fc9

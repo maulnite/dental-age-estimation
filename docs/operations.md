@@ -178,6 +178,36 @@ does **not yet expose automatic training resumption**.
 Smoke runs are marked `scope=smoke-only` in all provenance and W&B records.
 Their metrics are pipeline checks, not scientific results.
 
+## Five-fold baseline confirmation
+
+The [frozen protocol](baseline-cv-protocol.md) reuses the completed fold 0 and
+extends the same baseline to folds 1–4. Its controller runs one training process
+at a time, verifies completed folds, and publishes a complete development OOF
+bundle with lineage to each model artifact:
+
+```bash
+.venv/bin/python -u scripts/run_baseline_cv.py
+```
+
+Local progress and logs are in `runs/baseline-efficientnet-fivefold-v1/`:
+`status.json`, `logs/foldN.log`, and the final `aggregate/` directory.
+The initial fold 1 was launched immediately after freezing the protocol;
+the controller waits for its completion marker and validates its outputs.
+A file lock prevents a second controller. Existing fold directories are
+never retrained automatically; a restarted controller accepts reviewed,
+completed runs through `--reuse FOLD=DIRECTORY`.
+
+Aggregation requires exactly one prediction for every frozen development ID,
+correct labels and fold membership, matching configuration/source/manifest,
+and verified checkpoint/prediction checksums. It rejects smoke runs, partial
+OOF coverage, duplicates, relabelled samples, and groups spanning folds.
+New training starts only from a clean Git state. The same original training
+and metric implementations remain pinned by SHA-256.
+
+The separate OOF summary run can be recovered with `scripts/restore_run.py`
+just like the per-fold model runs. OOF numerical outputs stay outside Git;
+aggregate metrics, figures, and reports are committed.
+
 ## Recover artifacts
 
 ```bash

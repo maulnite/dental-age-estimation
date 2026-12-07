@@ -35,9 +35,9 @@ def main():
     import wandb
     api = wandb.Api(api_key=key, timeout=30)
     run = api.run(f"{config['entity']}/{config['project']}/{args.run_id}")
-    bundles = [a for a in run.logged_artifacts() if a.type in {"model", "smoke", "historical-model"}]
+    bundles = [a for a in run.logged_artifacts() if a.type in {"model", "smoke", "historical-model", "cross-validation"}]
     if len(bundles) != 1:
-        raise SystemExit(f"Expected one completed model/smoke/historical bundle; found {len(bundles)}.")
+        raise SystemExit(f"Expected one completed model/smoke/historical/OOF bundle; found {len(bundles)}.")
     artifact = bundles[0]
     artifact.download(root=str(destination))
     checksums = json.loads((destination/"checksums.json").read_text())

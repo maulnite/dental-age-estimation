@@ -1,5 +1,12 @@
 # Experiment results
 
+Five-fold baseline confirmation is in progress under the
+[frozen protocol](docs/baseline-cv-protocol.md). Fold 0 is reused; folds 1–4
+run sequentially. Live local status is
+`runs/baseline-efficientnet-fivefold-v1/status.json` and training output is
+in its `logs/` subdirectory. A complete OOF score will be reported only after
+all 1,727 development images have validated out-of-fold predictions.
+
 ## First server baseline — completed 2026-12-07
 
 **EfficientNet-B0 · development fold 0 · 20 epochs**

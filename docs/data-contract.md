@@ -41,6 +41,17 @@ folds. It is explicitly a new baseline on that protocol, not an exact Notebook
 01 or 07B model-recipe reproduction. See the
 [completed five-fold report](results/2026-12-07-baseline-fivefold.md).
 
+## Shared server comparisons
+
+Orie authorized harmonizing new methods under
+[`server-harmonized-v1`](comparison-protocol.md). The primary backbone family
+keeps the verified development manifest/folds, seed 20260903, baseline input
+and training recipe, and metric definitions fixed. Historical notebook recipes
+remain references and are not silently mixed into that controlled ranking.
+Changes that define a separate experiment, such as cross-site populations,
+must be specified in a separate family with matched controls. Existing dataset
+manifests and completed run provenance are preserved.
+
 ## Holdout history
 
 Notebook 06 **already opened** its 288-image holdout (MAE 3.232). Reproducing its

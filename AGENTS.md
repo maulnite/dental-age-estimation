@@ -6,6 +6,10 @@ Communicate with Orie primarily in Indonesian. Use `gh-orie`, `hf-orie`, and
 
 - Read `docs/research-map.md`, `docs/data-contract.md`, and
   `docs/experiment-ledger.md` before changing experiments.
+- New server comparisons follow `docs/comparison-protocol.md` and
+  `configs/comparison-policy.yaml`. Orie authorized a harmonized protocol;
+  notebook-specific recipes are historical references, not mandatory defaults.
+  Freeze intended factor changes per family; preserve completed run records.
 - Preserve `reference-notebook/` byte for byte. Commit only sanitized copies in
   `notebooks/archive/`; those have outputs and attachments removed.
 - Keep radiographs, patient-level metadata/predictions, checkpoints, credentials,

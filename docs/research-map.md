@@ -67,14 +67,24 @@ emphasis is a separate definition. See [metric definitions](metrics.md).
 
 ## Reproduction order
 
+**Updated decision, 2026-12-07:** new server experiments reproduce methods
+under a [shared comparison protocol](comparison-protocol.md), following Orie's
+authorization to harmonize seeds and other controls. The historical stage map
+above is preserved; exact historical recipe replay is optional and separately
+labelled. Stages 1–3 below are complete.
+
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and
    validate the historical cohort counts. Freeze generated manifests.
 3. Run a bounded GPU smoke check, then a development baseline with W&B from
    initialization, local artifacts, and remote checkpoint backup.
-4. Reproduce 07B per model/fold; retain all predictions/checkpoints. The exact
-   07B/08E sample/fold map is now recovered and confirmed for comparison.
-5. Reproduce fixed blends, dual-view 08E, and cross-fitted fusion.
+4. Compare the three 07B backbone/pretraining methods under the shared server
+   recipe on the confirmed 07B/08E folds. Validate reuse of the completed
+   EfficientNet-B0 baseline; port and smoke-check the two ConvNeXt variants,
+   then train five folds each. Retain all predictions/checkpoints. Original
+   07B hyperparameters are not the default for this harmonized family.
+5. Implement fixed blends, dual-view 08E, and cross-fitted fusion under
+   separately frozen factor lists and matched controls.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

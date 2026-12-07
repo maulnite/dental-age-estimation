@@ -9,7 +9,7 @@ FKG Universitas Brawijaya × International Islamic University Malaysia
 ![Evaluation](https://img.shields.io/badge/evaluation-group_aware_OOF-4477AA)
 [![W&B](https://img.shields.io/badge/tracking-Weights_%26_Biases-F5C542)](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation)
 
-**[Results](RESULTS.md) · [Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Run guide](docs/operations.md) · [Experiment ledger](docs/experiment-ledger.md)**
+**[Results](RESULTS.md) · [Research map](docs/research-map.md) · [Comparison protocol](docs/comparison-protocol.md) · [Data contract](docs/data-contract.md) · [Run guide](docs/operations.md) · [Experiment ledger](docs/experiment-ledger.md)**
 
 </div>
 
@@ -31,6 +31,11 @@ Open **[RESULTS.md](RESULTS.md)** for the report, W&B runs, and local artifact
 locations. All five model bundles and the OOF bundle were restored and verified.
 
 ![Completed baseline: fold, age, and source errors](docs/assets/baseline-fivefold-oof.svg)
+
+New server experiments follow a [common comparison protocol](docs/comparison-protocol.md):
+the same development folds, primary seed, input recipe, training budget, and
+evaluation rules within each family. Historical notebooks supply the methods;
+exact historical hyperparameter replay is optional and separately labelled.
 
 ## Research snapshot
 

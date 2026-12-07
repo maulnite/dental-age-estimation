@@ -90,7 +90,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | 21 notebook references + original SHA-256 provenance | Archived; original files preserved |
 | Raw file hashes and image decoding | 2,123 / 2,123 verified |
 | CLEAN V3 and grouped development split | 2,015 images; 1,727 development; leakage 0 |
-| Cloud W&B access | Research-account login pending; shared server account unused |
+| Cloud W&B access | Login verified as `orieabyanm`; historical project currently returns 403 |
 | Scientific baseline / full reproduction | Pending authenticated run; see ledger |
 
 This is research software. Dataset access and redistribution follow the

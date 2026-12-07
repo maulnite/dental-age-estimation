@@ -187,6 +187,8 @@ bundle with lineage to each model artifact:
 
 ```bash
 .venv/bin/python -u scripts/run_baseline_cv.py
+# Lightweight progress view; safe to run during training.
+.venv/bin/python scripts/status_baseline_cv.py
 ```
 
 Local progress and logs are in `runs/baseline-efficientnet-fivefold-v1/`:

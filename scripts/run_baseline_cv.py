@@ -43,7 +43,9 @@ def main():
     frozen = batch / "protocol.json"
     if frozen.exists():
         stored = json.loads(frozen.read_text())
-        if stored["protocol"] != plan or stored["protocol_sha256"] != file_hash(args.study):
+        # JSON object keys are strings, including YAML's integer reuse-fold keys.
+        canonical_plan = json.loads(json.dumps(plan))
+        if stored["protocol"] != canonical_plan or stored["protocol_sha256"] != file_hash(args.study):
             raise SystemExit("Study protocol changed after launch.")
     else:
         write_json(frozen, {"created_at": utc_now(), "protocol": plan, "protocol_sha256": file_hash(args.study)})

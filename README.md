@@ -36,6 +36,9 @@ New server experiments follow a [common comparison protocol](docs/comparison-pro
 the same development folds, primary seed, input recipe, training budget, and
 evaluation rules within each family. Historical notebooks supply the methods;
 exact historical hyperparameter replay is optional and separately labelled.
+The next proposed milestone is the [complete backbone study](docs/backbone-study-plan.md):
+six-candidate screening, frozen probes, controlled-head diagnostics, and
+five-fold comparison. It covers 07A–07B; other research branches follow separately.
 
 ## Research snapshot
 

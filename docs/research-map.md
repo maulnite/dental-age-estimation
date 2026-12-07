@@ -78,11 +78,13 @@ labelled. Stages 1–3 below are complete.
    validate the historical cohort counts. Freeze generated manifests.
 3. Run a bounded GPU smoke check, then a development baseline with W&B from
    initialization, local artifacts, and remote checkpoint backup.
-4. Compare the three 07B backbone/pretraining methods under the shared server
-   recipe on the confirmed 07B/08E folds. Validate reuse of the completed
-   EfficientNet-B0 baseline; port and smoke-check the two ConvNeXt variants,
-   then train five folds each. Retain all predictions/checkpoints. Original
-   07B hyperparameters are not the default for this harmonized family.
+4. Follow the [complete backbone plan](backbone-study-plan.md), covering
+   07A → 07A.1 → 07B: six frozen probes, six-model/two-seed native-head
+   screening, the separate four-model controlled-head diagnostic, and the
+   proposed six-model five-fold comparison. Validate reuse of the completed
+   EfficientNet baseline and eligible screening jobs. This extends the old
+   three-finalist confirmation; original notebook hyperparameters and shortlist
+   are not mandatory defaults for the harmonized server comparison.
 5. Implement fixed blends, dual-view 08E, and cross-fitted fusion under
    separately frozen factor lists and matched controls.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts

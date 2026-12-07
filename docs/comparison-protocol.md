@@ -124,16 +124,23 @@ in the controlled server ranking or evidence of a causal improvement.
 
 ## Next implementation milestone
 
-1. Add policy validation and model adapters for ImageNet and DINOv3
-   ConvNeXt-Tiny, checking input, weight, feature, and scalar-output contracts.
-2. Validate baseline reuse and record the family configuration and policy hash
-   before scientific training. Run bounded smoke checks first.
-3. Train ConvNeXt variants sequentially over the same five folds, retaining
-   every fold's checkpoints and predictions. Compare complete OOF results with
-   the existing EfficientNet baseline under the shared recipe.
-4. Proceed to fixed ensembles, dual-view, and cross-fitted fusion. Port the
-   remaining mechanism ablations and guarded tail experiments as separately
-   specified families.
+Orie requested the **complete backbone study**, 07A → 07A.1 → 07B, rather
+than jumping directly to the three historical finalists. The
+[backbone study plan](backbone-study-plan.md) now specifies:
+
+1. Policy validation, six model adapters, checkpoint identities, bounded smoke
+   checks, and baseline reuse checks before scientific training.
+2. Six frozen-feature probes and native-head fine-tuning screening on a shared
+   fold with two matched training seeds.
+3. A separate, four-model controlled head/target diagnostic, matching 07A.1's
+   coverage without mixing its changed regression setup into the primary ranking.
+4. Five-fold native-head comparison of all six candidates, reusing eligible
+   completed/screening runs. Expanded family specifications will version this
+   model registry while preserving the common controls above.
+
+The plan is proposed and no new training has started. Domain adaptation,
+anatomy ablations, dual-view, gating, and ensemble work are outside its scope;
+they remain later, separately specified research families.
 
 Exact historical-recipe replay remains available as an explicitly named
 fidelity audit when it answers a concrete question. It is no longer a

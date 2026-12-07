@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-12-07T07:22:51.839547+00:00",
+  "scope": "historical artifact recovery; not server model retraining",
+  "sources": {
+    "07b": "https://www.kaggle.com/code/orieabyanmaulana/07b-5fold-backbone-pretraining-confirmation",
+    "08e": "https://www.kaggle.com/code/orieabyanmaulana/08e-5fold-dualview-fixed-ageaware-moe-wandb",
+    "08g1": "https://www.kaggle.com/code/orieabyanmaulana/08g1-staged-tail-specialization-guardrails-gradcam"
+  },
+  "download_version": "latest output retrieved; exact bytes identified by SHA-256",
+  "server_manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "historical_unique_samples": 1727,
+  "server_unique_samples": 1727,
+  "shared_samples": 1727,
+  "checks": {
+    "server_only": 0,
+    "historical_only": 0,
+    "fold_mismatches": 0,
+    "source_mismatches": 0,
+    "age_mismatches": 0,
+    "group_id_mismatches": 0,
+    "07b_08e_membership_mismatches": 0,
+    "07b_08e_fold_mismatches": 0
+  },
+  "all_membership_checks_passed": true,
+  "metrics_07b": {
+    "convnext_tiny_imagenet": {
+      "mae": 3.0292915741832664,
+      "rmse": 4.314211425679866,
+      "r2": 0.9070186778967513,
+      "bias": -0.2749012189996538,
+      "macro_mae": 3.581058504836966,
+      "prediction_std": 13.553898621940382,
+      "n": 1727,
+      "within_1y": 0.2854661262304574,
+      "within_2y": 0.4846554719166184,
+      "within_5y": 0.8089171974522293,
+      "tail_45plus_macro_mae": 6.3199125490398576,
+      "legacy_adult_tail_macro_mae_30plus": 5.618111242626202
+    },
+    "dinov3_convnext_tiny": {
+      "mae": 2.9891161144987723,
+      "rmse": 4.373296166516758,
+      "r2": 0.9044544099728742,
+      "bias": 0.10051908023659739,
+      "macro_mae": 3.5869140491840703,
+      "prediction_std": 13.74355548772279,
+      "n": 1727,
+      "within_1y": 0.301679212507238,
+      "within_2y": 0.50839606253619,
+      "within_5y": 0.8147075854082223,
+      "tail_45plus_macro_mae": 6.3820858859897,
+      "legacy_adult_tail_macro_mae_30plus": 5.6395268961509295
+    },
+    "efficientnet_b0": {
+      "mae": 4.193510893803493,
+      "rmse": 5.608585106629315,
+      "r2": 0.8428553874266098,
+      "bias": 0.05430750733658855,
+      "macro_mae": 4.873985899822631,
+      "prediction_std": 12.98020024336767,
+      "n": 1727,
+      "within_1y": 0.17718587145338738,
+      "within_2y": 0.34221192819918933,
+      "within_5y": 0.6786334684423856,
+      "tail_45plus_macro_mae": 7.877537825774195,
+      "legacy_adult_tail_macro_mae_30plus": 6.90380888283984
+    }
+  },
+  "metrics_08e": {
+    "global_50_prediction": {
+      "mae": 2.8901966911143626,
+      "rmse": 4.180075671600702,
+      "r2": 0.9127106709117568,
+      "bias": -0.08719106938152807,
+      "macro_mae": 3.4748668725704257,
+      "prediction_std": 13.599115433614998,
+      "n": 1727,
+      "within_1y": 0.31036479444122755,
+      "within_2y": 0.5136074116965836,
+      "within_5y": 0.8199189345686161,
+      "tail_45plus_macro_mae": 6.241946352454305,
+      "legacy_adult_tail_macro_mae_30plus": 5.512543298861902
+    },
+    "dualview_prediction": {
+      "mae": 2.884078758275088,
+      "rmse": 4.257298636701736,
+      "r2": 0.909455703408531,
+      "bias": 0.20378140613531628,
+      "macro_mae": 3.348393046406558,
+      "prediction_std": 13.728993622433023,
+      "n": 1727,
+      "within_1y": 0.3051534452808338,
+      "within_2y": 0.5193977996525767,
+      "within_5y": 0.8222350897510133,
+      "tail_45plus_macro_mae": 5.694093108959697,
+      "legacy_adult_tail_macro_mae_30plus": 5.139371927783027
+    },
+    "equal_global_dual": {
+      "mae": 2.798614306137889,
+      "rmse": 4.103820620558176,
+      "r2": 0.9158663740167063,
+      "bias": 0.058295168376894156,
+      "macro_mae": 3.331259978793099,
+      "prediction_std": 13.629904658900092,
+      "n": 1727,
+      "within_1y": 0.30862767805442964,
+      "within_2y": 0.5321366531557614,
+      "within_5y": 0.8280254777070064,
+      "tail_45plus_macro_mae": 5.878268328671838,
+      "legacy_adult_tail_macro_mae_30plus": 5.226533167604065
+    },
+    "fixed_ageaware_moe": {
+      "mae": 2.8459836198203132,
+      "rmse": 4.198354014356917,
+      "r2": 0.9119456165173143,
+      "bias": -0.00425780206307553,
+      "macro_mae": 3.333025898875814,
+      "prediction_std": 13.741290315320589,
+      "n": 1727,
+      "within_1y": 0.31036479444122755,
+      "within_2y": 0.5176606832657789,
+      "within_5y": 0.8262883613202084,
+      "tail_45plus_macro_mae": 5.761529517211776,
+      "legacy_adult_tail_macro_mae_30plus": 5.187201763507296
+    }
+  },
+  "recovered_oof_files": {
+    "07b/dental_age_backbone_5fold_confirmation/all_oof_predictions.csv": "9f9560d8ffd43c0f6c57d39ec57dfecf95451123230ccf105ecb9c7de63f2bb2",
+    "08e/dental_age_08e_dualview_moe/08e_combined_global_dual_oof.csv": "efc13fc344d560566906ff65aacf597667bcd27a50e9939341e3a82b90936776"
+  },
+  "checkpoint_files": [
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold0_BASE_best_fp16.pt",
+      "bytes": 55716267,
+      "sha256": "e30bdf4c7e7821c5e225a3851bbd97ed7a480ea6c70f583a43e0b7fdd2eb936f"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold0_FINAL_base_fp16.pt",
+      "bytes": 55716457,
+      "sha256": "956eb39423b714545ec4ad38c5dc5e69c7b9a473ccbdcabf67e19ed44c093bdd"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold0_SPECIALIST_candidate_fp16.pt",
+      "bytes": 55718421,
+      "sha256": "ae52f5e3cb4be7d27e0b6022177b125ada40d21d4f28d3e9c68c1dee17e822f1"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold1_BASE_best_fp16.pt",
+      "bytes": 55716267,
+      "sha256": "c372547e3aad2f8e60006a4b1bf409e53c77e5f2cecf48e91453adc923e6009f"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold1_FINAL_base_fp16.pt",
+      "bytes": 55716457,
+      "sha256": "917d5ce8c9f3d70c01e57b231538e5a384262bea0aff70b49ca6e5a506312e94"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold1_SPECIALIST_candidate_fp16.pt",
+      "bytes": 55718421,
+      "sha256": "a8f6d02a9f89048d8513635fe4663fe52b6362fe03e39de6a20556be6cb0cf68"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold2_BASE_best_fp16.pt",
+      "bytes": 55716267,
+      "sha256": "f9222d3421b4aaf3167f01c9dc99bb75b9e62747087a0bf34d6b536b16046d03"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold2_FINAL_base_fp16.pt",
+      "bytes": 55716457,
+      "sha256": "f8aaa3a5784b9f6685c4d07a0ed78d7dae6c7a82a7b6ab286ebb0ad3ef2ece50"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold2_SPECIALIST_candidate_fp16.pt",
+      "bytes": 55718421,
+      "sha256": "750dfa15d582a0f8ae96b0e77c6a3180ce32a4a344e4624d909ed68675aae578"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold3_BASE_best_fp16.pt",
+      "bytes": 55716267,
+      "sha256": "20ab34d7f344d3dbe2449493491088541fc1175cd4447812f9c7dceeeab425ba"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold3_FINAL_base_fp16.pt",
+      "bytes": 55716457,
+      "sha256": "dc82d12fc0f7e435d82099c76daa8d9c8f3cb0b4b16b8e113434e1842c6d788c"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold3_SPECIALIST_candidate_fp16.pt",
+      "bytes": 55718421,
+      "sha256": "5bbe46587fc250a6295feb05e9b429296b320f4243bb4a32eeaaa1af2e8c8fea"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold4_BASE_best_fp16.pt",
+      "bytes": 55716267,
+      "sha256": "6ad41c627f3f7499de0de2c0f4c7963137a6d8f2e1c7302026764cd201919e83"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold4_FINAL_base_fp16.pt",
+      "bytes": 55716457,
+      "sha256": "3df5461961b0ebbf41867ce9d38af1eff3b6d55384db5dc3705864ac6c1ef712"
+    },
+    {
+      "path": "08g1/dental_age_08g1_staged_tail_gradcam/checkpoints/08g1_fold4_SPECIALIST_candidate_fp16.pt",
+      "bytes": 55718421,
+      "sha256": "7cc4e04c3b24903240cf694b517a2eb40e54497fc93dc62b80a563218671e4b4"
+    }
+  ]
+}

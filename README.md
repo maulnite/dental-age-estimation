@@ -36,7 +36,10 @@ Git contains their output-free reference copies.
 | Global + dual-view blend, development OOF | MAE ≈ **2.7986 years** |
 | Frozen EfficientNet, historical holdout | MAE **3.232 years**, 95% CI [2.842, 3.662] |
 
-These are **recovered historical results**, not yet reproduced server results.
+These are **historical model results**. The 07B/08E MAEs were recomputed from
+original OOF CSVs recovered from Kaggle; the corresponding model training has
+not yet been rerun here. The 15 checkpoint files from 08G.1 were also recovered
+and backed up. See the [recovery report](docs/legacy-recovery.md).
 The historical holdout was already evaluated in Notebook 06. The default
 server workflow stays on development data. See the [evaluation contract](docs/data-contract.md)
 before comparing scores or making confirmatory claims.
@@ -80,6 +83,7 @@ mapped in the research plan and is not yet ported to the server CLI.
 
 ```bash
 # Use the prepared project environment on this server.
+# One-time login; skip when the project credential already exists.
 .venv/bin/python scripts/login_wandb.py
 .venv/bin/python -m pytest -q
 .venv/bin/python -m dental_age.cli train --smoke
@@ -97,10 +101,17 @@ notebooks' Kaggle source and records this deviation explicitly.
 | Raw file hashes and image decoding | 2,123 / 2,123 verified |
 | CLEAN V3 and grouped development split | 2,015 images; 1,727 development; leakage 0 |
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
-| Checkpoint recovery | Smoke checkpoint downloaded from W&B; SHA-256 matched |
-| Validation checks | 14 local tests passed; optional CI template in `ci/` |
-| Scientific baseline | Running on development fold 0; see ledger |
+| Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
+| Checkpoint recovery | Baseline bundle restored from W&B; all 9 file checksums matched |
+| Validation checks | 16 local tests passed; optional CI template in `ci/` |
+| Scientific baseline | EfficientNet-B0 fold 0: validation MAE **2.715 years**, 20 epochs |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
+
+The new baseline uses 1,382 training and 345 validation images, selecting by
+validation MAE. Its score is a single-fold development estimate. Compare it
+within that protocol; it does not replace the historical five-fold OOF results.
+See the [server experiment report](docs/results/2026-12-07-baseline-fold0.md)
+for configuration, subgroup metrics, training curves, and artifact references.
 
 This is research software. Dataset access and redistribution follow the
 source institutions' permissions; no dataset or license grant is bundled here.

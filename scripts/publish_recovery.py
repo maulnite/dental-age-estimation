@@ -12,6 +12,17 @@ from dental_age.provenance import file_hash,git_state,write_json
 from dental_age.tracking import start_run
 
 
+def verify_sources(root,report):
+    root=Path(root).resolve()
+    expected=dict(report["recovered_oof_files"])
+    expected.update({item["path"]:item["sha256"] for item in report["checkpoint_files"]})
+    for name,digest in expected.items():
+        path=(root/name).resolve()
+        if not path.is_relative_to(root) or not path.is_file() or file_hash(path)!=digest:
+            raise ValueError(f"Recovered source changed after verification: {Path(name).name}")
+    return len(expected)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",default="artifacts/recovered-kaggle")
@@ -22,6 +33,7 @@ def main():
     report=json.loads(report_path.read_text())
     if not report["all_membership_checks_passed"] or any(report["checks"].values()):
         raise SystemExit("Historical membership verification must pass first.")
+    verify_sources(root,report)
     config=load_config(args.config)
     config={"tracking":{**config["tracking"],"group":"server-historical-recovery"},
             "scope":"historical-recovery-not-retraining","git":git_state(),

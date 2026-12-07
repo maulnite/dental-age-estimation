@@ -135,7 +135,7 @@ def prepare_data(config, output):
         "metadata_sha256": file_hash(metadata_path), "ordered_raw_image_digest": image_digest,
         "raw_rows": len(meta), "verified_images": len(verified), "clean_v2": len(v2),
         "clean_v3": len(v3), "development": len(dev), "historical_holdout": len(v3)-len(dev),
-        "historical_membership": "reconstructed; historical saved fold map not yet recovered",
+        "historical_membership": "reconstructed from the recipe; compare the manifest digest with docs/recovery-verification.json for independent historical confirmation",
         "group_leakage": 0, "exact_hash_leakage": 0,
         "split_counts": {str(k): int(v) for k,v in dev.cv_fold.value_counts().sort_index().items()},
         "sources": {str(k): int(v) for k,v in v3.source.value_counts().items()},

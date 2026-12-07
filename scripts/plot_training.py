@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run_directory")
     parser.add_argument("--output",default="docs/assets/baseline-fold0-training.svg")
+    parser.add_argument("--preview",help="Optional local PNG preview path")
     args = parser.parse_args()
     root = Path(args.run_directory)
     result = json.loads((root/"result.json").read_text())
@@ -53,6 +54,10 @@ def main():
     output=Path(args.output)
     output.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(output,metadata={"Date":None,"Creator":"Dental Age Estimation research pipeline"})
+    if args.preview:
+        preview=Path(args.preview)
+        preview.parent.mkdir(parents=True,exist_ok=True)
+        fig.savefig(preview,dpi=150)
     plt.close(fig)
     print(output)
 

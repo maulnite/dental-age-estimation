@@ -3,7 +3,10 @@
 The source is 21 executed Kaggle notebooks supplied on 2026-12-07. Historical
 scores below are recovered from saved notebook text outputs, not rerun here.
 The notebooks contain references to CSVs/checkpoints, but those files were not
-present in this workspace at intake. W&B recovery is a separate check.
+present in this workspace at intake. Subsequently, 07B/08E OOF predictions and
+15 checkpoint files from 08G.1 were recovered from Kaggle, checksummed, and
+backed up to the new private W&B workspace. Historical MAEs were recomputed
+and all development fold memberships matched. See [recovery details](legacy-recovery.md).
 
 | Stage | Notebook | Purpose / dependency |
 | :-- | :-- | :-- |
@@ -69,8 +72,8 @@ emphasis is a separate definition. See [metric definitions](metrics.md).
    validate the historical cohort counts. Freeze generated manifests.
 3. Run a bounded GPU smoke check, then a development baseline with W&B from
    initialization, local artifacts, and remote checkpoint backup.
-4. Reproduce 07B per model/fold; retain all predictions/checkpoints. Confirm
-   folds against recovered 07B artifacts if available.
+4. Reproduce 07B per model/fold; retain all predictions/checkpoints. The exact
+   07B/08E sample/fold map is now recovered and confirmed for comparison.
 5. Reproduce fixed blends, dual-view 08E, and cross-fitted fusion.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.

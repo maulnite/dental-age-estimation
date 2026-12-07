@@ -10,6 +10,27 @@ shared packages were not changed. This is a server-compatible bootstrap, not
 a portable container image. `requirements/server.txt` captures the relevant
 tested versions for a later clean environment.
 
+On this server, the bootstrap used the existing CUDA stack:
+
+```bash
+python -m venv --system-site-packages .venv
+.venv/bin/python -m pip install pip==25.3
+.venv/bin/python -m pip install wandb==0.23.1 pytest==8.4.2
+.venv/bin/python -m pip install -e . --no-deps
+```
+
+For a fresh Linux/Python 3.10 environment with no shared packages to reuse:
+
+```bash
+python3.10 -m venv .venv
+.venv/bin/python -m pip install -r requirements/server.txt
+.venv/bin/python -m pip install -e . --no-deps
+.venv/bin/python -m dental_age.cli doctor
+```
+
+The CUDA wheels require a compatible NVIDIA driver. Compare `doctor` output
+with the recorded environment before interpreting numerical differences.
+
 ## Credentials
 
 ```bash
@@ -140,6 +161,10 @@ The bundle contains config/provenance, history, numeric predictions, and
 best/last full-state checkpoints; it contains no radiographs. A restore test
 on the online smoke checkpoint confirmed that the downloaded bytes match the
 saved manifest. See the ledger for the run and artifact reference.
+
+The same helper supports the recovered historical model bundle. For original
+Kaggle downloads, exact split confirmation, and versioned backup procedures,
+see [historical recovery](legacy-recovery.md).
 
 The aggregate README figure can be regenerated with the existing server
 Matplotlib 3.6.3 installation:

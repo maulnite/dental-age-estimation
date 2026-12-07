@@ -26,8 +26,13 @@ Use left-closed bins `[0,10), [10,18), [18,30), [30,45), [45,60), [60,∞)`.
 Maintain metadata order, union direction, and scikit-learn version when comparing
 with the source. Expected 07B cohort: **1,727 development / 288 holdout**.
 Equal counts alone do not prove identical membership. The notebook does not
-record a complete original software lock; generated folds must be marked
-reconstructed until confirmed against a saved historical fold map.
+record a complete original software lock. On 2026-12-07, original 07B and 08E
+OOF CSVs were recovered from Kaggle: all 1,727 sample IDs, ages, sources,
+near-duplicate group IDs, and five-fold assignments match the server manifest,
+with zero mismatches. The development cohort and CV membership are therefore
+confirmed against historical artifacts. See [recovery verification](legacy-recovery.md).
+The initial audit artifact retains its original pre-confirmation status; the
+recovery report supplies additive evidence without changing frozen files.
 
 Notebook 01 and 07B use different seeds and cleaning populations. Their holdout
 memberships must not be treated as interchangeable. The server development

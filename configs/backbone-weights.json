@@ -1,0 +1,64 @@
+{
+  "created_at": "2026-12-07T19:04:59.973616+00:00",
+  "models": {
+    "efficientnet_b0_imagenet": {
+      "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-3dd342df.pth",
+      "weights_enum": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "legacy_filename_hash_correction": "https://github.com/pytorch/vision/issues/7744",
+      "library": "torchvision",
+      "architecture": "efficientnet_b0",
+      "path": "artifacts/torch-cache/checkpoints/efficientnet_b0_rwightman-3dd342df.pth",
+      "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+      "bytes": 21444401
+    },
+    "resnet50_imagenet": {
+      "url": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+      "weights_enum": "ResNet50_Weights.IMAGENET1K_V2",
+      "library": "torchvision",
+      "architecture": "resnet50",
+      "path": "artifacts/torch-cache/checkpoints/resnet50-11ad3fa6.pth",
+      "sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+      "bytes": 102540417
+    },
+    "densenet121_imagenet": {
+      "url": "https://download.pytorch.org/models/densenet121-a639ec97.pth",
+      "weights_enum": "DenseNet121_Weights.IMAGENET1K_V1",
+      "library": "torchvision",
+      "architecture": "densenet121",
+      "path": "artifacts/torch-cache/checkpoints/densenet121-a639ec97.pth",
+      "sha256": "a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395",
+      "bytes": 32342954
+    },
+    "convnext_tiny_imagenet": {
+      "url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "weights_enum": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+      "library": "torchvision",
+      "architecture": "convnext_tiny",
+      "path": "artifacts/torch-cache/checkpoints/convnext_tiny-983f1562.pth",
+      "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "bytes": 114419221
+    },
+    "vit_small_patch16_dinov3": {
+      "repo_id": "timm/vit_small_patch16_dinov3.lvd1689m",
+      "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+      "filename": "model.safetensors",
+      "config_sha256": "8eb1eeb3a94a3faddfcdd9ae693607a9cd9c8b91c34381578f7f0a48ce454eef",
+      "library": "timm",
+      "architecture": "vit_small_patch16_dinov3.lvd1689m",
+      "path": "artifacts/pretrained/vit_small_patch16_dinov3/model.safetensors",
+      "sha256": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+      "bytes": 86362376
+    },
+    "convnext_tiny_dinov3": {
+      "repo_id": "timm/convnext_tiny.dinov3_lvd1689m",
+      "revision": "39c7bb32f83c11bbb13cb23058f8852a4dac88ed",
+      "filename": "model.safetensors",
+      "config_sha256": "ca74f08faca70799f011184069ced874174e99cd9a83da966fbc8f176c04498b",
+      "library": "timm",
+      "architecture": "convnext_tiny.dinov3_lvd1689m",
+      "path": "artifacts/pretrained/convnext_tiny_dinov3/model.safetensors",
+      "sha256": "a7637753a2e85d709d1a5474e13382d39e7bc581a35868b477585c970f36847f",
+      "bytes": 111298008
+    }
+  }
+}

@@ -1,0 +1,99 @@
+# Running the single-seed backbone study
+
+The [backbone plan](backbone-study-plan.md) is implemented by a durable suite
+controller. It reuses five verified EfficientNet runs, runs six frozen probes,
+trains 25 new native-head folds and four head/target diagnostics, and publishes
+separate model OOF and final study bundles. The initial training seed is
+**20260903** throughout. No additional seeds, ensembles, domain adaptation,
+or dual-view jobs are in this queue.
+
+## Launch and inspect
+
+Run from this project root using its existing `.venv`:
+
+```bash
+.venv/bin/python scripts/launch_backbone_study.py
+.venv/bin/python scripts/status_backbone_study.py
+.venv/bin/python scripts/status_backbone_study.py --json
+```
+
+The launcher uses a detached process session, closed standard input, and
+file-backed output. It returns without waiting for the study. No open terminal,
+PTY, notebook, or assistant tool session is needed for continued execution.
+The receipt records the controller PID and Linux process start ticks; status
+checks both to avoid confusing a reused PID with the research process.
+
+```text
+runs/backbone-study-single-seed-v1/
+├── launch.json                  Detached process identity and launch Git
+├── controller.log              Durable parent output/tracebacks
+├── controller.lock             Exclusive controller lock
+├── protocol.json               Frozen study specification and SHA-256
+├── status.json                 Atomic live state, active PID, job results
+├── logs/<job-id>.log            Separate stdout/stderr for every child job
+├── logs/restore-<run-id>.log     Cloud backup/restore evidence
+├── jobs/<job-id>/               Config, provenance, metrics, model/predictions
+├── aggregates/<model-id>/       Complete, validated five-fold model OOF
+└── aggregate/                   Cross-model tables, grouped bootstrap, report
+```
+
+Status inspection reads JSON/CSV and `/proc` without importing Torch or
+starting a W&B run. It shows feature extraction progress or the last completed
+epoch, validation MAE, optimizer updates, W&B URL, and active log location.
+All data, model weights, logs, caches, and restores remain inside this project.
+
+## Execution and recovery rules
+
+- One child uses the GPU at a time. Each model's frozen probe precedes that
+  model's native-head folds. The probes and folds are interleaved by model;
+  all six models are included regardless of intermediate scores. Four
+  diagnostic jobs follow the full primary matrix.
+- Frozen sources, policy, data manifest, checkpoint hashes, environment,
+  single seed, and clean Git are checked before new work. Existing raw
+  baseline trainer/metric/config files remain intact.
+- The old EfficientNet factory and new adapter must produce identical initial
+  state tensors and CPU RNG state; the training epoch-loop AST is unchanged.
+  Every pretrained native model and all four diagnostic adapters must pass a
+  real batch-16 CUDA forward/backward/update and checkpoint restore test.
+- Complete jobs are validated against their resolved configs, numeric
+  predictions, checkpoint-selection history, and SHA-256 manifests before
+  reuse. A partial job is preserved and stops the controller for inspection;
+  it is never silently retrained or overwritten. Technical fixes must keep
+  their provenance and the prescribed seed.
+- Per-job artifact upload is acknowledged, then the bundle is downloaded and
+  all listed checksums are verified before progressing. Completed EfficientNet
+  restores are verified locally without redownloading their existing copies.
+- A second launch is rejected while a controller owns the study. If it stops,
+  inspect `status.json` and the indicated log first. Rerunning the launcher
+  can reuse completed jobs under the same frozen specification; incomplete
+  job or restore directories require explicit technical recovery.
+- If Git becomes dirty during a long study, the controller waits before
+  starting its next job. Commit legitimate changes; changing a pinned source
+  requires a documented execution amendment rather than bypassing its guard.
+
+The final aggregate includes native OOF, fold-0 screening, frozen-probe, and
+head-diagnostic tables, error correlations, grouped conditional bootstrap
+comparisons, and a Markdown report. Per-image outputs stay outside Git.
+The report does not mix diagnostic single-fold scores with primary five-fold
+scores or interpret fold variation as multi-seed robustness. Final publication
+to the repository can be completed when the finished study is inspected.
+
+## Pretrained provenance and implementation references
+
+The public checkpoint manifest records exact byte hashes and immutable HF
+revisions. HF files are downloaded with `hf-orie` into project-local storage.
+The PyTorch/torchvision environment is preserved. Torchvision 0.14.1's legacy
+EfficientNet filename carries an incorrect hash suffix; the full official
+SHA-256 `7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934`
+is pinned explicitly, matching both the existing cache and a fresh official
+download. This upstream issue does not require changing the old weights.
+[Upstream issue](https://github.com/pytorch/vision/issues/7744).
+
+DINOv3 models use timm's native pooling and explicit local checkpoint loading.
+ViT-S/16 retains timm 1.0.30's average patch-token pooling; rectangular 256×512
+forward/backward is verified instead of silently switching to the model card's
+square evaluation transform. All study images use the shared baseline
+preprocessing. The default library transform is not applied in addition.
+[timm model API](https://huggingface.co/docs/timm/en/reference/models),
+[DINOv3 ViT model card](https://huggingface.co/timm/vit_small_patch16_dinov3.lvd1689m),
+[DINOv3 ConvNeXt model card](https://huggingface.co/timm/convnext_tiny.dinov3_lvd1689m).

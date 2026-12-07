@@ -35,7 +35,7 @@ def main():
     import wandb
     api = wandb.Api(api_key=key, timeout=30)
     run = api.run(f"{config['entity']}/{config['project']}/{args.run_id}")
-    bundles = [a for a in run.logged_artifacts() if a.type in {"model", "smoke", "historical-model", "cross-validation"}]
+    bundles = [a for a in run.logged_artifacts() if a.type in {"model", "smoke", "historical-model", "cross-validation", "backbone-probe", "backbone-study"}]
     if len(bundles) != 1:
         raise SystemExit(f"Expected one completed model/smoke/historical/OOF bundle; found {len(bundles)}.")
     artifact = bundles[0]

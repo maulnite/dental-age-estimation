@@ -36,8 +36,10 @@ recovery report supplies additive evidence without changing frozen files.
 
 Notebook 01 and 07B use different seeds and cleaning populations. Their holdout
 memberships must not be treated as interchangeable. The server development
-baseline uses only 07B development fold 0 for validation; it is explicitly a
-new baseline on that protocol, not an exact Notebook 01 score reproduction.
+baseline started with 07B development fold 0 and now covers all five development
+folds. It is explicitly a new baseline on that protocol, not an exact Notebook
+01 or 07B model-recipe reproduction. See the
+[completed five-fold report](results/2026-12-07-baseline-fivefold.md).
 
 ## Holdout history
 

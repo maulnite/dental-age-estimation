@@ -24,10 +24,13 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result:** EfficientNet-B0 completed 20 epochs on development
-fold 0: validation MAE **2.7152 years** (345 images).
-Open **[RESULTS.md](RESULTS.md)** for the report, training curves, W&B run, and
-the location of local checkpoints and predictions.
+**Latest server result:** EfficientNet-B0 completed all five development folds:
+pooled OOF MAE **3.0336 years**, RMSE **4.3955 years**, R² **0.9035**
+on **1,727 images**. The historical holdout was excluded.
+Open **[RESULTS.md](RESULTS.md)** for the report, W&B runs, and local artifact
+locations. All five model bundles and the OOF bundle were restored and verified.
+
+![Completed baseline: fold, age, and source errors](docs/assets/baseline-fivefold-oof.svg)
 
 ## Research snapshot
 
@@ -83,7 +86,7 @@ Model artifacts provide a remote backup. Raw radiographs stay on the server.
 
 ## Start here
 
-The first milestone implements verified data preparation and a checkpointed
+The server implements verified data preparation and a checkpointed five-fold
 torchvision development baseline. The remaining historical experiment suite is
 mapped in the research plan and is not yet ported to the server CLI.
 
@@ -93,11 +96,12 @@ mapped in the research plan and is not yet ported to the server CLI.
 .venv/bin/python scripts/login_wandb.py
 .venv/bin/python -m pytest -q
 .venv/bin/python -m dental_age.cli train --smoke
-.venv/bin/python -m dental_age.cli train --config configs/baseline.yaml --fold 0
+# Inspect the completed study; no training is repeated.
+.venv/bin/python scripts/status_baseline_cv.py
 ```
 
 For a fresh dataset, source access, immutable download provenance, and manifest
-preparation, follow the [run guide](docs/operations.md). The current HF profile
+preparation or training, follow the [run guide](docs/operations.md). The current HF profile
 returns 404 for the supplied dataset; the initial audit uses the original
 notebooks' Kaggle source and records this deviation explicitly.
 
@@ -108,16 +112,16 @@ notebooks' Kaggle source and records this deviation explicitly.
 | CLEAN V3 and grouped development split | 2,015 images; 1,727 development; leakage 0 |
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
 | Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
-| Checkpoint recovery | Baseline bundle restored from W&B; all 9 file checksums matched |
-| Validation checks | 16 local tests passed; optional CI template in `ci/` |
-| Scientific baseline | EfficientNet-B0 fold 0: validation MAE **2.715 years**, 20 epochs |
+| Checkpoint recovery | Five model bundles + OOF bundle restored; all listed checksums matched |
+| Validation checks | 36 local tests passed; optional CI template in `ci/` |
+| Scientific baseline | Five-fold EfficientNet-B0: pooled OOF MAE **3.034 years**, 1,727 images |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
 
-The new baseline uses 1,382 training and 345 validation images, selecting by
-validation MAE. Its score is a single-fold development estimate. Compare it
-within that protocol; it does not replace the historical five-fold OOF results.
-See the [server experiment report](docs/results/2026-12-07-baseline-fold0.md)
-for configuration, subgroup metrics, training curves, and artifact references.
+Each development image has one OOF prediction; each fold's validation MAE also
+selects its checkpoint. This remains a development estimate. The model recipe
+differs from historical 07B, whose recovered scores are reported separately.
+See the [five-fold report](docs/results/2026-12-07-baseline-fivefold.md) for the
+configuration, subgroup errors, execution amendment, and artifact references.
 
 This is research software. Dataset access and redistribution follow the
 source institutions' permissions; no dataset or license grant is bundled here.

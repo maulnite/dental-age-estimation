@@ -1,5 +1,8 @@
 # EfficientNet-B0 five-fold development baseline
 
+**Completed:** see the [five-fold result report](results/2026-12-07-baseline-fivefold.md).
+The original frozen specification below is retained for provenance.
+
 Frozen on 2026-12-07 before starting folds 1–4. The completed fold 0 is reused
 without retraining. This extends the first server baseline to all 1,727
 development images. The historical holdout remains excluded.

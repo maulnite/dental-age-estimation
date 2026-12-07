@@ -41,14 +41,16 @@ def main():
     axes[0].bar(folds.fold, folds.mae, color=navy, width=0.65)
     axes[0].axhline(metrics["model"]["mae"], color=gold, linestyle="--", linewidth=1.3, label="Pooled OOF MAE")
     for row in folds.itertuples():
-        axes[0].text(row.fold, row.mae + 0.06, f"{row.mae:.3f}", ha="center", fontsize=9)
+        axes[0].text(row.fold, row.mae + 0.06, f"{row.mae:.3f}", ha="center", fontsize=9,
+                     bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6}, zorder=3)
     axes[0].set(title="Five validation folds", xlabel="Fold", ylabel="MAE (years)",
                 xticks=list(range(5)), ylim=(0, folds.mae.max() * 1.25))
     axes[0].legend(frameon=False, fontsize=8, loc="upper left")
     for axis, frame, title, color in ((axes[1], ages, "OOF error by age", teal), (axes[2], sources, "OOF error by source", navy)):
         positions = np.arange(len(frame))
         axis.barh(positions, frame.mae, color=color, height=0.6)
-        axis.set_yticks(positions, [f"{name}  (n={int(row.n)})" for name, row in frame.iterrows()])
+        display_names = {"fkg_ub": "FKG UB", "iium": "IIUM"}
+        axis.set_yticks(positions, [f"{display_names.get(name, name)}  (n={int(row.n):,})" for name, row in frame.iterrows()])
         axis.invert_yaxis()
         for i, value in enumerate(frame.mae):
             axis.text(value + 0.08, i, f"{value:.3f}", va="center", fontsize=9)
@@ -63,6 +65,8 @@ def main():
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, metadata={"Date": None, "Creator": "Dental Age Estimation research pipeline"})
+    if output.suffix.lower() == ".svg":
+        output.write_text("\n".join(line.rstrip() for line in output.read_text().splitlines()) + "\n")
     if args.preview:
         preview = Path(args.preview)
         preview.parent.mkdir(parents=True, exist_ok=True)

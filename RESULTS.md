@@ -1,80 +1,94 @@
 # Experiment results
 
-Five-fold baseline confirmation is in progress under the
-[frozen protocol](docs/baseline-cv-protocol.md). Fold 0 is reused; folds 1–4
-run sequentially. Live local status is
-`runs/baseline-efficientnet-fivefold-v1/status.json` and training output is
-in its `logs/` subdirectory. A complete OOF score will be reported only after
-all 1,727 development images have validated out-of-fold predictions.
+**EfficientNet-B0 five-fold baseline completed on 2026-12-07.**
+Every one of the 1,727 development images has exactly one OOF prediction.
+The historical holdout was excluded.
 
-Completed folds, each with a verified W&B model bundle:
+| Pooled development metric | Result |
+| :-- | --: |
+| MAE | **3.0336 years** |
+| RMSE | 4.3955 years |
+| R² | 0.9035 |
+| Bias, prediction − target | −0.2326 years |
+| Macro age-bin MAE | 3.7688 years |
+| Within ±5 years | 81.24% |
+| Fold-specific train-median dummy MAE | 10.6651 years |
 
-| Fold | Validation images | MAE (years) | Selected / completed epoch | Run |
+**[Full report](docs/results/2026-12-07-baseline-fivefold.md) ·
+[W&B OOF summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/7i7qdddo) ·
+[Frozen protocol](docs/baseline-cv-protocol.md) ·
+[Training configuration](configs/baseline.yaml)**
+
+![Baseline OOF errors by fold, age, and source](docs/assets/baseline-fivefold-oof.svg)
+
+## Five completed folds
+
+| Fold | Validation images | MAE, years | Selected / completed epoch | W&B run |
 | :-- | --: | --: | --: | :-- |
 | 0 | 345 | 2.7152 | 20 / 20 | [e94464b8](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e94464b8) |
 | 1 | 348 | 2.9356 | 16 / 20 | [55ce3a6d](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/55ce3a6d) |
 | 2 | 343 | 2.9074 | 13 / 18 | [cf5af2f4](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/cf5af2f4) |
 | 3 | 346 | 3.5390 | 4 / 9 | [956f64ce](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/956f64ce) |
+| 4 | 345 | 3.0696 | 19 / 20 | [de3d60f2](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/de3d60f2) |
 
-Fold 1's completed training was preserved after a W&B client-ID upload error;
-its bundle was uploaded by resuming the same cloud run without retraining.
-All four completed model bundles were downloaded and all nine listed checksums
-matched for each. The full OOF score is still pending fold 4. Folds 3–4 use
-an [audited, pixel-equivalent resize cache](docs/pixel-cache-execution.md);
-the scientific model configuration and validation protocol are unchanged.
+Fold 0 reuses the [first server baseline](docs/results/2026-12-07-baseline-fold0.md);
+folds 1–4 were trained once each. Fold 1's artifact upload was recovered from
+its original files without retraining. Folds 3–4 use an
+[audited, pixel-equivalent resize cache](docs/pixel-cache-execution.md), under
+an explicit execution amendment; the scientific configuration is preserved.
+All five model bundles and the aggregate OOF bundle were downloaded from W&B
+and every listed checksum matched. The final local suite passed 36 tests.
 
-## First server baseline — completed 2026-12-07
-
-**EfficientNet-B0 · development fold 0 · 20 epochs**
-
-| Metric | Result |
-| :-- | --: |
-| Validation MAE | **2.7152 years** |
-| Validation RMSE | 3.9234 years |
-| R² | 0.9174 |
-| Training / validation images | 1,382 / 345 |
-| Selected / completed epoch | 20 / 20 |
-
-[Full report and subgroup results](docs/results/2026-12-07-baseline-fold0.md) ·
-[W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e94464b8) ·
-[Training configuration](configs/baseline.yaml)
-
-![Baseline training curves](docs/assets/baseline-fold0-training.svg)
-
-This score uses one development validation fold, with checkpoint selection by
-validation MAE. Five-fold training is not yet complete. The historical holdout
-was excluded.
+Each fold's validation MAE also selects its checkpoint, so this is a
+**development estimate**. It uses confirmed historical 07B folds with a
+different model recipe. Historical recovered scores are documented separately;
+this result does not establish an exact 07B reproduction or a new holdout score.
+Errors increase at older ages: 60+ MAE is 8.3532 years (58 images), with
+bias −7.2414 years. See the full report for subgroup results and limitations.
 
 ## Find the local files
 
-Open this directory on the server, relative to the repository root:
+All paths below are relative to this repository on the server:
 
 ```text
-runs/20261207T065843Z-baseline-efficientnet-development-f0-e94464b8/
-├── best.pt                     Selected model and full training state
-├── last.pt                     Final model and full training state
-├── best-metrics.json           Aggregate validation metrics
-├── subgroup-metrics.json       Metrics by source and age bin
-├── validation_predictions.csv  Per-image validation predictions
-├── history.csv                 Epoch metrics and timing
-├── config.json                 Resolved run configuration
-├── provenance.json             Git, environment, data and split identity
-├── checksums.json              Artifact SHA-256 values
-└── result.json                 Completion status and selected epoch
+runs/baseline-efficientnet-fivefold-v1/
+├── status.json                Completed fold IDs and their directories
+├── protocol.json              Original frozen study specification
+├── execution-amendment.json   Audited cache execution specification
+├── logs/                      Training, controller, and recovery logs
+└── aggregate/
+    ├── oof_predictions.csv    All 1,727 per-image validation predictions
+    ├── metrics.json           Pooled model and dummy metrics
+    ├── fold_metrics.csv       Five fold summaries
+    ├── subgroup-metrics.json  Age-bin and source metrics
+    ├── input-runs.json        Source directories, Git revisions, checksums
+    ├── provenance.json        Aggregation environment and source identity
+    ├── checksums.json         Ten payload SHA-256 values
+    └── result.json            Completion status and W&B artifact reference
+
+runs/<timestamp>-baseline-efficientnet-development-f<fold>-<run-id>/
+├── best.pt / last.pt          Selected / final full-state checkpoint
+├── history.csv                Epoch metrics and timing
+├── validation_predictions.csv
+├── config.json / provenance.json
+├── best-metrics.json / subgroup-metrics.json / dummy-validation.json
+└── checksums.json / result.json
+
+artifacts/restored/<run-id>/RESTORE_VERIFICATION.json
 ```
 
-`runs/` is excluded from Git, so these files exist locally but are not shown in
-the GitHub file browser. Some editor search views may also omit ignored files.
-The reports and aggregate figures are committed here; model bundles are backed
-up to the private W&B project. The baseline bundle was downloaded again and all
-nine listed file checksums matched. Its local restore proof is
-`artifacts/restored/e94464b8/RESTORE_VERIFICATION.json`.
+The aggregate directory also contains the protocol, execution amendment,
+cache audit, and augmentation equivalence proof. Exact per-fold directories
+are recorded in `status.json` and `aggregate/input-runs.json`.
 
-For all experiment stages and recovered Kaggle results, see the
-[experiment ledger](docs/experiment-ledger.md) and
-[historical recovery report](docs/legacy-recovery.md).
+`runs/`, `data/`, and `artifacts/` are excluded from Git. They exist locally
+but do not appear in the GitHub file browser; some editor search views may
+also hide ignored files. Git contains source, configurations, aggregate
+figures, and reports. Private W&B holds versioned model and numerical bundles.
+All project data, outputs, caches, and recovered artifacts remain inside this
+repository. See the [storage guide](docs/operations.md#workspace-storage).
 
-All project work stays in this repository: `src/`, `scripts/`, and `configs/`
-hold the implementation; `data/` holds the dataset and frozen splits;
-`runs/` holds server runs; and `artifacts/` holds recovered outputs, verified
-restores, and project caches. See the [storage guide](docs/operations.md#workspace-storage).
+For earlier milestones and Kaggle results, see the
+[experiment ledger](docs/experiment-ledger.md),
+[fold 0 report and training curves](docs/results/2026-12-07-baseline-fold0.md),
+and [historical recovery report](docs/legacy-recovery.md).

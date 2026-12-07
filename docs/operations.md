@@ -160,8 +160,9 @@ code; follow the staged reproduction order in `research-map.md`.
 
 The baseline loads only `development.csv`, verifies its frozen digest and
 current image hashes, and rejects holdout rows or group leakage. Models select
-by validation MAE. It records an early-stopping validation estimate, not a
-final test score and not a complete five-fold OOF result.
+by validation MAE. A single-fold command records an early-stopping validation
+estimate. The five-fold controller below combines all five runs into a
+complete development OOF result; neither is an untouched test score.
 
 On this shared A100, the default allocator cap is 20% of device memory and the
 CPU thread cap is 4. Other GPU processes are preserved. A smoke run uses batch
@@ -180,14 +181,19 @@ Their metrics are pipeline checks, not scientific results.
 
 ## Five-fold baseline confirmation
 
+The study completed on 2026-12-07: pooled OOF MAE **3.0336 years** on 1,727
+images. All five model bundles and the OOF bundle were restored and verified.
+See the [full report](results/2026-12-07-baseline-fivefold.md).
+
 The [frozen protocol](baseline-cv-protocol.md) reuses the completed fold 0 and
 extends the same baseline to folds 1–4. Its controller runs one training process
 at a time, verifies completed folds, and publishes a complete development OOF
 bundle with lineage to each model artifact:
 
 ```bash
-# Current implementation: after fold 2 completes, reuse the verified raw runs
+# Execution used after fold 2 completed: reuse the verified raw runs
 # and enable the audited, input-equivalent cache only for folds 3 and 4.
+# This study is complete; inspect its status before launching any training.
 .venv/bin/python -u scripts/run_baseline_cv.py \
   --execution-plan configs/baseline-cv-cache-execution.yaml \
   --reuse 1=runs/20261207T090810Z-baseline-efficientnet-development-f1-55ce3a6d \
@@ -225,11 +231,13 @@ aggregate metrics, figures, and reports are committed.
 .venv/bin/python scripts/restore_run.py <wandb-run-id>
 ```
 
-This downloads the final versioned model/smoke bundle into a new
+This downloads the final versioned model, smoke, or cross-validation bundle into a new
 `artifacts/restored/<id>/` directory, verifies every listed SHA-256, and writes
 `RESTORE_VERIFICATION.json`. It refuses to overwrite an existing restore.
-The bundle contains config/provenance, history, numeric predictions, and
-best/last full-state checkpoints; it contains no radiographs. A restore test
+Model bundles contain config/provenance, history, numeric predictions, and
+best/last full-state checkpoints. OOF bundles contain numerical predictions,
+aggregate metrics, input-run lineage, protocol, and execution evidence. Neither
+contains radiographs. A restore test
 on the online smoke checkpoint confirmed that the downloaded bytes match the
 saved manifest. See the ledger for the run and artifact reference.
 

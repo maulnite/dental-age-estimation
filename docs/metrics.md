@@ -33,6 +33,13 @@ historical `AdultTailMAE`. MAE, RMSE, and the six-bin macro definition do not
 have this tail-definition difference. Future historical ports must implement
 and name their 30+ and 45+ metrics explicitly before comparing values.
 
+The completed five-fold aggregate names both fields explicitly:
+`tail_45plus_macro_mae` averages the 45–60 and 60+ bin MAEs;
+`historical_tail_30plus_macro_mae` averages the 30–45, 45–60, and 60+ bin
+MAEs. Neither changes the original per-run metric files. Its `fold_mae_mean`
+is an unweighted mean across folds, and `fold_mae_sample_std` uses sample
+standard deviation (ddof=1); the primary OOF MAE pools all development rows.
+
 ## Evaluation scope
 
 The first server baseline validates on development CV fold 0 and selects its
@@ -41,6 +48,12 @@ selection estimate**. It is neither a complete five-fold OOF score nor an
 independent holdout result. The original Notebook 01 used a different CLEAN V2
 split/seed, so equal architecture settings alone do not establish exact score
 reproduction.
+
+The [five-fold extension](results/2026-12-07-baseline-fivefold.md) now covers
+all 1,727 development images exactly once. Checkpoint selection still uses
+each fold's labels, so its scope is `validation-selected-development-oof`.
+It excludes the historical holdout and does not change the evaluation scope
+of the earlier single-fold result.
 
 Historical OOF scores also reflect validation-based checkpoint selection and
 repeated development screening. Keep development claims separate from final

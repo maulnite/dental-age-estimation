@@ -1,0 +1,308 @@
+{
+  "verified_at": "2026-12-07T19:26:20.267751+00:00",
+  "scope": "pipeline-verification-only",
+  "git": {
+    "commit": "25d8d01b3dfada8fca4a39ca71670d041a24d048",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "weights_sha256": "d050016887d811767917b3c57103c1d1af7a9af4afe104cf9d6fbe909cfb7dc3",
+  "policy_sha256": "929b2577bb08dd923ec67727eafc1b9a66e8926a325e87b9d78ac037269b86af",
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "training_seed": 20260903,
+  "baseline_initial_state_bitwise_equal": true,
+  "baseline_cpu_rng_equal": true,
+  "baseline_epoch_loop_ast_equal": true,
+  "cases": {
+    "native-efficientnet_b0_imagenet": {
+      "model_id": "efficientnet_b0_imagenet",
+      "family": "native",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16,
+        1
+      ],
+      "pooled_feature_shape": [
+        2,
+        1280
+      ],
+      "model_parameters": 4008829,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 3,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "c4777472c9e2fcfa359a281e9e9f76ac20cb5840a1f2b66f6dbdbcfe5a26fe82",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 1.7906999588012695,
+      "seconds": 5.732314775697887
+    },
+    "native-resnet50_imagenet": {
+      "model_id": "resnet50_imagenet",
+      "family": "native",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16,
+        1
+      ],
+      "pooled_feature_shape": [
+        2,
+        2048
+      ],
+      "model_parameters": 23510081,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 3,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "4336e90df4a46b203fa5db17b03a7703d2c59e8359c89e1980960363611b0423",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 1.8819584846496582,
+      "seconds": 2.4314840603619814
+    },
+    "native-densenet121_imagenet": {
+      "model_id": "densenet121_imagenet",
+      "family": "native",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16,
+        1
+      ],
+      "pooled_feature_shape": [
+        2,
+        1024
+      ],
+      "model_parameters": 6954881,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 3,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "a6df03ce0a8e00bf5f54404abbfab5aa78592fc0a92a6b88c1710a7e6899cbf1",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 2.649932861328125,
+      "seconds": 1.6952272383496165
+    },
+    "native-convnext_tiny_imagenet": {
+      "model_id": "convnext_tiny_imagenet",
+      "family": "native",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16,
+        1
+      ],
+      "pooled_feature_shape": [
+        2,
+        768
+      ],
+      "model_parameters": 27820897,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 5,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "593e42150a5aa80dcc2889cbd9d2f0a056f67e9233c970283205f94acff738a2",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 2.589390277862549,
+      "seconds": 2.561611250974238
+    },
+    "native-vit_small_patch16_dinov3": {
+      "model_id": "vit_small_patch16_dinov3",
+      "family": "native",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16,
+        1
+      ],
+      "pooled_feature_shape": [
+        2,
+        384
+      ],
+      "model_parameters": 21587329,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 4,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "e8ede2287d96f6ac90ec30938bbd072a759afe72298930f0621bc4a7cf8a2a6b",
+      "attention_precision": "FP32 QK/softmax/AV intermediates; other operations retain baseline FP16 AMP",
+      "peak_cuda_gib": 3.166562557220459,
+      "seconds": 2.4483559215441346
+    },
+    "native-convnext_tiny_dinov3": {
+      "model_id": "convnext_tiny_dinov3",
+      "family": "native",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16,
+        1
+      ],
+      "pooled_feature_shape": [
+        2,
+        768
+      ],
+      "model_parameters": 27820897,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 8,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "ddef283b16c56949c6607374d6f5f9503b14bc6787fef196da21cd209e58e607",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 2.6173996925354004,
+      "seconds": 2.877635093405843
+    },
+    "diagnostic-efficientnet_b0_imagenet": {
+      "model_id": "efficientnet_b0_imagenet",
+      "family": "diagnostic",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16
+      ],
+      "pooled_feature_shape": [
+        2,
+        1280
+      ],
+      "model_parameters": 4011389,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 0,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "f60efd948da277320e654003430b42d614ae38e9e7e5dd9c57ae8c60c237d9c4",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 1.790719985961914,
+      "seconds": 0.5411602854728699
+    },
+    "diagnostic-convnext_tiny_imagenet": {
+      "model_id": "convnext_tiny_imagenet",
+      "family": "diagnostic",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16
+      ],
+      "pooled_feature_shape": [
+        2,
+        768
+      ],
+      "model_parameters": 27822433,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 2,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "8a4de897bf4216ebccd6cecb214d4e29fb12fa5cbc08a49d033c3193cca61e80",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 2.589402675628662,
+      "seconds": 1.847104199230671
+    },
+    "diagnostic-vit_small_patch16_dinov3": {
+      "model_id": "vit_small_patch16_dinov3",
+      "family": "diagnostic",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16
+      ],
+      "pooled_feature_shape": [
+        2,
+        384
+      ],
+      "model_parameters": 21588097,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 2,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "2e62665cb5d56f8ce1516a860d25c353045601f326aad5f59c9c0f5031cae1ac",
+      "attention_precision": "FP32 QK/softmax/AV intermediates; other operations retain baseline FP16 AMP",
+      "peak_cuda_gib": 3.166569232940674,
+      "seconds": 1.4203647272661328
+    },
+    "diagnostic-convnext_tiny_dinov3": {
+      "model_id": "convnext_tiny_dinov3",
+      "family": "diagnostic",
+      "batch_size": 16,
+      "input_shape": [
+        16,
+        3,
+        256,
+        512
+      ],
+      "output_shape": [
+        16
+      ],
+      "pooled_feature_shape": [
+        2,
+        768
+      ],
+      "model_parameters": 27822433,
+      "optimizer_update_verified": true,
+      "amp_backoffs": 1,
+      "checkpoint_restore_bitwise_equal": true,
+      "checkpoint_sha256": "2a817274516260fef992b2357e580904222085f47982b0c9a0d2721d4df6bfd9",
+      "attention_precision": "native baseline AMP",
+      "peak_cuda_gib": 2.6174063682556152,
+      "seconds": 1.6602620016783476
+    }
+  },
+  "dinov3_vit_pooling": "timm default avg over patch tokens; register/CLS tokens excluded by native pooling",
+  "input_transform": "shared baseline RGB/resize/ImageNet normalization; no library default crop",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/2edwsape",
+  "all_passed": true,
+  "remote_artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-preflight-single-seed-v1:v0",
+  "remote_restore_sha256_match": true
+}

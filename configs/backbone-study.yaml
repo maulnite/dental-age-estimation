@@ -1,0 +1,67 @@
+name: backbone-study-single-seed-v1
+output: runs/backbone-study-single-seed-v1
+policy: configs/comparison-policy.yaml
+weights: configs/backbone-weights.json
+preflight: configs/backbone-preflight.json
+seed: 20260903
+models:
+- efficientnet_b0_imagenet
+- resnet50_imagenet
+- densenet121_imagenet
+- convnext_tiny_imagenet
+- vit_small_patch16_dinov3
+- convnext_tiny_dinov3
+diagnostics:
+- efficientnet_b0_imagenet
+- convnext_tiny_imagenet
+- vit_small_patch16_dinov3
+- convnext_tiny_dinov3
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+holdout_evaluated: false
+concurrent_training_processes: 1
+pixel_cache:
+  audit: data/cache/baseline-rgb-256x512-v1/audit.json
+  audit_sha256: 80dc3bd0cb524bff743151214e16dc23c9fde82bd820014fb15d25af732bf557
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/baseline-resize-cache-audit-v1:v0
+baseline_protocol: configs/baseline-cv.yaml
+baseline_execution: configs/baseline-cv-cache-execution.yaml
+baseline_reuse_audit: configs/backbone-baseline-reuse.json
+runtime_compatibility:
+  vit_small_patch16_dinov3:
+    attention_precision: FP32 QK/softmax/AV intermediates; other operations retain
+      baseline FP16 AMP
+    reason: Unfused FP16 QK overflow with pinned Torch 1.13.1; no SDPA; explicit local
+      stable math intermediates
+    shared_dependencies_replaced: false
+    preflight_required: true
+source_sha256:
+  scripts/backbone_job.py: 4e7c8de4bc941b5eae004cc59a5bf874bac834b8f087aabcfe097781fd0e6ceb
+  scripts/launch_backbone_study.py: 898a80e7cf3ca57fa5dcf523c1922595fb7e6d3d90fb01ab2b46d65f67c07fad
+  scripts/preflight_backbones.py: b661a25a5a9505069256993c72c76cd3e776bd5e8ef6561fa56b5f524b5de727
+  scripts/prepare_backbone_weights.py: e25b5cd2a728870216b8c4c9c3e37026a1066f78812d731d129f8c9f6fb7000e
+  scripts/restore_run.py: c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51
+  scripts/run_backbone_study.py: 03bc5df39e039c14a36eae3faba4aa6876ee7ef5e1c6ef8a035ff392d60886a3
+  scripts/status_backbone_study.py: dc7be539cddf1d82318e76a4b53f90f871407df0d7b87cddedd75e6632bd98b5
+  src/dental_age/__init__.py: 29eee518b68756b5f51113c0c875d87191c9611f77821a9f47c429cb8445eb59
+  src/dental_age/backbone_probes.py: 85b39eaec1d5748c45bcba28e9fd9404ada38aebb39fcaa8a43f08248436b3f6
+  src/dental_age/backbone_reporting.py: 85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88
+  src/dental_age/backbone_study.py: 77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f
+  src/dental_age/backbone_training.py: 3718227250300f3d5cc81487f89ce14b180e471b07312c52915de5d300ee6e4a
+  src/dental_age/backbones.py: 8de76e3cb822b0a5a38c77f8598f379cc77b7cb1c290b71cb24a6d1850994308
+  src/dental_age/cli.py: 112018a63d6dc185505dfae83a123b0a6cc076b3bd8c304f2ffb4f05e9d9ac2f
+  src/dental_age/cross_validation.py: 6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953
+  src/dental_age/data.py: 95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32
+  src/dental_age/metrics.py: a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e
+  src/dental_age/pixel_cache.py: 467abb8fc3ed3cc9005de97e66ae10026951578020ec6c5ffd5cbdda24dd3717
+  src/dental_age/provenance.py: 9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb
+  src/dental_age/stable_attention.py: ac6411a008a9f8ec5e0f8e3ed45b0d5b006b11fd5c79b9104ff59b1173d619f3
+  src/dental_age/tracking.py: 823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23
+  src/dental_age/training.py: 3d7e524c71ef60aaa4ea7dd39f88bbf2cf59fddc9613df7ead06c8f71f84b9f6
+policy_sha256: 929b2577bb08dd923ec67727eafc1b9a66e8926a325e87b9d78ac037269b86af
+weights_sha256: d050016887d811767917b3c57103c1d1af7a9af4afe104cf9d6fbe909cfb7dc3
+preflight_sha256: 1b8120ef58b9447a287456c66efed4f9ba5cf2a113e5127c2a8cb8ef3a88675e

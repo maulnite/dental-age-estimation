@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-12-07T19:26:09.553043+00:00",
+  "all_five_folds_passed": true,
+  "environment_unchanged": true,
+  "images": 1727,
+  "metrics": {
+    "mae": 3.033612523523451,
+    "rmse": 4.3954774881094085,
+    "r2": 0.9034827391855191,
+    "bias": -0.232582920165026,
+    "macro_mae": 3.7688228716545438,
+    "prediction_std": 13.392970246652064,
+    "n": 1727,
+    "within_1y": 0.27504342790966996,
+    "within_2y": 0.4939200926462073,
+    "within_5y": 0.8123914302258252,
+    "tail_45plus_macro_mae": 6.681510957623598,
+    "historical_tail_30plus_macro_mae": 5.866158346749065
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "run_id": "e94464b8",
+      "verified_files": 9,
+      "mae": 2.7151562499999997
+    },
+    {
+      "fold": 1,
+      "run_id": "55ce3a6d",
+      "verified_files": 9,
+      "mae": 2.9356411637931035
+    },
+    {
+      "fold": 2,
+      "run_id": "cf5af2f4",
+      "verified_files": 9,
+      "mae": 2.9073569606413994
+    },
+    {
+      "fold": 3,
+      "run_id": "956f64ce",
+      "verified_files": 9,
+      "mae": 3.5389518605491332
+    },
+    {
+      "fold": 4,
+      "run_id": "de3d60f2",
+      "verified_files": 9,
+      "mae": 3.069611639492754
+    }
+  ]
+}

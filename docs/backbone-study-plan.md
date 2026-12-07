@@ -3,8 +3,10 @@
 **Scope:** Notebook **07A → 07A.1 → 07B**, following Orie's request on
 2026-12-07 to repeat the complete backbone study rather than only the three
 historical finalists. Domain adaptation, anatomy ablations, dual-view, gating,
-and ensembles are outside this plan. This is a proposed implementation and
-execution plan; no new training has been launched.
+and ensembles are outside this plan. Implementation and real-batch GPU
+preflight are complete. The [execution guide](backbone-execution.md) documents
+the frozen specification, background launcher, status checks, and recovery.
+Scientific execution status is recorded in the experiment ledger.
 
 **Updated control:** Orie specified a single training seed, **20260903**, for
 all initial experiments. Multi-seed is reserved for later fine-tuning
@@ -15,8 +17,9 @@ training batch.
 
 Use the controls in [server-harmonized-v2](comparison-protocol.md). Preserve
 the completed [EfficientNet-B0 baseline](results/2026-12-07-baseline-fivefold.md)
-and historical notebooks. New family execution specifications still need
-resolved configs, source/weight hashes, and validation before training.
+and historical notebooks. Resolved configs, source/weight hashes, and runtime
+validation are frozen in `configs/backbone-study.yaml` and its referenced
+preflight and pretrained manifests.
 The active policy records all six candidates and the initial single-seed rule.
 Its archived version 1 preserves the earlier policy. New family specifications
 will inherit the active common controls and explicitly declare diagnostic changes.
@@ -63,7 +66,9 @@ validate matched controls. Existing baseline reuse is conditional; a changed
 numerical training environment may require rerunning it. No shared package
 replacement is part of this plan.
 
-Execution order is **A → B → E → D → reporting**. Section C is a screening
+After **A**, the runner interleaves **B → E per model**, then performs
+**D → reporting**. Existing EfficientNet folds are verified first; each new
+model's probe precedes its five native folds. Section C is a screening
 view of fold-0 results from E, which can be generated as those jobs finish;
 it does not add jobs or select candidates out of the six-model CV matrix.
 

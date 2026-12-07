@@ -7,6 +7,17 @@ separate model OOF and final study bundles. The initial training seed is
 **20260903** throughout. No additional seeds, ensembles, domain adaptation,
 or dual-view jobs are in this queue.
 
+The frozen specification is [`configs/backbone-study.yaml`](../configs/backbone-study.yaml).
+[Preflight evidence](../configs/backbone-preflight.json) records all ten passed
+real-batch CUDA cases, baseline computation parity, and verified W&B restore
+([run 2edwsape](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/2edwsape)).
+Peak allocation was 3.17 GiB. All 55 tests passed; a separate full trainer smoke
+([run 5dab7b71](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/5dab7b71))
+verified epoch logging and checkpoint/final-bundle publication. Its metrics are
+technical checks and do not enter the study tables. The
+[baseline reuse audit](../configs/backbone-baseline-reuse.json) covers all five
+completed folds and their restored bundles.
+
 ## Launch and inspect
 
 Run from this project root using its existing `.venv`:

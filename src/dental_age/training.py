@@ -142,7 +142,7 @@ def train_model(config, smoke=False):
         raise ValueError("Validation fold must be 0..4")
     config["scope"] = "smoke-only" if smoke else "development-baseline"
     if smoke:
-        config["training"].update(epochs=1, batch_size=2, num_workers=0)
+        config["training"].update(epochs=1, batch_size=2, num_workers=0, amp_init_scale=128.0)
     settings = config["training"]
     seed = int(config["seed"])
     torch.set_num_threads(settings.get("cpu_threads", 4))
@@ -185,7 +185,7 @@ def train_model(config, smoke=False):
         model = build_model(config["model"]).to(device)
         optimizer = torch.optim.AdamW(model.parameters(), lr=settings["learning_rate"], weight_decay=settings["weight_decay"])
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=settings["epochs"], eta_min=settings["min_lr"])
-        scaler = torch.cuda.amp.GradScaler(enabled=amp)
+        scaler = torch.cuda.amp.GradScaler(enabled=amp, init_scale=settings.get("amp_init_scale",65536.0))
         criterion = nn.HuberLoss(delta=settings["huber_delta"])
         train_ds = DentalDataset(train, root, transforms(config["image"], True))
         val_ds = DentalDataset(val, root, transforms(config["image"], False))
@@ -210,7 +210,7 @@ def train_model(config, smoke=False):
             loader = DataLoader(train_ds, batch_size=settings["batch_size"], shuffle=sampler is None,
                                 sampler=sampler, num_workers=settings["num_workers"], pin_memory=device.type=="cuda",
                                 worker_init_fn=seed_worker, generator=generator)
-            total_loss, seen = 0.0, 0
+            total_loss, seen, optimizer_steps, skipped_steps = 0.0, 0, 0, 0
             for batch_index, batch in enumerate(loader):
                 if max_batches is not None and batch_index >= max_batches:
                     break
@@ -224,10 +224,17 @@ def train_model(config, smoke=False):
                 scaler.scale(loss).backward()
                 scaler.unscale_(optimizer)
                 nn.utils.clip_grad_norm_(model.parameters(), settings["clip_grad_norm"])
+                previous_scale = scaler.get_scale()
                 scaler.step(optimizer)
                 scaler.update()
+                if scaler.get_scale() < previous_scale:
+                    skipped_steps += 1
+                else:
+                    optimizer_steps += 1
                 total_loss += float(loss.detach()) * len(y)
                 seen += len(y)
+            if optimizer_steps == 0:
+                raise RuntimeError("No optimizer update completed; inspect AMP overflows before accepting this run")
             scheduler.step()
             predictions = predict(model, val_loader, device, amp, max_batches)
             validation = val.merge(predictions, on="sample_id", how="inner", validate="one_to_one")
@@ -242,6 +249,7 @@ def train_model(config, smoke=False):
             best_score = min(best_score, score)
             bad_epochs = 0 if improved else bad_epochs+1
             row = {"epoch":epoch, "train_loss":total_loss/seen, "val_mae":metrics["mae"],
+                   "optimizer_steps":optimizer_steps, "amp_skipped_steps":skipped_steps,
                    "val_rmse":metrics["rmse"], "val_macro_mae":metrics["macro_mae"], "val_selection":score,
                    "learning_rate":optimizer.param_groups[0]["lr"], "seconds":time.monotonic()-start}
             history.append(row)

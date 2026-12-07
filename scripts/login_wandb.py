@@ -16,7 +16,10 @@ def main():
     key = getpass.getpass("W&B API key for your research account (hidden): ").strip()
     if not key:
         raise SystemExit("No key entered")
-    viewer = wandb.Api(api_key=key, timeout=30).viewer
+    try:
+        viewer = wandb.Api(api_key=key, timeout=30).viewer
+    except Exception as error:
+        raise SystemExit(f"Account verification failed ({type(error).__name__}); no credential saved.") from None
     print("Verified W&B account:", viewer.username)
     secret.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     fd = os.open(secret, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)

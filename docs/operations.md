@@ -85,6 +85,12 @@ The helper reads the destination from `configs/baseline.yaml` and verifies the
 remote run after the CLI returns. Use `--include-synced` explicitly when moving
 a previously marked run to the newly authorized workspace.
 
+The two initial attempts to migrate legacy-entity offline runs reported CLI
+success but failed remote verification. They are not considered synced. The
+canonical audit and successful GPU smoke were instead executed online in the
+new workspace. Verify any future offline sync through the API; do not infer
+success from the CLI message alone.
+
 ## First training milestone
 
 ```bash

@@ -59,6 +59,8 @@ flowchart LR
 
 Notebook 08G.1 does **not** establish a successful tail specialist. The small
 ensemble gains are hypotheses for confirmation, not proof of improvement.
+Historical `AdultTailMAE` uses the 30–45, 45–60, and 60+ bins; the 45+ sampler
+emphasis is a separate definition. See [metric definitions](metrics.md).
 
 ## Reproduction order
 
@@ -74,4 +76,3 @@ ensemble gains are hypotheses for confirmation, not proof of improvement.
    are verified. Do not run all historical training by default.
 
 See `experiment-ledger.md` for what actually ran on this server.
-

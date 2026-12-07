@@ -47,6 +47,9 @@ specialist acceptance) are development estimates. Cross-fitting the fusion
 reduces direct meta-fit leakage but does not turn these into an untouched test
 estimate, especially when configurations were screened repeatedly.
 
+Metric names and historical tail-bin differences are defined in
+[`metrics.md`](metrics.md). Do not compare differently defined tail averages.
+
 ## Storage and provenance
 
 Git stores source/configuration and aggregate research reports. Data,
@@ -55,4 +58,3 @@ preparation records source identity/revision, metadata and image hashes,
 configuration, dependency versions, split digest, counts, and leakage checks.
 W&B tracks aggregate metrics, config, data-provenance artifacts, and models;
 radiographs are never uploaded by this pipeline.
-

@@ -10,7 +10,24 @@ DEFAULT = {
 }
 
 
+def configure_storage(root=None):
+    """Keep W&B logs, cache, staging, and downloads in the project workspace."""
+    root = Path(root or Path.cwd()).resolve()
+    locations = {
+        "WANDB_DIR": root / "runs" / "wandb",
+        "WANDB_CACHE_DIR": root / "artifacts" / "wandb-cache",
+        "WANDB_DATA_DIR": root / "artifacts" / "wandb-staging",
+        "WANDB_ARTIFACT_DIR": root / "artifacts" / "wandb-downloads",
+        "WANDB_CONFIG_DIR": root / "artifacts" / "wandb-config",
+    }
+    for variable, directory in locations.items():
+        directory.mkdir(parents=True, exist_ok=True)
+        os.environ[variable] = str(directory)
+    return {variable: str(directory) for variable, directory in locations.items()}
+
+
 def start_run(config, directory, job_type, name, run_id=None):
+    configure_storage()
     import wandb
     settings = {**DEFAULT, **config.get("tracking", {})}
     mode = settings["mode"]

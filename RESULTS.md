@@ -50,3 +50,8 @@ nine listed file checksums matched. Its local restore proof is
 For all experiment stages and recovered Kaggle results, see the
 [experiment ledger](docs/experiment-ledger.md) and
 [historical recovery report](docs/legacy-recovery.md).
+
+All project work stays in this repository: `src/`, `scripts/`, and `configs/`
+hold the implementation; `data/` holds the dataset and frozen splits;
+`runs/` holds server runs; and `artifacts/` holds recovered outputs, verified
+restores, and project caches. See the [storage guide](docs/operations.md#workspace-storage).

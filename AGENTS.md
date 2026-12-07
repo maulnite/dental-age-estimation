@@ -13,6 +13,9 @@ Communicate with Orie primarily in Indonesian. Use `gh-orie`, `hf-orie`, and
   user authorized migration to the new account's workspace after legacy access
   was denied. Do not upload radiographs to W&B.
 - Use the project `.venv`; do not replace shared Python packages.
+- Keep project work, datasets, run outputs, recovered artifacts, and project
+  caches inside this repository. Run commands from its root. Configure W&B
+  storage through `dental_age.tracking.configure_storage` before importing W&B.
 - Record config, Git commit/dirty state, seed, environment, data hashes, split
   identity, metrics, and artifact checksums for every experiment.
 - Preserve notebook-specific seeds/splits when claiming reproduction. A new

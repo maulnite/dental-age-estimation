@@ -31,6 +31,36 @@ python3.10 -m venv .venv
 The CUDA wheels require a compatible NVIDIA driver. Compare `doctor` output
 with the recorded environment before interpreting numerical differences.
 
+## Workspace storage
+
+Keep all project work under the repository root. Existing code, notebook
+references, datasets, manifests, run outputs, and recovered checkpoints are
+stored here. The GitHub remote remains `maulnite/dental-age-estimation`.
+
+| Local directory | Contents |
+| :-- | :-- |
+| `runs/` | Training/audit/recovery run records, checkpoints, predictions, W&B logs |
+| `artifacts/recovered-kaggle/` | Original recovered Kaggle outputs and weights |
+| `artifacts/restored/` | Verified copies downloaded from W&B |
+| `artifacts/torch-cache/` | Pretrained model downloads |
+| `artifacts/wandb-cache/` | W&B cache and core service logs |
+| `artifacts/wandb-staging/` | W&B artifact upload staging |
+| `artifacts/wandb-downloads/` | Default W&B artifact downloads |
+| `artifacts/wandb-config/` | Project-local W&B SDK settings |
+| `data/` | Source archive, extracted data, frozen manifests, source provenance |
+
+The tracking, login, restore, and sync helpers configure W&B storage before
+importing its SDK. For a new script using the W&B API directly, call
+`dental_age.tracking.configure_storage()` from the repository root first.
+Run-specific logs still use the directory passed to `start_run`.
+These locations follow the [official W&B directory settings](https://docs.wandb.ai/models/track/environment-variables).
+
+On 2026-12-07, eight existing W&B core-log symlinks pointing outside the project
+were replaced with verified local file copies. Source logs in the shared cache
+were preserved. The local verification record is
+`artifacts/workspace-storage/verification.json`; historical experiment files
+and their recorded checksums were preserved.
+
 ## Credentials
 
 ```bash

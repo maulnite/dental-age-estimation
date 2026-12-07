@@ -60,6 +60,7 @@ docs/                 Research map, protocol, results, operating guide
 notebooks/archive/    Sanitized historical notebook references
 data/                 Local source data and split manifests      [ignored]
 runs/                 Per-run configs, predictions, checkpoints  [ignored]
+artifacts/            Recovered weights, verified restores, caches [ignored]
 reference-notebook/   Unmodified original Kaggle notebooks       [ignored]
 ```
 

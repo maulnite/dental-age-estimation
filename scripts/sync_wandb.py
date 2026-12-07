@@ -6,6 +6,9 @@ import subprocess
 import sys
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from dental_age.tracking import configure_storage
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -21,6 +24,7 @@ def main():
     key = os.environ.get("WANDB_API_KEY") or (secret.read_text().strip() if secret.is_file() else None)
     if not key:
         raise SystemExit("Run scripts/login_wandb.py first; shared credentials are not used.")
+    configure_storage(root)
     env = os.environ.copy()
     env.update(WANDB_API_KEY=key, WANDB_BASE_URL="https://api.wandb.ai")
     settings = yaml.safe_load(Path(args.config).read_text())["tracking"]

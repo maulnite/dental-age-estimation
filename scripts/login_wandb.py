@@ -2,16 +2,19 @@
 import getpass
 import os
 from pathlib import Path
+import sys
 
-os.environ["WANDB_BASE_URL"] = "https://api.wandb.ai"
-
-import wandb
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from dental_age.tracking import configure_storage
 
 
 def main():
     secret = Path(__file__).resolve().parents[1] / ".secrets/wandb-api-key"
     if secret.exists():
         raise SystemExit("Project credential already exists; refusing to overwrite it.")
+    configure_storage(secret.parents[1])
+    os.environ["WANDB_BASE_URL"] = "https://api.wandb.ai"
+    import wandb
     print("Open https://wandb.ai/authorize while signed into your own research account.")
     key = getpass.getpass("W&B API key for your research account (hidden): ").strip()
     if not key:

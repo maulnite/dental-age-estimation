@@ -10,6 +10,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from dental_age.provenance import file_hash, utc_now, write_json
+from dental_age.tracking import configure_storage
 
 
 def main():
@@ -29,6 +30,7 @@ def main():
     destination = Path(args.output or f"artifacts/restored/{args.run_id}").resolve()
     if destination.exists():
         raise SystemExit("Restore destination already exists; refusing to overwrite.")
+    configure_storage(root)
     os.environ["WANDB_BASE_URL"] = config["base_url"]
     import wandb
     api = wandb.Api(api_key=key, timeout=30)

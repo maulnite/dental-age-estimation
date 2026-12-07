@@ -1,0 +1,58 @@
+# Data and evaluation contract
+
+## Cleaning
+
+- Raw notebook cohort: **2,123 rows**.
+- CLEAN V2: `age_years >= 3.0`, keep first row per exact SHA-256, original
+  metadata order preserved: **2,024 images**.
+- CLEAN V3: remove the nine manually excluded IDs recorded in Notebook 02:
+  **2,015 images**. Reproduce this historical list; do not invent retrospective
+  reasons or further exclusions from prediction errors.
+- Preserve the 24 historical pHash candidate edges as connected groups. These
+  are duplicate *candidates*, not proven repeated patients. Patient identity
+  cannot be guaranteed without patient identifiers.
+- Verify metadata SHA-256 against image bytes and decode all included files.
+  Fail when schema, hashes, file resolution, or expected counts differ.
+
+## Split identities
+
+| Protocol | Cleaning | Split seed | Outer split | Inner split |
+| :-- | :-- | --: | :-- | :-- |
+| `legacy01_cleanv2_seed42` | V2 | 42 | 7-fold SGKF; test=0, val=1 | None |
+| `legacy07b_cleanv3_seed20260903` | V3 | 20260903 | 7-fold SGKF; historical holdout=0 | Development 5-fold SGKF; seed+707 |
+
+Stratify by `source + age_bin`, group by connected pHash candidate component.
+Use left-closed bins `[0,10), [10,18), [18,30), [30,45), [45,60), [60,∞)`.
+Maintain metadata order, union direction, and scikit-learn version when comparing
+with the source. Expected 07B cohort: **1,727 development / 288 holdout**.
+Equal counts alone do not prove identical membership. The notebook does not
+record a complete original software lock; generated folds must be marked
+reconstructed until confirmed against a saved historical fold map.
+
+Notebook 01 and 07B use different seeds and cleaning populations. Their holdout
+memberships must not be treated as interchangeable. The server development
+baseline uses only 07B development fold 0 for validation; it is explicitly a
+new baseline on that protocol, not an exact Notebook 01 score reproduction.
+
+## Holdout history
+
+Notebook 06 **already opened** its 288-image holdout (MAE 3.232). Reproducing its
+metrics does not make that cohort newly unseen. Subsequent model selection
+must use development data; a new confirmatory claim needs a frozen protocol and
+an independently justified test cohort. Baseline commands have no holdout
+evaluation path.
+
+OOF predictions selected by the same fold's validation labels (early stopping,
+specialist acceptance) are development estimates. Cross-fitting the fusion
+reduces direct meta-fit leakage but does not turn these into an untouched test
+estimate, especially when configurations were screened repeatedly.
+
+## Storage and provenance
+
+Git stores source/configuration and aggregate research reports. Data,
+patient-level manifests/predictions, and weights are ignored. Every data
+preparation records source identity/revision, metadata and image hashes,
+configuration, dependency versions, split digest, counts, and leakage checks.
+W&B tracks aggregate metrics, config, data-provenance artifacts, and models;
+radiographs are never uploaded by this pipeline.
+

@@ -1,0 +1,77 @@
+# Research map
+
+The source is 21 executed Kaggle notebooks supplied on 2026-12-07. Historical
+scores below are recovered from saved notebook text outputs, not rerun here.
+The notebooks contain references to CSVs/checkpoints, but those files were not
+present in this workspace at intake. W&B recovery is a separate check.
+
+| Stage | Notebook | Purpose / dependency |
+| :-- | :-- | :-- |
+| 00 | `00-dataset-forensics-leakage-audit` | Metadata integrity, exact hashes, pHash candidates, initial split |
+| 01 | `01-strong-baseline-age-regression` | CLEAN V2; EfficientNet-B0 and ConvNeXt-Tiny baseline |
+| 01.5 | `01-5-image-quality-modality-audit` | Label-independent image QC; manual exclusion candidates |
+| 02 | `02-scanner-shortcut-anatomy-ablation` | CLEAN V3; full / masked / anatomy / border views |
+| 03 | `03-cross-site-generalization-stress-test` | FKG ↔ IIUM transportability |
+| 04 | `04-domain-robust-age-regression` | Style augmentation, CORAL, DANN; IIUM → FKG |
+| 04.5 | `04-5-domain-mechanism-ablation` | Separate GRL from target BatchNorm exposure |
+| 05 | `05-age-imbalanced-regression` | Huber, LDS sampling/weighting, balanced MSE |
+| 06 | `06-final-frozen-model-holdout` | Frozen EfficientNet recipe and historical holdout evaluation |
+| 07A | `07a-pretrained-backbone-foundation-screening` | Backbone/pretraining screening |
+| 07A.1 | `07a1-pretraining-fairness-dinov3-rescue` | Frozen features and fair fine-tuning |
+| 07B | `07b-5fold-backbone-pretraining-confirmation` | Five-fold development OOF for three backbones |
+| 08A | `08a-oof-error-complementarity-crossfitted-ensemble` | Complementarity, 50/50 ConvNeXt ensemble |
+| 08B | `08b-crossfitted-smart-stacking-ageaware-gating` | Second-level stacking and age-aware gates |
+| 08C | `08c-v2-stable-head-representation-screening` | Resolution, aspect, and dual-view screening; W&B |
+| 08C recovery | `08c-recovery-saved-runs-postprocessing` | Recover 8 saved runs after categorical groupby failure |
+| 08D | `08d-crossfitted-ageaware-expert-gating` | Gate screening on 291 validation images |
+| 08E | `08e-5fold-dualview-fixed-ageaware-moe-wandb` | Full development dual-view OOF; exact 07B folds |
+| 08F | `o8f-crossfitted-dual-fusion-optimization` | Second-level cross-fitted fusion; filename typo preserved |
+| 08G | `08g-tailaware-dualview-oof-gradcam-wandb` | Tail-aware sampling, OOF Grad-CAM; one fold collapsed |
+| 08G.1 | `08g1-staged-tail-specialization-guardrails-gradcam` | Stable base, guarded specialist, fold-correct Grad-CAM |
+
+```mermaid
+flowchart LR
+    A[00 data audit] --> B[01 baseline]
+    B --> C[01.5 QC → CLEAN V3]
+    C --> D[02 shortcuts → 03 cross-site]
+    D --> E[04 / 04.5 domain mechanisms → 05 LDS]
+    E --> F[06 historical holdout opened]
+    C --> G[07A / 07A.1 screening → 07B OOF]
+    G --> H[08A / 08B ensembles]
+    H --> I[08C / 08D representation and gate screening]
+    I --> J[08E dual-view OOF → 08F fusion]
+    J --> K[08G failed tail run → 08G.1 guarded fallback]
+```
+
+## Historical anchors
+
+| Experiment | Evaluation population | Notebook-reported MAE (years) | Interpretation |
+| :-- | :-- | --: | :-- |
+| 06 EfficientNet + style + LDS | 288 historical holdout images | 3.232 | 95% CI [2.842, 3.662]; holdout already evaluated |
+| 07B DINOv3 ConvNeXt | 1,727 development OOF images | ≈2.989 | Single model; compare within the same folds |
+| 08A global 50/50 ConvNeXt | Development OOF | ≈2.8902 | Strong global reference |
+| 08E dual-view | Development OOF | 2.8841 | Complementary representation |
+| 08E global + dual 50/50 | Development OOF | 2.7986 | Simple ensemble reference |
+| 08F cross-fitted logistic fusion | Development OOF | 2.7896 | Δ CI vs 50/50 [-0.0224, 0.0020] crosses zero |
+| 08G tail-aware model | Development OOF | 5.3901 | Fold 4 collapsed; not a successful specialist |
+| 08G.1 staged/fallback | Development OOF | 2.9358 | 0/5 folds accepted Stage B; equals retrained base |
+| 08G.1 75% prior + 25% base | Development OOF | 2.7824 | Δ CI [-0.0358, 0.0034] crosses zero; blend selection is exploratory |
+
+Notebook 08G.1 does **not** establish a successful tail specialist. The small
+ensemble gains are hypotheses for confirmation, not proof of improvement.
+
+## Reproduction order
+
+1. Freeze source data and audit actual file hashes.
+2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and
+   validate the historical cohort counts. Freeze generated manifests.
+3. Run a bounded GPU smoke check, then a development baseline with W&B from
+   initialization, local artifacts, and remote checkpoint backup.
+4. Reproduce 07B per model/fold; retain all predictions/checkpoints. Confirm
+   folds against recovered 07B artifacts if available.
+5. Reproduce fixed blends, dual-view 08E, and cross-fitted fusion.
+6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
+   are verified. Do not run all historical training by default.
+
+See `experiment-ledger.md` for what actually ran on this server.
+

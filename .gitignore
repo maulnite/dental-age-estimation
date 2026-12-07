@@ -1,0 +1,36 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc
+
+# Original Kaggle notebooks contain embedded radiographs and outputs.
+/reference-notebook/
+.ipynb_checkpoints/
+
+# Data, model weights, predictions, and experiment files live outside Git.
+/data/
+/artifacts/
+/runs/
+/wandb/
+/checkpoints/
+/logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Environment and Python tooling
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.coverage
+.DS_Store
+

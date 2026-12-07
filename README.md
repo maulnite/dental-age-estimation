@@ -1,0 +1,77 @@
+<div align="center">
+
+# 🦷 Dental Age Estimation
+
+**Reproducible research on panoramic dental radiographs**  
+FKG Universitas Brawijaya × International Islamic University Malaysia
+
+![Research](https://img.shields.io/badge/status-reproduction_in_progress-176B87)
+![Evaluation](https://img.shields.io/badge/evaluation-group_aware_OOF-4477AA)
+[![W&B](https://img.shields.io/badge/tracking-Weights_%26_Biases-F5C542)](https://wandb.ai/rizalespeub-brawijaya-university/orie-dental-age-estimation)
+
+**[Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Experiment ledger](docs/experiment-ledger.md) · [Notebook archive](notebooks/)**
+
+</div>
+
+---
+
+This repository rebuilds a Kaggle research workflow as a traceable server
+pipeline: source data → verified cleaning → frozen grouped splits → training
+→ predictions and checkpoints → W&B artifacts → documented results.
+
+The starting point is **21 executed notebooks**, covering scanner shortcuts,
+cross-site transfer, imbalanced age regression, pretrained backbones,
+dual-view models, ensembles, and Grad-CAM. The original files stay intact;
+Git contains their output-free reference copies.
+
+## Research snapshot
+
+| Cohort / result | Historical notebook evidence |
+| :-- | :-- |
+| Raw → CLEAN V2 → CLEAN V3 | 2,123 → 2,024 → 2,015 images |
+| Development / historical holdout | 1,727 / 288 images |
+| Global ConvNeXt blend, development OOF | MAE ≈ **2.8902 years** |
+| Global + dual-view blend, development OOF | MAE ≈ **2.7986 years** |
+| Frozen EfficientNet, historical holdout | MAE **3.232 years**, 95% CI [2.842, 3.662] |
+
+These are **recovered historical results**, not yet reproduced server results.
+The historical holdout was already evaluated in Notebook 06. The default
+server workflow stays on development data. See the [evaluation contract](docs/data-contract.md)
+before comparing scores or making confirmatory claims.
+
+## Repository layout
+
+```text
+configs/              Explicit data, training, and W&B configuration
+src/dental_age/       Server pipeline
+scripts/              Setup and provenance utilities
+tests/                Data leakage and pipeline checks
+docs/                 Research map, protocol, results, operating guide
+notebooks/archive/    Sanitized historical notebook references
+data/                 Local source data and split manifests      [ignored]
+runs/                 Per-run configs, predictions, checkpoints  [ignored]
+reference-notebook/   Unmodified original Kaggle notebooks       [ignored]
+```
+
+## Tracking from the beginning
+
+The historical W&B destination is retained:
+
+- Entity: `rizalespeub-brawijaya-university`
+- Project: `orie-dental-age-estimation`
+- New server runs use separate groups and unique IDs; historical runs remain
+  available for comparison.
+
+Training must record its resolved config, Git revision, data/split digests,
+seed, environment, epoch metrics, predictions, and checkpoint checksums.
+Model artifacts provide a remote backup. Raw radiographs stay on the server.
+
+## Start here
+
+The first milestone establishes data provenance and a bounded development
+baseline. Exact commands and server validation results are added as the
+pipeline is verified. Follow the [experiment ledger](docs/experiment-ledger.md)
+for the actual state of reproduction.
+
+This is research software. Dataset access and redistribution follow the
+source institutions' permissions; no dataset or license grant is bundled here.

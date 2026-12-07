@@ -1,0 +1,191 @@
+[
+  {
+    "notebook": "00-dataset-forensics-leakage-audit.ipynb",
+    "original_sha256": "7d0d86dfb1fd1ba44a813ecaac3cf1124d547b68b7b40b3ad388f2025738a345",
+    "archive_sha256": "39b13ba1bbb29c503db474fe0a7fdcc438d451e15fe898d80f67cb212392f049",
+    "cells": 43,
+    "original_bytes": 1071445,
+    "archive_bytes": 32779,
+    "executed_code_cells": 21
+  },
+  {
+    "notebook": "01-5-image-quality-modality-audit.ipynb",
+    "original_sha256": "f86f8a88356d284be2386b06c54eaa19effaf103c40e0d00e7c0a164fa6e752d",
+    "archive_sha256": "e06b93c194dec77b0086cbd983cb58571a6e6f410a0ec3f599c0c8bb91380ca5",
+    "cells": 28,
+    "original_bytes": 6122231,
+    "archive_bytes": 33064,
+    "executed_code_cells": 13
+  },
+  {
+    "notebook": "01-strong-baseline-age-regression.ipynb",
+    "original_sha256": "572139b3d9ef1d4d0a39627c5b5ebe12cd3e76baeeb7d1f1e2915c8b318de429",
+    "archive_sha256": "263356a9dec37a27cd9b4db4b685bf5ca5c74d3743bf3cb038492beb1d8bdc99",
+    "cells": 46,
+    "original_bytes": 3024330,
+    "archive_bytes": 47792,
+    "executed_code_cells": 22
+  },
+  {
+    "notebook": "02-scanner-shortcut-anatomy-ablation.ipynb",
+    "original_sha256": "ef48b88db632a0b19a59697999945b7ef417dcbe3d4e86d8cf0dd763580ab1e5",
+    "archive_sha256": "90d7b1ca6a9d09fcc27044e200513e4e7c89071d0ddc992cc02d2f5be67cf93e",
+    "cells": 52,
+    "original_bytes": 1028673,
+    "archive_bytes": 54065,
+    "executed_code_cells": 25
+  },
+  {
+    "notebook": "03-cross-site-generalization-stress-test.ipynb",
+    "original_sha256": "1a04f595a9ba8b1d246f82b3e7baaba1ac4b01f43afce08289702477cf0f59f6",
+    "archive_sha256": "eb4f0eeeda369c0c3e6bef6dd52d9f193563524119534de082ff58350491e978",
+    "cells": 57,
+    "original_bytes": 622779,
+    "archive_bytes": 68244,
+    "executed_code_cells": 28
+  },
+  {
+    "notebook": "04-5-domain-mechanism-ablation.ipynb",
+    "original_sha256": "9eb333a66bfa0f0d718ab32d44ca82cb49644bc16e3f91594ee1f8287feb1907",
+    "archive_sha256": "e1846634e764b5ace666810a67aa2104ed7523b1a203c366d0f7956fb9256adf",
+    "cells": 63,
+    "original_bytes": 223153,
+    "archive_bytes": 78447,
+    "executed_code_cells": 31
+  },
+  {
+    "notebook": "04-domain-robust-age-regression.ipynb",
+    "original_sha256": "a95c78afae272495c2717d99d8ffefb2366f48db7a17d64d257f106edc73f777",
+    "archive_sha256": "0f2b8906f7d4d9e377b0da560cd19e957f0808ca4e88fe054ba215cb6b1c2f19",
+    "cells": 63,
+    "original_bytes": 385655,
+    "archive_bytes": 83317,
+    "executed_code_cells": 31
+  },
+  {
+    "notebook": "05-age-imbalanced-regression.ipynb",
+    "original_sha256": "e8d00e65c22fce3f467689db5fdae0ea6f99afaa144ae00ce5aa04f5e290c0dc",
+    "archive_sha256": "1c20f978ef6c08ed681945ae8229581fe523f27ad693323f5133b359167a8436",
+    "cells": 61,
+    "original_bytes": 453867,
+    "archive_bytes": 76827,
+    "executed_code_cells": 30
+  },
+  {
+    "notebook": "06-final-frozen-model-holdout.ipynb",
+    "original_sha256": "ff48db491fd2d458d286c057fd36fb66a3c1e7a73387e880878e0aed7efc72ae",
+    "archive_sha256": "7ca97145f4d2706ef03582998fe7c8f36478ba93855af4111d0bcf48d46794e4",
+    "cells": 70,
+    "original_bytes": 5912273,
+    "archive_bytes": 96094,
+    "executed_code_cells": 35
+  },
+  {
+    "notebook": "07a-pretrained-backbone-foundation-screening.ipynb",
+    "original_sha256": "c65ac6abd5dd97685a69530098d5520ba20ab7a634772e7e8af10042a1e9dd5f",
+    "archive_sha256": "3550964eedccae8780447aa29c5dfab4bde0dab2f204be1111b8a5455d05b667",
+    "cells": 58,
+    "original_bytes": 238185,
+    "archive_bytes": 83998,
+    "executed_code_cells": 23
+  },
+  {
+    "notebook": "07a1-pretraining-fairness-dinov3-rescue.ipynb",
+    "original_sha256": "fbf5af2e3045c668aa1c3046b13571c921f93e7bb1bfa3ddb7b85856d20f75d2",
+    "archive_sha256": "f67db99908f2b701b96a1ae0a92117f95c3693ebb6b30dc9c5f92cde89d8d76b",
+    "cells": 54,
+    "original_bytes": 219996,
+    "archive_bytes": 56322,
+    "executed_code_cells": 26
+  },
+  {
+    "notebook": "07b-5fold-backbone-pretraining-confirmation.ipynb",
+    "original_sha256": "9c7563e116f7a302908be31ea17a3d239bf78880343001ebc1a2eff6cc3cdab1",
+    "archive_sha256": "a0ba23c2662bcc1b73cce0a18e1f79d56a5c6f4347f901b68b388cc8c27bb93a",
+    "cells": 56,
+    "original_bytes": 256731,
+    "archive_bytes": 70578,
+    "executed_code_cells": 27
+  },
+  {
+    "notebook": "08a-oof-error-complementarity-crossfitted-ensemble.ipynb",
+    "original_sha256": "eb342996684b4f260499df5b2ba6cf7179f3631207560e6e45d87df1530d50eb",
+    "archive_sha256": "701c31854e52aa9b7170222b9d4ca17a00ce1e03b9498068d468c8a3b02c4332",
+    "cells": 52,
+    "original_bytes": 212507,
+    "archive_bytes": 44016,
+    "executed_code_cells": 25
+  },
+  {
+    "notebook": "08b-crossfitted-smart-stacking-ageaware-gating.ipynb",
+    "original_sha256": "6da684b272d25cbbb42d9c9d37c4ed873a7706c33b4acb13596f897111431470",
+    "archive_sha256": "d8016d06b5973b5ca884a3d73bc7432607068ba35e8def0cc0d2e2b9a3ed7ac7",
+    "cells": 46,
+    "original_bytes": 141261,
+    "archive_bytes": 54248,
+    "executed_code_cells": 22
+  },
+  {
+    "notebook": "08c-recovery-saved-runs-postprocessing.ipynb",
+    "original_sha256": "6711ab7db2b6a19877095a2ccc2909ad14087d315063f9a45d579bd8bbddffba",
+    "archive_sha256": "f7d179fe88a41d1623fb9aa812cad9b0bdfcde267afb415b202433558448c9d5",
+    "cells": 38,
+    "original_bytes": 153588,
+    "archive_bytes": 49914,
+    "executed_code_cells": 18
+  },
+  {
+    "notebook": "08c-v2-stable-head-representation-screening.ipynb",
+    "original_sha256": "ba491e96e4f2c43e82bf142eb078c3c90435fc430a84cab99387889370130bba",
+    "archive_sha256": "343ef4e0a06c3b2f71804914899d3079643307424a7102cfa40020945222a261",
+    "cells": 66,
+    "original_bytes": 2620158,
+    "archive_bytes": 113109,
+    "executed_code_cells": 26
+  },
+  {
+    "notebook": "08d-crossfitted-ageaware-expert-gating.ipynb",
+    "original_sha256": "d2ac9b35c2988d3ca1ccb7e6794c6b533ada29829b9c9f336b10ebca24c00c1e",
+    "archive_sha256": "689c87b9382d902597fcae0126fd43144559e1a688777dc6860213d0d8b9068c",
+    "cells": 40,
+    "original_bytes": 177736,
+    "archive_bytes": 55590,
+    "executed_code_cells": 19
+  },
+  {
+    "notebook": "08e-5fold-dualview-fixed-ageaware-moe-wandb.ipynb",
+    "original_sha256": "3a13aea9e886b4a0bd3379a3e517eab055559a549608eb9e67da986249a4ecdc",
+    "archive_sha256": "9773c82e879897878ea8e345f1e7bcdab71f4e4195ca9bdb7ee91ca3f6b99f74",
+    "cells": 58,
+    "original_bytes": 222265,
+    "archive_bytes": 90364,
+    "executed_code_cells": 28
+  },
+  {
+    "notebook": "08g-tailaware-dualview-oof-gradcam-wandb.ipynb",
+    "original_sha256": "db5f1cb1d14e00b5a962a22264f21f725ce7be7d0029331e13ec47f323e76a72",
+    "archive_sha256": "bba91b577b1d98e8f571166353a50b04c55166d5100f01a569a04903de0d9e65",
+    "cells": 66,
+    "original_bytes": 5830937,
+    "archive_bytes": 142740,
+    "executed_code_cells": 32
+  },
+  {
+    "notebook": "08g1-staged-tail-specialization-guardrails-gradcam.ipynb",
+    "original_sha256": "637c74ef23419329add36e85b9ea424a2a8502262cb3e8023ee9a40923894d89",
+    "archive_sha256": "ef93cdb712773b4976352a80bbbcc4be0768304eeba16c6df4ca29e80d9d16a9",
+    "cells": 71,
+    "original_bytes": 6022501,
+    "archive_bytes": 154144,
+    "executed_code_cells": 36
+  },
+  {
+    "notebook": "o8f-crossfitted-dual-fusion-optimization.ipynb",
+    "original_sha256": "eba758f126605a9a413a0fc67dcb50871edfe68a14151e58559f4d93e71065a5",
+    "archive_sha256": "e62da043bc54ea94ffe5ea3fa208f0f8e9d51942470a7a906c4d34edb9123fd7",
+    "cells": 32,
+    "original_bytes": 88267,
+    "archive_bytes": 28369,
+    "executed_code_cells": 15
+  }
+]

@@ -148,6 +148,13 @@ Matplotlib 3.6.3 installation:
 .venv/bin/python scripts/plot_cohort.py
 ```
 
+For a completed scientific development run, generate its aggregate training
+curves with:
+
+```bash
+.venv/bin/python scripts/plot_training.py runs/<completed-run-directory>
+```
+
 ## Validation and commits
 
 ```bash

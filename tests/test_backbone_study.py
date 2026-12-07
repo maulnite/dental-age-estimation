@@ -16,6 +16,35 @@ from dental_age.backbone_reporting import paired_group_bootstrap
 from dental_age.provenance import environment, file_hash
 
 
+@pytest.mark.parametrize("masked", [False, True])
+def test_stable_rope_attention_preserves_float32_outputs_gradients_state_and_rng(masked):
+    from timm.layers.attention import AttentionRope
+    from dental_age.stable_attention import StableRopeAttention
+    original = AttentionRope(dim=16, num_heads=2, num_prefix_tokens=1)
+    original.fused_attn = False
+    adapted = AttentionRope(dim=16, num_heads=2, num_prefix_tokens=1)
+    adapted.load_state_dict(original.state_dict())
+    before_rng = torch.get_rng_state().clone()
+    adapted.__class__ = StableRopeAttention
+    assert torch.equal(before_rng, torch.get_rng_state())
+    assert original.state_dict().keys() == adapted.state_dict().keys()
+    for key in original.state_dict():
+        assert torch.equal(original.state_dict()[key], adapted.state_dict()[key])
+    x = torch.randn(2, 9, 16, requires_grad=True)
+    y = x.detach().clone().requires_grad_(True)
+    mask = torch.ones(9, 9, dtype=torch.bool) if masked else None
+    if mask is not None:
+        mask[:, -1] = False
+    expected = original(x, attn_mask=mask)
+    actual = adapted(y, attn_mask=mask)
+    assert torch.equal(expected, actual)
+    expected.sum().backward()
+    actual.sum().backward()
+    assert torch.equal(x.grad, y.grad)
+    for first, second in zip(original.parameters(), adapted.parameters()):
+        assert torch.equal(first.grad, second.grad)
+
+
 def test_initial_queue_contains_exactly_required_single_seed_jobs_without_duplicates():
     study = {"models": list(REGISTRY), "folds": list(range(5)), "diagnostics": list(DIAGNOSTIC_MODELS)}
     queue = jobs(study)

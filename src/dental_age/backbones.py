@@ -14,7 +14,7 @@ REGISTRY = {
     "resnet50_imagenet": {"library": "torchvision", "architecture": "resnet50", "weights": "IMAGENET1K_V2", "features": 2048},
     "densenet121_imagenet": {"library": "torchvision", "architecture": "densenet121", "weights": "IMAGENET1K_V1", "features": 1024},
     "convnext_tiny_imagenet": {"library": "torchvision", "architecture": "convnext_tiny", "weights": "IMAGENET1K_V1", "features": 768},
-    "vit_small_patch16_dinov3": {"library": "timm", "architecture": "vit_small_patch16_dinov3.lvd1689m", "repo": "timm/vit_small_patch16_dinov3.lvd1689m", "features": 384},
+    "vit_small_patch16_dinov3": {"library": "timm", "architecture": "vit_small_patch16_dinov3.lvd1689m", "repo": "timm/vit_small_patch16_dinov3.lvd1689m", "features": 384, "attention_precision": "FP32 QK/softmax/AV intermediates; other operations retain baseline FP16 AMP"},
     "convnext_tiny_dinov3": {"library": "timm", "architecture": "convnext_tiny.dinov3_lvd1689m", "repo": "timm/convnext_tiny.dinov3_lvd1689m", "features": 768},
 }
 DIAGNOSTIC_MODELS = ("efficientnet_b0_imagenet", "convnext_tiny_imagenet", "vit_small_patch16_dinov3", "convnext_tiny_dinov3")
@@ -93,6 +93,9 @@ def build_backbone(model_id, manifest_path, feature_only=False, age_standardizat
         import timm
         model = timm.create_model(spec["architecture"], pretrained=True, num_classes=0,
                                   pretrained_cfg_overlay={"file": record["path"], "hf_hub_id": None, "url": ""})
+        if model_id == "vit_small_patch16_dinov3":
+            from .stable_attention import stabilize_dinov3_attention
+            model = stabilize_dinov3_attention(model)
         if not features:
             model.reset_classifier(1)
     if age_standardization is not None:

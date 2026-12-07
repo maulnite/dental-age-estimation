@@ -66,6 +66,7 @@ def main():
                 started = time.monotonic()
                 z = standardization if family == "diagnostic" else None
                 model = build_backbone(model_id, args.weights, age_standardization=z).cuda().train()
+                print(f"Checking {family}/{model_id}", flush=True)
                 optimizer = torch.optim.AdamW(model.parameters(), lr=2e-4, weight_decay=1e-4)
                 scaler = torch.cuda.amp.GradScaler()
                 criterion = StandardizedHuber(z["std"]) if z else nn.HuberLoss(delta=5.)
@@ -119,6 +120,7 @@ def main():
                           "model_parameters": sum(p.numel() for p in model.parameters()),
                           "optimizer_update_verified": True, "amp_backoffs": attempt,
                           "checkpoint_restore_bitwise_equal": True, "checkpoint_sha256": file_hash(path),
+                          "attention_precision": getattr(getattr(model, "backbone", model), "attention_precision", "native baseline AMP"),
                           "peak_cuda_gib": torch.cuda.max_memory_allocated() / 1024**3,
                           "seconds": time.monotonic() - started}
                 cases[f"{family}-{model_id}"] = record

@@ -97,3 +97,22 @@ preprocessing. The default library transform is not applied in addition.
 [timm model API](https://huggingface.co/docs/timm/en/reference/models),
 [DINOv3 ViT model card](https://huggingface.co/timm/vit_small_patch16_dinov3.lvd1689m),
 [DINOv3 ConvNeXt model card](https://huggingface.co/timm/convnext_tiny.dinov3_lvd1689m).
+
+The first preflight (`s3kat2kn`, retained locally under
+`artifacts/backbone-preflight/attempt-1-fp16-overflow/`) found non-finite
+ViT DINOv3 attention probabilities before any scientific run. The pinned
+Torch 1.13.1 lacks SDPA, and timm's unfused FP16 QK product overflowed in the
+first attention block. FP32 forward passed on the same real batch. The local
+adapter therefore computes QK, softmax, and AV intermediates in FP32 while
+retaining FP16 AMP for projections and the rest of training. Its state keys,
+parameters, RNG, RoPE, pooling, masks, and dropout are preserved. This explicit
+compatibility exception is recorded in resolved model configs and the GPU
+preflight report for native and diagnostic ViT jobs. All other models and the
+completed EfficientNet baseline retain their existing computation. Probes are
+FP32 for all models. No shared library or dependency was replaced.
+
+The implementation follows the numerical practice of the modern
+[PyTorch SDPA math backend](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html),
+whose intermediates remain float32 for half-precision input; it does not call
+that newer API on this older runtime. CPU output/gradient parity and real-batch
+CUDA forward/backward/restore checks cover the adapter.

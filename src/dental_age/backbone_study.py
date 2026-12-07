@@ -68,7 +68,8 @@ def resolved_config(study_path, model_id, family, fold):
     config = copy.deepcopy(load_config(policy["base_config"]))
     config.update(name=f"backbone-{family}-{model_id}", seed=study["seed"], validation_fold=fold,
                   reference="07A-07A.1-07B", deviation="Harmonized single-seed protocol; historical recipes remain separate.")
-    config["model"] = {"id": model_id, "family": family, "weights_manifest": study["weights"]}
+    config["model"] = {"id": model_id, "family": family, "weights_manifest": study["weights"],
+                       "attention_precision": REGISTRY[model_id].get("attention_precision", "native baseline AMP")}
     config["execution"] = {"pixel_cache": study["pixel_cache"]}
     config["research"] = {"policy_id": policy["id"], "policy_sha256": study["policy_sha256"],
                           "study": study["name"], "study_config": str(study_path),

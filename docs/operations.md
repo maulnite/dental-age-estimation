@@ -23,6 +23,12 @@ by Git. It does not update `~/.netrc` or replace the shared server's W&B account
 Never paste keys into commits, YAML, or chat. Training defaults to the project
 credential; an explicitly supplied `WANDB_API_KEY` can also be used.
 
+The active entity is `orieabyanm-brawijaya-university`, project
+`orie-dental-age-estimation`. Orie authorized this new destination after the
+historical `rizalespeub-brawijaya-university` workspace returned 403. Keep this
+migration distinct from recovery of historical W&B artifacts, which remains
+unverified.
+
 Hugging Face uses the `hf-orie` profile. On intake, the supplied dataset URL
 returned 404 with the current fine-grained token. A 404 cannot distinguish
 missing repositories from insufficient private-repo permissions. Verify the
@@ -74,6 +80,10 @@ After login, sync it with the project-aware helper:
 .venv/bin/python scripts/sync_wandb.py \
   runs/data-audit/wandb/offline-run-<timestamp>-<id>
 ```
+
+The helper reads the destination from `configs/baseline.yaml` and verifies the
+remote run after the CLI returns. Use `--include-synced` explicitly when moving
+a previously marked run to the newly authorized workspace.
 
 ## First training milestone
 

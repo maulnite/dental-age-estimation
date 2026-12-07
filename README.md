@@ -7,7 +7,7 @@ FKG Universitas Brawijaya × International Islamic University Malaysia
 
 ![Research](https://img.shields.io/badge/status-reproduction_in_progress-176B87)
 ![Evaluation](https://img.shields.io/badge/evaluation-group_aware_OOF-4477AA)
-[![W&B](https://img.shields.io/badge/tracking-Weights_%26_Biases-F5C542)](https://wandb.ai/rizalespeub-brawijaya-university/orie-dental-age-estimation)
+[![W&B](https://img.shields.io/badge/tracking-Weights_%26_Biases-F5C542)](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation)
 
 **[Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Run guide](docs/operations.md) · [Experiment ledger](docs/experiment-ledger.md)**
 
@@ -55,12 +55,16 @@ reference-notebook/   Unmodified original Kaggle notebooks       [ignored]
 
 ## Tracking from the beginning
 
-The historical W&B destination is retained:
+Server runs use the research account's workspace:
 
-- Entity: `rizalespeub-brawijaya-university`
+- Entity: `orieabyanm-brawijaya-university`
 - Project: `orie-dental-age-estimation`
-- New server runs use separate groups and unique IDs; historical runs remain
-  available for comparison.
+- Separate groups and unique run IDs distinguish server stages.
+
+The notebook destination was `rizalespeub-brawijaya-university` with the same
+project name. Its API returned 403 for the new account; Orie authorized the
+new workspace on 2026-12-07. Historical notebook evidence stays in the research
+map; legacy cloud runs/artifacts have not been recovered.
 
 Training must record its resolved config, Git revision, data/split digests,
 seed, environment, epoch metrics, predictions, and checkpoint checksums.
@@ -90,7 +94,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | 21 notebook references + original SHA-256 provenance | Archived; original files preserved |
 | Raw file hashes and image decoding | 2,123 / 2,123 verified |
 | CLEAN V3 and grouped development split | 2,015 images; 1,727 development; leakage 0 |
-| Cloud W&B access | Login verified as `orieabyanm`; historical project currently returns 403 |
+| Cloud W&B access | Login verified as `orieabyanm`; new workspace authorized; legacy access remains denied |
 | Scientific baseline / full reproduction | Pending authenticated run; see ledger |
 
 This is research software. Dataset access and redistribution follow the

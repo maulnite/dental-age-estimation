@@ -1,9 +1,9 @@
-"""Use the historical W&B destination; never fall back silently to offline."""
+"""Use the configured research workspace; never fall back silently to offline."""
 import os
 from pathlib import Path
 
 DEFAULT = {
-    "entity": "rizalespeub-brawijaya-university",
+    "entity": "orieabyanm-brawijaya-university",
     "project": "orie-dental-age-estimation",
     "base_url": "https://api.wandb.ai",
     "mode": "online",
@@ -31,7 +31,7 @@ def start_run(config, directory, job_type, name, run_id=None):
     return wandb.init(
         entity=settings["entity"], project=settings["project"],
         group=settings.get("group", "server-reproduction"), job_type=job_type,
-        name=name, id=run_id, resume="never", mode=mode, config=config,
+        name=name, id=run_id, resume="never" if mode == "online" else None, mode=mode, config=config,
         dir=str(directory), save_code=False,
         settings=wandb.Settings(init_timeout=60, disable_code=True),
     )

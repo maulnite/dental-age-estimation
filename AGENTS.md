@@ -9,8 +9,9 @@ Communicate with Orie primarily in Indonesian. Use `gh-orie`, `hf-orie`, and
 - Preserve `reference-notebook/` byte for byte. Commit only sanitized copies in
   `notebooks/archive/`; those have outputs and attachments removed.
 - Keep radiographs, patient-level metadata/predictions, checkpoints, credentials,
-  and W&B local files out of Git. Log aggregate metrics and checkpoint artifacts
-  to the existing W&B project. Do not upload radiographs to W&B.
+  and W&B local files out of Git. Use the W&B destination in `configs/`: the
+  user authorized migration to the new account's workspace after legacy access
+  was denied. Do not upload radiographs to W&B.
 - Use the project `.venv`; do not replace shared Python packages.
 - Record config, Git commit/dirty state, seed, environment, data hashes, split
   identity, metrics, and artifact checksums for every experiment.
@@ -21,4 +22,3 @@ Communicate with Orie primarily in Indonesian. Use `gh-orie`, `hf-orie`, and
 - Keep changes small enough to review; commit and push meaningful milestones.
 - Respect existing GPU processes. Start with small batches; do not run the
   entire historical experiment suite automatically.
-

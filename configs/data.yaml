@@ -68,7 +68,7 @@ expected:
   development: 1727
   holdout: 288
 tracking:
-  entity: rizalespeub-brawijaya-university
+  entity: orieabyanm-brawijaya-university
   project: orie-dental-age-estimation
   base_url: https://api.wandb.ai
   group: server-00-data-audit

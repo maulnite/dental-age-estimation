@@ -4,11 +4,14 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import yaml
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run_directory")
+    parser.add_argument("--config", default="configs/baseline.yaml")
+    parser.add_argument("--include-synced", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     path = Path(args.run_directory).resolve()
@@ -20,9 +23,24 @@ def main():
         raise SystemExit("Run scripts/login_wandb.py first; shared credentials are not used.")
     env = os.environ.copy()
     env.update(WANDB_API_KEY=key, WANDB_BASE_URL="https://api.wandb.ai")
-    subprocess.run([sys.executable,"-m","wandb","sync",str(path),
-                    "--entity","rizalespeub-brawijaya-university",
-                    "--project","orie-dental-age-estimation"], env=env, check=True)
+    settings = yaml.safe_load(Path(args.config).read_text())["tracking"]
+    command = [sys.executable,"-m","wandb","sync",str(path),
+               "--entity",settings["entity"],"--project",settings["project"]]
+    if args.include_synced:
+        command.append("--include-synced")
+    subprocess.run(command, env=env, check=True)
+    # CLI success alone did not prove access on the old workspace; verify remotely.
+    import wandb
+    os.environ["WANDB_BASE_URL"] = "https://api.wandb.ai"
+    run_files = list(path.glob("run-*.wandb"))
+    if len(run_files) != 1:
+        raise SystemExit("Expected exactly one local .wandb run file")
+    run_id = run_files[0].stem.removeprefix("run-")
+    try:
+        remote = wandb.Api(api_key=key, timeout=30).run(f"{settings['entity']}/{settings['project']}/{run_id}")
+        print("Verified remote run:",remote.url)
+    except Exception as error:
+        raise SystemExit(f"Sync CLI finished but remote verification failed ({type(error).__name__})") from None
 
 
 if __name__ == "__main__":

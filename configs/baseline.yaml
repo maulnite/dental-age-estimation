@@ -32,11 +32,10 @@ training:
   cpu_threads: 4
   gpu_memory_fraction: 0.20
 tracking:
-  entity: rizalespeub-brawijaya-university
+  entity: orieabyanm-brawijaya-university
   project: orie-dental-age-estimation
   base_url: https://api.wandb.ai
   group: server-01-development-baseline
   mode: online
   upload_checkpoints: true
   upload_predictions: true
-

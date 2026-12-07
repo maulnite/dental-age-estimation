@@ -46,3 +46,10 @@ See the [frozen specification](../../configs/backbone-study.yaml),
 probe predictions without refitting; the CSV precision correction is recorded
 in the frozen specification and experiment ledger. Final native OOF, probe and
 diagnostic results will be reported separately after the queue completes.
+
+A subsequent startup check at **2026-12-07T19:37:30.043144+00:00** confirmed actual native
+fine-tuning: ResNet-50 fold 0 completed epoch 1 with
+**80 optimizer updates**, and its best-checkpoint upload
+was acknowledged before the epoch log. [Training run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/d6401ef7).
+The controller and GPU child remained alive; other users' GPU processes
+were unchanged. Further training is left running in background.

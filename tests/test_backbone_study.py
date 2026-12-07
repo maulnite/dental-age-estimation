@@ -17,15 +17,17 @@ from dental_age.provenance import environment, file_hash
 
 
 @pytest.mark.parametrize("masked", [False, True])
-def test_stable_rope_attention_preserves_float32_outputs_gradients_state_and_rng(masked):
-    from timm.layers.attention import AttentionRope
-    from dental_age.stable_attention import StableRopeAttention
-    original = AttentionRope(dim=16, num_heads=2, num_prefix_tokens=1)
+@pytest.mark.parametrize("fused,separate", [(True, False), (True, True), (False, False)])
+def test_stable_rope_attention_preserves_float32_outputs_gradients_state_and_rng(masked, fused, separate):
+    from timm.models.eva import EvaAttention
+    from dental_age.stable_attention import StableEvaAttention
+    settings = dict(dim=16, num_heads=2, num_prefix_tokens=1, norm_layer=nn.LayerNorm, qkv_fused=fused, qkv_bias_separate=separate)
+    original = EvaAttention(**settings)
     original.fused_attn = False
-    adapted = AttentionRope(dim=16, num_heads=2, num_prefix_tokens=1)
+    adapted = EvaAttention(**settings)
     adapted.load_state_dict(original.state_dict())
     before_rng = torch.get_rng_state().clone()
-    adapted.__class__ = StableRopeAttention
+    adapted.__class__ = StableEvaAttention
     assert torch.equal(before_rng, torch.get_rng_state())
     assert original.state_dict().keys() == adapted.state_dict().keys()
     for key in original.state_dict():
@@ -43,6 +45,18 @@ def test_stable_rope_attention_preserves_float32_outputs_gradients_state_and_rng
     assert torch.equal(x.grad, y.grad)
     for first, second in zip(original.parameters(), adapted.parameters()):
         assert torch.equal(first.grad, second.grad)
+
+
+def test_pinned_dinov3_factory_uses_eva_attention_and_adapts_all_twelve_blocks():
+    import timm
+    from dental_age.stable_attention import StableEvaAttention, stabilize_dinov3_attention
+    model = timm.create_model(REGISTRY['vit_small_patch16_dinov3']['architecture'], pretrained=False, num_classes=0)
+    keys = list(model.state_dict())
+    rng = torch.get_rng_state().clone()
+    stabilize_dinov3_attention(model)
+    assert sum(isinstance(m, StableEvaAttention) for m in model.modules()) == 12
+    assert list(model.state_dict()) == keys
+    assert torch.equal(rng, torch.get_rng_state())
 
 
 def test_initial_queue_contains_exactly_required_single_seed_jobs_without_duplicates():

@@ -68,3 +68,10 @@ pins their exact SHA-256 values and source implementations.
 To repeat the real-data tensor check after the frozen proof exists, pass
 `--output artifacts/verification/cache-input-recheck.json`. The verifier
 refuses to overwrite the original proof.
+
+[Source consistency verification](baseline-source-verification.json) confirms
+that the model factory, augmentation, seed/worker functions, prediction,
+checkpoint save helper, and training epoch loop are unchanged from fold 0.
+The metric module is byte-identical and all five runs recorded the same
+relevant package versions. The source changes are confined to optional input
+loading and tracking/provenance integration.

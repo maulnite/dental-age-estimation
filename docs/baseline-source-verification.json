@@ -1,0 +1,46 @@
+{
+  "verified_at": "2026-12-07T11:18:33.739983+00:00",
+  "verification_git": {
+    "commit": "3f0894dd7b5207237016bafda5bd463cd5786af5",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "scope": "code-and-runtime-consistency-not-a-new-experiment",
+  "original_training_commit": "533fd10656e7c91d134194de8d2d30a526d868e4",
+  "current_trainer_sha256": "3d7e524c71ef60aaa4ea7dd39f88bbf2cf59fddc9613df7ead06c8f71f84b9f6",
+  "unchanged_scientific_function_ast_sha256": {
+    "seed_everything": "f02ecf756526a59a95fc30a25d933ca258c2c737035031cf28f1d6dbf04b5d77",
+    "seed_worker": "2b7145d15d91a8dac5e11de7b4505ef54d31ac88641a738a5ca8aea754f6b660",
+    "transforms": "e9281fe33d5b1325f3417c3ab56cc42ff445d0bbceff76652992a81492e22a29",
+    "lds_weights": "701d72ca0defd9f49208bbf68a84a05378ecbf7a05fe41acffe97084575bb843",
+    "build_model": "0dfe0e2e20addd3b2364cfbb1cd985b39acccb87522ce1b628664302b3f61af1",
+    "atomic_save": "549dce7001ecaaf0013f25e5bf4b6f9bc7359261ded22b0dbb255d002af70d97",
+    "predict": "1ec11dddc4d4215fecd74177b162bb8689503b922eb460420887d1ae0d3cd1da"
+  },
+  "unchanged_training_epoch_loop": true,
+  "epoch_loop_ast_sha256": "7b5c959937833e2296bd1fa28508c699703be6dc922c82e1cd1a31a15ae948d8",
+  "metrics_source_unchanged": true,
+  "metrics_source_sha256": "a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e",
+  "runtime_package_versions_identical": true,
+  "packages": {
+    "numpy": "1.24.1",
+    "pandas": "1.5.3",
+    "scikit-learn": "1.2.1",
+    "Pillow": "9.4.0",
+    "PyYAML": "6.0.3",
+    "torch": "1.13.1+cu116",
+    "torchvision": "0.14.1+cu116",
+    "timm": "1.0.30",
+    "wandb": "0.23.1",
+    "huggingface-hub": "0.36.2",
+    "pytest": "8.4.2"
+  },
+  "development_manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "run_ids": [
+    "e94464b8",
+    "55ce3a6d",
+    "cf5af2f4",
+    "956f64ce",
+    "de3d60f2"
+  ]
+}

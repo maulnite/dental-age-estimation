@@ -14,11 +14,12 @@ Completed folds, each with a verified W&B model bundle:
 | 0 | 345 | 2.7152 | 20 / 20 | [e94464b8](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e94464b8) |
 | 1 | 348 | 2.9356 | 16 / 20 | [55ce3a6d](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/55ce3a6d) |
 | 2 | 343 | 2.9074 | 13 / 18 | [cf5af2f4](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/cf5af2f4) |
+| 3 | 346 | 3.5390 | 4 / 9 | [956f64ce](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/956f64ce) |
 
 Fold 1's completed training was preserved after a W&B client-ID upload error;
 its bundle was uploaded by resuming the same cloud run without retraining.
-All three completed model bundles were downloaded and all nine listed checksums
-matched for each. The full OOF score is still pending folds 3–4. Those folds use
+All four completed model bundles were downloaded and all nine listed checksums
+matched for each. The full OOF score is still pending fold 4. Folds 3–4 use
 an [audited, pixel-equivalent resize cache](docs/pixel-cache-execution.md);
 the scientific model configuration and validation protocol are unchanged.
 

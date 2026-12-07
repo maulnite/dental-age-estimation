@@ -1,0 +1,52 @@
+# Experiment results
+
+## First server baseline — completed 2026-12-07
+
+**EfficientNet-B0 · development fold 0 · 20 epochs**
+
+| Metric | Result |
+| :-- | --: |
+| Validation MAE | **2.7152 years** |
+| Validation RMSE | 3.9234 years |
+| R² | 0.9174 |
+| Training / validation images | 1,382 / 345 |
+| Selected / completed epoch | 20 / 20 |
+
+[Full report and subgroup results](docs/results/2026-12-07-baseline-fold0.md) ·
+[W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e94464b8) ·
+[Training configuration](configs/baseline.yaml)
+
+![Baseline training curves](docs/assets/baseline-fold0-training.svg)
+
+This score uses one development validation fold, with checkpoint selection by
+validation MAE. Five-fold training is not yet complete. The historical holdout
+was excluded.
+
+## Find the local files
+
+Open this directory on the server, relative to the repository root:
+
+```text
+runs/20261207T065843Z-baseline-efficientnet-development-f0-e94464b8/
+├── best.pt                     Selected model and full training state
+├── last.pt                     Final model and full training state
+├── best-metrics.json           Aggregate validation metrics
+├── subgroup-metrics.json       Metrics by source and age bin
+├── validation_predictions.csv  Per-image validation predictions
+├── history.csv                 Epoch metrics and timing
+├── config.json                 Resolved run configuration
+├── provenance.json             Git, environment, data and split identity
+├── checksums.json              Artifact SHA-256 values
+└── result.json                 Completion status and selected epoch
+```
+
+`runs/` is excluded from Git, so these files exist locally but are not shown in
+the GitHub file browser. Some editor search views may also omit ignored files.
+The reports and aggregate figures are committed here; model bundles are backed
+up to the private W&B project. The baseline bundle was downloaded again and all
+nine listed file checksums matched. Its local restore proof is
+`artifacts/restored/e94464b8/RESTORE_VERIFICATION.json`.
+
+For all experiment stages and recovered Kaggle results, see the
+[experiment ledger](docs/experiment-ledger.md) and
+[historical recovery report](docs/legacy-recovery.md).

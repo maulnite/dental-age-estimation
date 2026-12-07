@@ -9,7 +9,7 @@ FKG Universitas Brawijaya × International Islamic University Malaysia
 ![Evaluation](https://img.shields.io/badge/evaluation-group_aware_OOF-4477AA)
 [![W&B](https://img.shields.io/badge/tracking-Weights_%26_Biases-F5C542)](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation)
 
-**[Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Run guide](docs/operations.md) · [Experiment ledger](docs/experiment-ledger.md)**
+**[Results](RESULTS.md) · [Research map](docs/research-map.md) · [Data contract](docs/data-contract.md) · [Run guide](docs/operations.md) · [Experiment ledger](docs/experiment-ledger.md)**
 
 </div>
 
@@ -23,6 +23,11 @@ The starting point is **21 executed notebooks**, covering scanner shortcuts,
 cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
+
+**Latest server result:** EfficientNet-B0 completed 20 epochs on development
+fold 0: validation MAE **2.7152 years** (345 images).
+Open **[RESULTS.md](RESULTS.md)** for the report, training curves, W&B run, and
+the location of local checkpoints and predictions.
 
 ## Research snapshot
 

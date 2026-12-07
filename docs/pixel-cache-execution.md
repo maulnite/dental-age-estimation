@@ -51,6 +51,7 @@ continue under the original source-only guard.
 
 ```bash
 .venv/bin/python scripts/build_pixel_cache.py
+.venv/bin/python scripts/verify_pixel_cache.py
 ```
 
 The cache must pass its complete pixel audit before generating and freezing
@@ -63,3 +64,7 @@ bitwise, with matching labels and order. The local audit and proof are in
 `data/cache/baseline-rgb-256x512-v1/`; the
 [frozen execution specification](../configs/baseline-cv-cache-execution.yaml)
 pins their exact SHA-256 values and source implementations.
+
+To repeat the real-data tensor check after the frozen proof exists, pass
+`--output artifacts/verification/cache-input-recheck.json`. The verifier
+refuses to overwrite the original proof.

@@ -1,0 +1,21 @@
+name: baseline-efficientnet-fivefold-v1
+baseline_config: configs/baseline.yaml
+baseline_config_sha256: 49054169c571ca60b46976db7bb25f8c47f4666daad3608df34ebf8fb4283054
+development_manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+training_source_sha256: 14f925459be560595d23fe6d8a3b1ea9d508915eecde58640454066b538356c4
+metrics_source_sha256: a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e
+folds: [0, 1, 2, 3, 4]
+reuse_completed:
+  0: runs/20261207T065843Z-baseline-efficientnet-development-f0-e94464b8
+output: runs/baseline-efficientnet-fivefold-v1
+evaluation:
+  population: development-only
+  checkpoint_selection: per-fold validation MAE
+  primary_metric: pooled OOF MAE
+  historical_holdout_evaluated: false
+  interpretation: validation-selected development estimate
+  seed_policy: identical baseline seed 20260903 in every fold
+resources:
+  concurrent_training_processes: 1
+  cpu_threads: 4
+  gpu_memory_fraction: 0.20

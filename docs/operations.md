@@ -62,7 +62,7 @@ until an independently retrievable, pinned source is confirmed.
 ```bash
 .venv/bin/python -m dental_age.cli prepare \
   --config configs/data.yaml \
-  --output data/processed/legacy-v1
+  --output data/processed/legacy-v2
 ```
 
 Preparation hashes and decodes every raw image, validates the notebook data

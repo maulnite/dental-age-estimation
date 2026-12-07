@@ -3,7 +3,7 @@ reference: 01-strong-baseline-age-regression
 deviation: "Notebook 01 model recipe on 07B development folds; not an exact historical score reproduction."
 seed: 20260903
 data:
-  prepared_dir: data/processed/legacy-v1
+  prepared_dir: data/processed/legacy-v2
   manifest: development.csv
 validation_fold: 0
 model:

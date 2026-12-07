@@ -12,7 +12,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     audit = sub.add_parser("prepare", help="Hash/decode source images and freeze historical split reconstructions")
     audit.add_argument("--config", default="configs/data.yaml")
-    audit.add_argument("--output", default="data/processed/legacy-v1")
+    audit.add_argument("--output", default="data/processed/legacy-v2")
     audit.add_argument("--tracking-mode", choices=["online", "offline", "disabled"])
     train = sub.add_parser("train", help="Train on the development manifest only")
     train.add_argument("--config", default="configs/baseline.yaml")

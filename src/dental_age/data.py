@@ -80,6 +80,9 @@ def verify_image(item):
 
 def prepare_data(config, output):
     root, output = Path(config["data_root"]), Path(output)
+    if output.exists():
+        raise FileExistsError(f"Prepared directory already exists: {output}; choose a new output")
+    source = json.loads(Path(config["source_record"]).read_text())
     metadata_path = root / "combined/metadata.csv"
     meta = pd.read_csv(metadata_path)
     required = {"sample_id", "file_name", "source", "age_years", "sha256"}
@@ -126,8 +129,6 @@ def prepare_data(config, output):
     v3[columns].to_csv(output / "cleanv3_all_roles.csv", index=False)
     dev[columns + ["cv_fold"]].to_csv(output / "development.csv", index=False)
     write_json(output / "data-config.json", config)
-    source_record = Path(config["source_record"])
-    source = json.loads(source_record.read_text())
     summary = {
         "created_at": utc_now(), "source": source, "git": git_state(),
         "environment": environment(), "data_root": str(root.resolve()),

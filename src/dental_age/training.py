@@ -199,6 +199,9 @@ def train_model(config, smoke=False):
                 raise ValueError("Pixel cache was built from a different development manifest")
             provenance["pixel_cache"] = config["execution"]["pixel_cache"]
             write_json(directory / "provenance.json", provenance)
+            cache_artifact = config["execution"]["pixel_cache"].get("artifact")
+            if cache_artifact and config["tracking"]["mode"] == "online":
+                run.use_artifact(cache_artifact, type="data-provenance")
         train_ds = DentalDataset(train, root, transforms(config["image"], True), cache=cache)
         val_ds = DentalDataset(val, root, transforms(config["image"], False), cache=cache)
         val_loader = DataLoader(val_ds, batch_size=settings["batch_size"], shuffle=False,

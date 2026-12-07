@@ -109,6 +109,8 @@ def main():
                     if execution and fold in execution["folds"]:
                         command.extend(["--pixel-cache-audit", execution["pixel_cache"]["audit"],
                                         "--pixel-cache-audit-sha256", execution["pixel_cache"]["audit_sha256"]])
+                        if execution["pixel_cache"].get("artifact"):
+                            command.extend(["--pixel-cache-artifact", execution["pixel_cache"]["artifact"]])
                     child = subprocess.Popen(command,
                                 stdout=output, stderr=subprocess.STDOUT, cwd=root)
                     state["folds"][str(fold)] = {"status": "running", "pid": child.pid, "started_at": utc_now()}

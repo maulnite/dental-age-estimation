@@ -21,6 +21,7 @@ def main():
     train.add_argument("--tracking-mode", choices=["online", "offline", "disabled"])
     train.add_argument("--pixel-cache-audit")
     train.add_argument("--pixel-cache-audit-sha256")
+    train.add_argument("--pixel-cache-artifact")
     sub.add_parser("doctor", help="Display credential-free runtime provenance")
     args = parser.parse_args()
     if args.command == "doctor":
@@ -55,6 +56,8 @@ def main():
         if args.pixel_cache_audit:
             config["execution"] = {"pixel_cache": {"audit": args.pixel_cache_audit,
                                                    "audit_sha256": args.pixel_cache_audit_sha256}}
+            if args.pixel_cache_artifact:
+                config["execution"]["pixel_cache"]["artifact"] = args.pixel_cache_artifact
         train_model(config, smoke=args.smoke)
 
 

@@ -197,7 +197,7 @@ def train_model(config, smoke=False):
         run.summary.update({"dummy_val_mae":dummy["mae"], "train_n":len(train), "validation_n":len(val),
                             "holdout_evaluated":False, "manifest_sha256":provenance["manifest_sha256"],
                             "git_commit":provenance["git"]["commit"], "scope":config["scope"]})
-        best_score, bad_epochs, history = float("inf"), 0, []
+        best_score, best_epoch, bad_epochs, history = float("inf"), None, 0, []
         max_batches = 2 if smoke else None
         for epoch in range(1, settings["epochs"]+1):
             start = time.monotonic()
@@ -246,7 +246,9 @@ def train_model(config, smoke=False):
                 raise ValueError(f"Unknown selection criterion: {selection}")
             score = metrics["mae"] if selection == "mae" else 0.5*(metrics["mae"]+metrics["macro_mae"])
             improved = score < best_score - 1e-4
-            best_score = min(best_score, score)
+            if improved:
+                best_score = score
+                best_epoch = epoch
             bad_epochs = 0 if improved else bad_epochs+1
             row = {"epoch":epoch, "train_loss":total_loss/seen, "val_mae":metrics["mae"],
                    "optimizer_steps":optimizer_steps, "amp_skipped_steps":skipped_steps,
@@ -277,6 +279,7 @@ def train_model(config, smoke=False):
         best_predictions = pd.read_csv(directory/"validation_predictions.csv")
         write_json(directory/"subgroup-metrics.json", subgroup_metrics(best_predictions))
         run.summary.update({f"best_val/{k}":v for k,v in best_metrics.items() if v is not None})
+        run.summary.update({"best_epoch":best_epoch, "completed_epochs":len(history)})
         artifact_paths = [directory/p for p in ["config.json","provenance.json","history.csv","best-metrics.json","subgroup-metrics.json","dummy-validation.json"]]
         if config["tracking"].get("upload_predictions",True):
             artifact_paths.append(directory/"validation_predictions.csv")
@@ -293,7 +296,7 @@ def train_model(config, smoke=False):
         else:
             artifact_ref = None
         write_json(directory/"result.json", {"status":"complete", "scope":config["scope"],
-                    "best_metrics":best_metrics, "epochs":len(history), "artifact":artifact_ref,
+                    "best_metrics":best_metrics, "epochs":len(history), "best_epoch":best_epoch, "artifact":artifact_ref,
                     "wandb_url":run.url, "holdout_evaluated":False})
         print(f"Completed: {directory}", flush=True)
     return directory

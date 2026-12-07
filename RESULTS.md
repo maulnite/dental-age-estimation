@@ -7,6 +7,18 @@ run sequentially. Live local status is
 in its `logs/` subdirectory. A complete OOF score will be reported only after
 all 1,727 development images have validated out-of-fold predictions.
 
+Completed folds, each with a verified W&B model bundle:
+
+| Fold | Validation images | MAE (years) | Selected / completed epoch | Run |
+| :-- | --: | --: | --: | :-- |
+| 0 | 345 | 2.7152 | 20 / 20 | [e94464b8](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e94464b8) |
+| 1 | 348 | 2.9356 | 16 / 20 | [55ce3a6d](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/55ce3a6d) |
+
+Fold 1's completed training was preserved after a W&B client-ID upload error;
+its bundle was uploaded by resuming the same cloud run without retraining.
+Both completed model bundles were downloaded and all nine listed checksums
+matched for each. The full OOF score is still pending folds 2–4.
+
 ## First server baseline — completed 2026-12-07
 
 **EfficientNet-B0 · development fold 0 · 20 epochs**

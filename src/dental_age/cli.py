@@ -19,6 +19,8 @@ def main():
     train.add_argument("--fold", type=int)
     train.add_argument("--smoke", action="store_true", help="Two bounded batches; explicitly not a scientific result")
     train.add_argument("--tracking-mode", choices=["online", "offline", "disabled"])
+    train.add_argument("--pixel-cache-audit")
+    train.add_argument("--pixel-cache-audit-sha256")
     sub.add_parser("doctor", help="Display credential-free runtime provenance")
     args = parser.parse_args()
     if args.command == "doctor":
@@ -48,6 +50,11 @@ def main():
             config["tracking"]["mode"] = args.tracking_mode
         if args.fold is not None:
             config["validation_fold"] = args.fold
+        if bool(args.pixel_cache_audit) != bool(args.pixel_cache_audit_sha256):
+            raise ValueError("Pixel cache requires its audit path and pinned SHA-256")
+        if args.pixel_cache_audit:
+            config["execution"] = {"pixel_cache": {"audit": args.pixel_cache_audit,
+                                                   "audit_sha256": args.pixel_cache_audit_sha256}}
         train_model(config, smoke=args.smoke)
 
 

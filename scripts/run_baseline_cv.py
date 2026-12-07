@@ -25,12 +25,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--study", default="configs/baseline-cv.yaml")
     parser.add_argument("--reuse", action="append", default=[], metavar="FOLD=DIRECTORY")
+    parser.add_argument("--execution-plan", help="Explicit audited preprocessing-cache execution amendment")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     if Path.cwd().resolve() != root:
         raise SystemExit("Run from the repository root to keep all work in this workspace.")
     plan = load_config(args.study)
-    config = verify_protocol(plan)
+    execution = load_config(args.execution_plan) if args.execution_plan else None
+    config = verify_protocol(plan, execution)
     batch = Path(plan["output"])
     batch.mkdir(parents=True, exist_ok=True)
     lock = (batch / "controller.lock").open("a")
@@ -49,6 +51,14 @@ def main():
             raise SystemExit("Study protocol changed after launch.")
     else:
         write_json(frozen, {"created_at": utc_now(), "protocol": plan, "protocol_sha256": file_hash(args.study)})
+    if execution:
+        amendment = batch / "execution-amendment.json"
+        record = {"created_at": utc_now(), "specification": execution, "sha256": file_hash(args.execution_plan)}
+        if amendment.exists():
+            if json.loads(amendment.read_text())["sha256"] != record["sha256"]:
+                raise SystemExit("Execution amendment changed after launch")
+        else:
+            write_json(amendment, record)
     manifest, _, _ = load_development(config["data"]["prepared_dir"])
     directories = {int(k): str(v) for k, v in plan["reuse_completed"].items()}
     for item in args.reuse:
@@ -91,11 +101,15 @@ def main():
                 if candidates:
                     raise RuntimeError(f"Existing fold {fold} outputs found. Verify them and pass --reuse {fold}=DIRECTORY.")
                 wait_clean_git()
-                verify_protocol(plan)
+                verify_protocol(plan, execution)
                 (batch / "logs").mkdir(exist_ok=True)
                 with (batch / f"logs/fold{fold}.log").open("x") as output:
-                    child = subprocess.Popen([sys.executable, "-u", "-m", "dental_age.cli", "train",
-                                "--config", plan["baseline_config"], "--fold", str(fold)],
+                    command = [sys.executable, "-u", "-m", "dental_age.cli", "train",
+                               "--config", plan["baseline_config"], "--fold", str(fold)]
+                    if execution and fold in execution["folds"]:
+                        command.extend(["--pixel-cache-audit", execution["pixel_cache"]["audit"],
+                                        "--pixel-cache-audit-sha256", execution["pixel_cache"]["audit_sha256"]])
+                    child = subprocess.Popen(command,
                                 stdout=output, stderr=subprocess.STDOUT, cwd=root)
                     state["folds"][str(fold)] = {"status": "running", "pid": child.pid, "started_at": utc_now()}
                     update()
@@ -106,15 +120,15 @@ def main():
                 if len(candidates) != 1:
                     raise RuntimeError(f"Expected exactly one new scientific run for fold {fold}")
                 directories[fold] = str(candidates[0])
-            record, _ = validate_fold(directories[fold], fold, config, manifest, plan)
+            record, _ = validate_fold(directories[fold], fold, config, manifest, plan, execution)
             state["folds"][str(fold)] = {"status": "complete", **record}
             update()
             print(json.dumps({"fold": fold, "mae": record["metrics"]["mae"], "directory": record["directory"]}), flush=True)
         wait_clean_git()
         state["status"] = "aggregating"
         update()
-        output = aggregate_folds(plan, directories, manifest)
-        result = publish_aggregate(plan, output)
+        output = aggregate_folds(plan, directories, manifest, execution)
+        result = publish_aggregate(plan, output, execution)
         state.update(status="complete", aggregate=str(output), result=result)
         update()
         print(json.dumps(result), flush=True)

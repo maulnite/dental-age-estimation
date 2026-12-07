@@ -14,15 +14,24 @@ from .provenance import environment, file_hash, git_state, utc_now, write_json
 from .tracking import log_files, start_run
 
 
-def verify_protocol(plan):
+def verify_protocol(plan, execution=None):
     checks = {
         plan["baseline_config"]: plan["baseline_config_sha256"],
-        "src/dental_age/training.py": plan["training_source_sha256"],
+        "src/dental_age/training.py": execution["training_source_sha256"] if execution else plan["training_source_sha256"],
         "src/dental_age/metrics.py": plan["metrics_source_sha256"],
     }
     config = load_config(plan["baseline_config"])
     manifest = Path(config["data"]["prepared_dir"]) / config["data"]["manifest"]
     checks[str(manifest)] = plan["development_manifest_sha256"]
+    if execution:
+        checks[execution["source_protocol"]] = execution["source_protocol_sha256"]
+        checks["src/dental_age/pixel_cache.py"] = execution["cache_source_sha256"]
+        checks[execution["pixel_cache"]["audit"]] = execution["pixel_cache"]["audit_sha256"]
+        if execution["folds"] != [3, 4]:
+            raise ValueError("The execution amendment is restricted to folds 3 and 4")
+        audit = json.loads(Path(execution["pixel_cache"]["audit"]).read_text())
+        if not audit["all_resized_pixels_verified"] or audit["source_manifest_sha256"] != plan["development_manifest_sha256"]:
+            raise ValueError("Preprocessing cache equivalence or source identity differs")
     for name, expected in checks.items():
         if file_hash(name) != expected:
             raise ValueError(f"Frozen protocol changed: {name}")
@@ -79,7 +88,7 @@ def _same_metrics(actual, expected):
         for key in actual)
 
 
-def validate_fold(directory, fold, config, manifest, plan):
+def validate_fold(directory, fold, config, manifest, plan, execution=None):
     directory = Path(directory).resolve()
     root = Path.cwd().resolve()
     if not directory.is_relative_to(root):
@@ -91,6 +100,9 @@ def validate_fold(directory, fold, config, manifest, plan):
         raise ValueError("Expected development-only training with a cloud model bundle")
     expected_config = copy.deepcopy(config)
     expected_config.update(validation_fold=fold, scope="development-baseline")
+    cached = execution is not None and fold in execution["folds"]
+    if cached:
+        expected_config["execution"] = {"pixel_cache": execution["pixel_cache"]}
     saved_config = json.loads((directory / "config.json").read_text())
     if saved_config != expected_config:
         raise ValueError("Fold configuration differs from the frozen baseline")
@@ -108,7 +120,7 @@ def validate_fold(directory, fold, config, manifest, plan):
         raise ValueError("Fold used a different development manifest")
     if provenance["git"]["dirty"]:
         raise ValueError("Fold started with an uncommitted Git state")
-    for source, digest in (("src/dental_age/training.py", plan["training_source_sha256"]),
+    for source, digest in (("src/dental_age/training.py", execution["training_source_sha256"] if cached else plan["training_source_sha256"]),
                            ("src/dental_age/metrics.py", plan["metrics_source_sha256"])):
         content = subprocess.check_output(["git", "show", f"{provenance['git']['commit']}:{source}"])
         if hashlib.sha256(content).hexdigest() != digest:
@@ -132,7 +144,8 @@ def validate_fold(directory, fold, config, manifest, plan):
               "train_n": len(manifest) - len(predictions), "validation_n": len(predictions),
               "best_epoch": result["best_epoch"], "completed_epochs": result["epochs"],
               "measured_epoch_seconds": float(history.seconds.sum()),
-              "checksums": checksums, "metrics": named_metrics(predictions.age_years, predictions.prediction)}
+              "checksums": checksums, "pixel_cache": execution["pixel_cache"] if cached else None,
+              "metrics": named_metrics(predictions.age_years, predictions.prediction)}
     predictions["run_id"] = provenance["run_id"]
     return record, predictions
 
@@ -149,13 +162,13 @@ def combine_predictions(parts, manifest):
     return combined.set_index("sample_id").loc[manifest.sample_id].reset_index()
 
 
-def aggregate_folds(plan, directories, manifest):
-    config = verify_protocol(plan)
+def aggregate_folds(plan, directories, manifest, execution=None):
+    config = verify_protocol(plan, execution)
     if set(directories) != set(range(5)):
         raise ValueError("Five completed fold directories are required")
     records, parts = [], []
     for fold in range(5):
-        record, predictions = validate_fold(directories[fold], fold, config, manifest, plan)
+        record, predictions = validate_fold(directories[fold], fold, config, manifest, plan, execution)
         records.append(record)
         parts.append(predictions)
     oof = combine_predictions(parts, manifest)
@@ -180,11 +193,14 @@ def aggregate_folds(plan, directories, manifest):
     write_json(output / "provenance.json", {"created_at": utc_now(), "git": git_state(),
                "environment": environment(), "development_manifest_sha256": plan["development_manifest_sha256"]})
     files = [output / name for name in ("oof_predictions.csv", "fold_metrics.csv", "metrics.json", "subgroup-metrics.json", "input-runs.json", "protocol.json", "provenance.json")]
+    if execution:
+        write_json(output / "execution-amendment.json", execution)
+        files.append(output / "execution-amendment.json")
     write_json(output / "checksums.json", {path.name: file_hash(path) for path in files})
     return output
 
 
-def publish_aggregate(plan, output):
+def publish_aggregate(plan, output, execution=None):
     output = Path(output)
     if (output / "result.json").exists():
         raise ValueError("Aggregate already published; refusing to create a duplicate run")
@@ -194,9 +210,9 @@ def publish_aggregate(plan, output):
             raise ValueError("Aggregate changed before publication")
     records = json.loads((output / "input-runs.json").read_text())
     metrics = json.loads((output / "metrics.json").read_text())
-    baseline = verify_protocol(plan)
+    baseline = verify_protocol(plan, execution)
     config = {"tracking": baseline["tracking"], "scope": metrics["scope"], "protocol": plan,
-              "input_run_ids": [record["run_id"] for record in records]}
+              "input_run_ids": [record["run_id"] for record in records], "execution_amendment": execution}
     directory = Path(plan["output"]) / "summary-run"
     with start_run(config, directory, "cv-summary", plan["name"]) as run:
         for record in records:

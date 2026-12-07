@@ -68,18 +68,22 @@ def transforms(config, train):
 
 
 class DentalDataset(Dataset):
-    def __init__(self, frame, root, transform):
+    def __init__(self, frame, root, transform, cache=None):
         self.frame = frame.reset_index(drop=True)
         self.root = Path(root)
         self.transform = transform
+        self.cache = cache
 
     def __len__(self):
         return len(self.frame)
 
     def __getitem__(self, index):
         row = self.frame.iloc[index]
-        with Image.open(self.root / row.image_path) as image:
-            x = self.transform(image.convert("RGB"))
+        if self.cache is None:
+            with Image.open(self.root / row.image_path) as image:
+                x = self.transform(image.convert("RGB"))
+        else:
+            x = self.transform(self.cache.image(row.sample_id))
         return {"image": x, "age": torch.tensor(float(row.age_years), dtype=torch.float32),
                 "sample_id": row.sample_id}
 
@@ -187,8 +191,16 @@ def train_model(config, smoke=False):
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=settings["epochs"], eta_min=settings["min_lr"])
         scaler = torch.cuda.amp.GradScaler(enabled=amp, init_scale=settings.get("amp_init_scale",65536.0))
         criterion = nn.HuberLoss(delta=settings["huber_delta"])
-        train_ds = DentalDataset(train, root, transforms(config["image"], True))
-        val_ds = DentalDataset(val, root, transforms(config["image"], False))
+        cache = None
+        if config.get("execution", {}).get("pixel_cache"):
+            from .pixel_cache import PixelCache
+            cache = PixelCache(config["execution"]["pixel_cache"], frame, config["image"])
+            if cache.audit["source_manifest_sha256"] != provenance["manifest_sha256"]:
+                raise ValueError("Pixel cache was built from a different development manifest")
+            provenance["pixel_cache"] = config["execution"]["pixel_cache"]
+            write_json(directory / "provenance.json", provenance)
+        train_ds = DentalDataset(train, root, transforms(config["image"], True), cache=cache)
+        val_ds = DentalDataset(val, root, transforms(config["image"], False), cache=cache)
         val_loader = DataLoader(val_ds, batch_size=settings["batch_size"], shuffle=False,
                                 num_workers=settings["num_workers"], pin_memory=device.type=="cuda",
                                 worker_init_fn=seed_worker, generator=torch.Generator().manual_seed(seed))

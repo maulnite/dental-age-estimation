@@ -52,3 +52,20 @@ recipe, even though development membership and folds match.
 Retain per-fold predictions and best/last checkpoints in `runs/`, back up each
 fold to W&B, then create a separate aggregate OOF artifact with lineage to the
 five model bundles. Commit only aggregate reports and figures to GitHub.
+
+## Execution amendment — 2026-12-07
+
+After profiling CPU image loading, a deterministic resize cache was built and
+audited for all 1,727 development images. Every stored RGB resize matched its
+canonical pixel hash. An additional real-data check compared 120 augmented
+image-tensor pairs from 40 images at epochs 1, 7, and 20 using shuffled batches
+of 16 and two workers: images, labels, and ordering were bitwise identical.
+
+Folds 0–2 retain the original raw-image path. Folds 3–4 may use the cache only
+through the separately frozen [execution specification](../configs/baseline-cv-cache-execution.yaml).
+This changes the optional loading path and its trainer source digest, while
+preserving all model hyperparameters, resize output, augmentation, sampler
+seeds, optimizer update rules, and checkpoint-selection rules. The original source
+specification and local protocol snapshot remain intact. The full audit and
+equivalence proof accompany the aggregate OOF artifact. See the
+[cache implementation and checks](pixel-cache-execution.md).

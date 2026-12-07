@@ -55,3 +55,11 @@ continue under the original source-only guard.
 
 The cache must pass its complete pixel audit before generating and freezing
 the execution specification or starting either cached fold.
+
+The audit passed for **1,727/1,727** development images in 79.83 seconds and is
+backed up in [W&B run x0n1t5f6](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/x0n1t5f6).
+All **120 real-data tensor pairs** from 40 images at epochs 1/7/20 also matched
+bitwise, with matching labels and order. The local audit and proof are in
+`data/cache/baseline-rgb-256x512-v1/`; the
+[frozen execution specification](../configs/baseline-cv-cache-execution.yaml)
+pins their exact SHA-256 values and source implementations.

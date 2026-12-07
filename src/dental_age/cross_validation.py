@@ -27,11 +27,15 @@ def verify_protocol(plan, execution=None):
         checks[execution["source_protocol"]] = execution["source_protocol_sha256"]
         checks["src/dental_age/pixel_cache.py"] = execution["cache_source_sha256"]
         checks[execution["pixel_cache"]["audit"]] = execution["pixel_cache"]["audit_sha256"]
+        checks[execution["equivalence_proof"]["path"]] = execution["equivalence_proof"]["sha256"]
         if execution["folds"] != [3, 4]:
             raise ValueError("The execution amendment is restricted to folds 3 and 4")
         audit = json.loads(Path(execution["pixel_cache"]["audit"]).read_text())
         if not audit["all_resized_pixels_verified"] or audit["source_manifest_sha256"] != plan["development_manifest_sha256"]:
             raise ValueError("Preprocessing cache equivalence or source identity differs")
+        proof = json.loads(Path(execution["equivalence_proof"]["path"]).read_text())
+        if not proof["all_tensors_identical"] or not proof["labels_and_order_identical"] or proof["cache_audit_sha256"] != execution["pixel_cache"]["audit_sha256"]:
+            raise ValueError("Augmented input equivalence has not been verified")
     for name, expected in checks.items():
         if file_hash(name) != expected:
             raise ValueError(f"Frozen protocol changed: {name}")
@@ -196,6 +200,11 @@ def aggregate_folds(plan, directories, manifest, execution=None):
     if execution:
         write_json(output / "execution-amendment.json", execution)
         files.append(output / "execution-amendment.json")
+        for name, original in (("preprocessing-cache-audit.json", execution["pixel_cache"]["audit"]),
+                               ("augmentation-equivalence.json", execution["equivalence_proof"]["path"])):
+            path = output / name
+            path.write_bytes(Path(original).read_bytes())
+            files.append(path)
     write_json(output / "checksums.json", {path.name: file_hash(path) for path in files})
     return output
 

@@ -1,0 +1,15 @@
+name: baseline-fivefold-pixel-equivalent-cache-v1
+source_protocol: configs/baseline-cv.yaml
+source_protocol_sha256: 1981acea70950833140a8e9d1cda5f47c3c21714d2072f54e9feae3862bb2382
+folds: [3, 4]
+training_source_sha256: 3d7e524c71ef60aaa4ea7dd39f88bbf2cf59fddc9613df7ead06c8f71f84b9f6
+cache_source_sha256: 467abb8fc3ed3cc9005de97e66ae10026951578020ec6c5ffd5cbdda24dd3717
+pixel_cache:
+  audit: data/cache/baseline-rgb-256x512-v1/audit.json
+  audit_sha256: 80dc3bd0cb524bff743151214e16dc23c9fde82bd820014fb15d25af732bf557
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/baseline-resize-cache-audit-v1:v0
+equivalence_proof:
+  path: data/cache/baseline-rgb-256x512-v1/augmentation-equivalence.json
+  sha256: 20d86a454457b66e0ae99a5c557e90b3acf63df4eb149a974ed615a659098a86
+scientific_configuration_changed: false
+reason: Cache deterministic RGB resize only; all 1727 stored resized images verified and 120 real augmented input tensor pairs bitwise identical.

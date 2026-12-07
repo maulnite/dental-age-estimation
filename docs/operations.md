@@ -186,7 +186,12 @@ at a time, verifies completed folds, and publishes a complete development OOF
 bundle with lineage to each model artifact:
 
 ```bash
-.venv/bin/python -u scripts/run_baseline_cv.py
+# Current implementation: after fold 2 completes, reuse the verified raw runs
+# and enable the audited, input-equivalent cache only for folds 3 and 4.
+.venv/bin/python -u scripts/run_baseline_cv.py \
+  --execution-plan configs/baseline-cv-cache-execution.yaml \
+  --reuse 1=runs/20261207T090810Z-baseline-efficientnet-development-f1-55ce3a6d \
+  --reuse 2=runs/20261207T101333Z-baseline-efficientnet-development-f2-cf5af2f4
 # Lightweight progress view; safe to run during training.
 .venv/bin/python scripts/status_baseline_cv.py
 ```
@@ -203,8 +208,12 @@ Aggregation requires exactly one prediction for every frozen development ID,
 correct labels and fold membership, matching configuration/source/manifest,
 and verified checkpoint/prediction checksums. It rejects smoke runs, partial
 OOF coverage, duplicates, relabelled samples, and groups spanning folds.
-New training starts only from a clean Git state. The same original training
-and metric implementations remain pinned by SHA-256.
+New training starts only from a clean Git state. The original scientific
+configuration and metric implementation remain pinned. The explicit
+[cache execution amendment](pixel-cache-execution.md) permits the additional
+input-equivalent loading path for folds 3–4; original folds 0–2 keep their
+original trainer source digest. Both implementations and the equivalence
+evidence are recorded in the final OOF artifact.
 
 The separate OOF summary run can be recovered with `scripts/restore_run.py`
 just like the per-fold model runs. OOF numerical outputs stay outside Git;

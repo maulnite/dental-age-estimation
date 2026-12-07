@@ -36,11 +36,11 @@ New server experiments follow a [common comparison protocol](docs/comparison-pro
 the same development folds, primary seed, input recipe, training budget, and
 evaluation rules within each family. Historical notebooks supply the methods;
 exact historical hyperparameter replay is optional and separately labelled.
-The next milestone is the implemented [complete backbone study](docs/backbone-study-plan.md):
+**Running in background:** the [complete backbone study](docs/backbone-study-plan.md),
 six frozen probes, five-fold comparison, and controlled-head diagnostics,
 all with training seed **20260903**. Screening summarizes the same fold-0
 runs; multi-seed is deferred to later fine-tuning robustness. It covers
-07A–07B; other research branches follow separately. Its pretrained weights,
+07A–07B; other research branches follow separately. See the [launch record](docs/results/2026-12-07-backbone-launch.md). Its pretrained weights,
 source hashes, and ten real-batch GPU checks are frozen. See the
 [background execution guide](docs/backbone-execution.md) for launch, status,
 and recovery commands.

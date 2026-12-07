@@ -228,6 +228,37 @@ The same helper supports the recovered historical model bundle. For original
 Kaggle downloads, exact split confirmation, and versioned backup procedures,
 see [historical recovery](legacy-recovery.md).
 
+### Seeded W&B artifact compatibility
+
+The pinned W&B 0.23.1 SDK generates artifact client IDs from Python's global
+RNG. Repeating a training seed across processes can reuse a client ID for a
+different artifact digest and trigger `Invalid Client ID digest`. This is
+[upstream issue 11064](https://github.com/wandb/wandb/issues/11064), fixed by
+[PR 11039](https://github.com/wandb/wandb/pull/11039).
+
+`tracking.isolate_artifact_ids()` applies that fix only for SDK 0.23.1: a
+dedicated RNG supplies IDs, both imported function references are replaced,
+and child processes reseed the private RNG after fork. Installed packages are
+unchanged. Tests verify ID independence across repeated seeds and that ID
+generation does not consume the training RNG. Scientific training uses two
+data-loader workers with explicit per-epoch Torch generators and worker seeds;
+its trainer, metric implementation, hyperparameters, and data stay pinned.
+Online best-checkpoint uploads now wait for acknowledgement, so upload errors
+surface immediately.
+
+Fold 1 completed all 20 epochs before this upload failure surfaced. Its nine
+original artifact files and checksums remain intact. To finish packaging such
+a completed run without retraining:
+
+```bash
+.venv/bin/python scripts/recover_run_artifact.py runs/<completed-training-directory>
+```
+
+The helper verifies local checksums, checkpoints, stopping criteria, metrics,
+and run identity before resuming that existing W&B run solely to upload its
+bundle. It records separate recovery provenance and creates the completion
+record only after upload succeeds. Normal new runs retain `resume=never`.
+
 The aggregate README figure can be regenerated with the existing server
 Matplotlib 3.6.3 installation:
 

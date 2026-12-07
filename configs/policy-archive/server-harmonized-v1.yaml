@@ -1,0 +1,86 @@
+# Declarative research policy, not a train CLI configuration.
+# Future experiment adapters must resolve and validate against this policy.
+id: server-harmonized-v1
+decided_on: '2026-12-07'
+status: policy-frozen-adapters-pending
+purpose: controlled-method-comparison
+historical_notebooks: method-references-and-separate-historical-results
+base_config: configs/baseline.yaml
+base_config_sha256: 49054169c571ca60b46976db7bb25f8c47f4666daad3608df34ebf8fb4283054
+metrics_source_sha256: a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e
+data:
+  manifest: data/processed/legacy-v2/development.csv
+  manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+  images: 1727
+  folds: [0, 1, 2, 3, 4]
+  split_changes_allowed_in_backbone_comparison: false
+  historical_holdout_evaluated: false
+randomness:
+  primary_training_seed: 20260903
+  identical_training_seed_in_every_fold: true
+  train_loader_seed: training_seed_plus_epoch
+  validation_loader_seed: training_seed
+  worker_seed: torch_initial_seed_mod_2pow32
+  deterministic: true
+  additional_confirmation_seeds: [20260904, 20260905]
+  additional_seeds_launched_automatically: false
+  seed_selection_from_scores_allowed: false
+shared_backbone_recipe:
+  inherited_unchanged_config_sections: [data, image, training]
+  training_seed_from: randomness.primary_training_seed
+  input_rgb: true
+  image_width: 512
+  image_height: 256
+  normalization_mean: [0.485, 0.456, 0.406]
+  normalization_std: [0.229, 0.224, 0.225]
+  augmentation: baseline
+  optimizer: AdamW
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  loss: Huber
+  huber_delta: 5.0
+  scheduler: CosineAnnealingLR
+  min_lr: 0.000001
+  max_epochs: 20
+  patience: 5
+  selection: mae
+  selection_min_delta: 0.0001
+  batch_size: 16
+  num_workers: 2
+  amp: true
+  gradient_clip_norm: 5.0
+  lds_sampling: false
+  regression_head: replace_final_classifier_with_one_linear_output
+  native_pooling_normalization_dropout: retained_and_recorded
+backbone_comparison:
+  allowed_scientific_change: backbone_and_pretraining_identity
+  planned_members:
+    - efficientnet_b0_imagenet
+    - convnext_tiny_imagenet
+    - convnext_tiny_dinov3
+  pretrained_revision_and_checksum_required: true
+  baseline_reuse: only_after_recipe_input_and_computation_equivalence_checks
+  baseline_oof_run_id: 7i7qdddo
+evaluation:
+  scope: validation-selected-development-oof
+  primary_metric: pooled_oof_mae
+  secondary_metrics: [rmse, r2, bias, macro_mae, within_1y, within_2y, within_5y]
+  tail_metrics: [tail_45plus_macro_mae, historical_tail_30plus_macro_mae]
+  subgroup_metrics: [source, age_bin]
+  complete_fold_coverage_required: true
+  matched_seed_and_fold_comparisons: true
+  confirmatory_test_claim: false
+future_families:
+  explicit_changed_factors_and_controls_required: true
+  cross_site_results_separate_from_mixed_site_oof: true
+  tuned_recipes_separate_from_common_recipe: true
+  fusion_fitting_excludes_scored_rows: true
+tracking:
+  policy_id_and_sha256_required: true
+  family_id_and_changed_factors_required: true
+  source_environment_data_weight_hashes_required: true
+  resolved_config_and_artifact_lineage_required: true
+resources:
+  concurrent_training_processes: 1
+  cpu_threads: 4
+  gpu_memory_fraction: 0.20

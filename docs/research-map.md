@@ -79,10 +79,12 @@ labelled. Stages 1–3 below are complete.
 3. Run a bounded GPU smoke check, then a development baseline with W&B from
    initialization, local artifacts, and remote checkpoint backup.
 4. Follow the [complete backbone plan](backbone-study-plan.md), covering
-   07A → 07A.1 → 07B: six frozen probes, six-model/two-seed native-head
-   screening, the separate four-model controlled-head diagnostic, and the
-   proposed six-model five-fold comparison. Validate reuse of the completed
-   EfficientNet baseline and eligible screening jobs. This extends the old
+   07A → 07A.1 → 07B: six frozen probes, six-model five-fold native-head
+   comparison, a fold-0 screening summary from those same jobs, and the
+   separate four-model controlled-head diagnostic. All initial experiments use
+   only training seed 20260903; multi-seed is deferred to later fine-tuning
+   robustness. Validate reuse of the completed EfficientNet baseline.
+   This extends the old
    three-finalist confirmation; original notebook hyperparameters and shortlist
    are not mandatory defaults for the harmonized server comparison.
 5. Implement fixed blends, dual-view 08E, and cross-fitted fusion under

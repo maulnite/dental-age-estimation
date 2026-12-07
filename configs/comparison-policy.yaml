@@ -1,8 +1,13 @@
 # Declarative research policy, not a train CLI configuration.
 # Future experiment adapters must resolve and validate against this policy.
-id: server-harmonized-v1
+id: server-harmonized-v2
 decided_on: '2026-12-07'
 status: policy-frozen-adapters-pending
+supersedes:
+  id: server-harmonized-v1
+  config: configs/policy-archive/server-harmonized-v1.yaml
+  sha256: c5433d2afb0c37987baadb1a9b4319e66a8e39a3344fa0e63cf087affa535d2c
+revision_reason: One training seed for all initial experiments; multi-seed deferred to later fine-tuning robustness; six-model backbone scope.
 purpose: controlled-method-comparison
 historical_notebooks: method-references-and-separate-historical-results
 base_config: configs/baseline.yaml
@@ -17,14 +22,21 @@ data:
   historical_holdout_evaluated: false
 randomness:
   primary_training_seed: 20260903
+  initial_training_seeds: [20260903]
+  maximum_initial_training_seeds: 1
+  initial_scope: all_exploratory_screening_fine_tuning_diagnostic_and_cv_jobs
   identical_training_seed_in_every_fold: true
   train_loader_seed: training_seed_plus_epoch
   validation_loader_seed: training_seed
   worker_seed: torch_initial_seed_mod_2pow32
   deterministic: true
-  additional_confirmation_seeds: [20260904, 20260905]
   additional_seeds_launched_automatically: false
   seed_selection_from_scores_allowed: false
+  later_fine_tuning_robustness:
+    multi_seed_enabled_by_default: false
+    reserved_training_seeds: [20260904, 20260905]
+    separate_frozen_protocol_required: true
+    matched_methods_controls_and_folds_required: true
 shared_backbone_recipe:
   inherited_unchanged_config_sections: [data, image, training]
   training_seed_from: randomness.primary_training_seed
@@ -56,8 +68,13 @@ backbone_comparison:
   allowed_scientific_change: backbone_and_pretraining_identity
   planned_members:
     - efficientnet_b0_imagenet
+    - resnet50_imagenet
+    - densenet121_imagenet
     - convnext_tiny_imagenet
+    - vit_small_patch16_dinov3
     - convnext_tiny_dinov3
+  screening_summary: reuse_same_seed_fold0_from_fivefold_matrix
+  standalone_screening_training_jobs: 0
   pretrained_revision_and_checksum_required: true
   baseline_reuse: only_after_recipe_input_and_computation_equivalence_checks
   baseline_oof_run_id: 7i7qdddo

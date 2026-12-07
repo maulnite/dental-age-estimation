@@ -37,8 +37,10 @@ the same development folds, primary seed, input recipe, training budget, and
 evaluation rules within each family. Historical notebooks supply the methods;
 exact historical hyperparameter replay is optional and separately labelled.
 The next proposed milestone is the [complete backbone study](docs/backbone-study-plan.md):
-six-candidate screening, frozen probes, controlled-head diagnostics, and
-five-fold comparison. It covers 07A–07B; other research branches follow separately.
+six frozen probes, five-fold comparison, and controlled-head diagnostics,
+all with training seed **20260903**. Screening summarizes the same fold-0
+runs; multi-seed is deferred to later fine-tuning robustness. It covers
+07A–07B; other research branches follow separately.
 
 ## Research snapshot
 

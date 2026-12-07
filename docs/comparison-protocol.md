@@ -7,12 +7,19 @@ are no longer the default target for new runs. Their original files, results,
 and provenance remain preserved. Different historical seeds or splits are not
 by themselves evidence of an error; they identify different experiments.
 
-The policy is **`server-harmonized-v1`**, recorded in
+The active policy is **`server-harmonized-v2`**, recorded in
 [comparison-policy.yaml](../configs/comparison-policy.yaml). It builds on the
 [completed five-fold baseline](results/2026-12-07-baseline-fivefold.md).
 The policy is frozen; future model adapters and their runtime validation still
 need implementation. The policy YAML is not a training CLI configuration and
 does not change existing run records or launch training.
+
+**Single-seed decision, 2026-12-07:** all initial exploratory experiments,
+including backbone fine-tuning, screening, diagnostics, and five-fold CV, use
+only training seed **20260903**. Multi-seed is deferred to a later fine-tuning
+robustness phase. Version 2 also records the expanded six-candidate backbone
+scope. The previous [version 1 policy](../configs/policy-archive/server-harmonized-v1.yaml)
+is preserved byte for byte; baseline configs, data, and completed runs are unchanged.
 
 ## Shared backbone comparison
 
@@ -22,7 +29,7 @@ Use the completed baseline recipe as the common starting point:
 | :-- | :-- |
 | Population | CLEAN V3 development only; the same 1,727 images |
 | Splits | Frozen, historically verified five-fold assignments; no re-splitting |
-| Training seed | 20260903 in every fold and every primary model run |
+| Training seed | Only 20260903 in every initial model/fold/diagnostic run |
 | Loader randomness | Train generator = seed + epoch; validation generator = seed; same two-worker seeding policy |
 | Inputs | RGB panorama, 512 W × 256 H; ImageNet mean/std normalization |
 | Augmentation | Existing baseline affine and autocontrast recipe |
@@ -101,20 +108,33 @@ selection and must be reported as such.
 
 ## Seeds and interpretation
 
-The primary pass uses one seed across methods to limit unnecessary training.
+Every initial stage uses one training seed, **20260903**, across methods.
+This applies even though the backbone training itself is technically
+fine-tuning: the deferred multi-seed phase means later optimization/robustness
+work on selected methods and matched controls, not the current exploratory
+fine-tuning jobs. Do not launch a seed sweep or a second-seed diagnostic in
+this phase. A technical retry retains the same experimental training seed.
+
 The same seed does not guarantee equal numerical behavior across architectures,
 devices, or library versions, and five folds are not five independent seed
 replicates. Keep initialization, loader/augmentation seeding, deterministic
 settings, and runtime provenance explicit. Do not select a seed because it
 produces a better score or drop an unfavorable fold.
 
-For a later robustness comparison, the additional predeclared training seeds
-are **20260904 and 20260905**, with splits unchanged. Apply that same seed set
-to every method and baseline in the claimed comparison; do not compare a
-three-seed method average against a one-seed control. These extra runs are not
-launched automatically. Report all seeds and paired fold/seed differences;
-small single-seed improvements remain provisional. Failed runs and any
-technical retries retain their provenance and an explicit reason.
+One seed means one base training seed, not constant random augmentation at
+every epoch. Keep the existing epoch/worker-derived seeds and frozen split
+seeds; these are reproducible RNG streams, not additional experimental
+replicates. In particular, do not rebuild splits when later adding training seeds.
+
+Seeds **20260904 and 20260905** remain reserved for a later, separately
+specified fine-tuning robustness comparison. They are not an active initial
+run list. Freeze that later protocol, candidates, matched controls, folds, and
+budget before execution. Apply the same training-seed set to every method and
+baseline in its claimed comparison; do not compare a three-seed method average
+against a one-seed control. Extra seeds are not launched automatically.
+Report all seeds and paired fold/seed differences; small single-seed
+improvements remain provisional. Failed runs and any technical retries retain
+their provenance and an explicit reason.
 
 Checkpoint selection still uses each validation fold's labels. All common
 OOF results remain **validation-selected development estimates**. The
@@ -130,13 +150,15 @@ than jumping directly to the three historical finalists. The
 
 1. Policy validation, six model adapters, checkpoint identities, bounded smoke
    checks, and baseline reuse checks before scientific training.
-2. Six frozen-feature probes and native-head fine-tuning screening on a shared
-   fold with two matched training seeds.
-3. A separate, four-model controlled head/target diagnostic, matching 07A.1's
-   coverage without mixing its changed regression setup into the primary ranking.
-4. Five-fold native-head comparison of all six candidates, reusing eligible
-   completed/screening runs. Expanded family specifications will version this
-   model registry while preserving the common controls above.
+2. Six frozen-feature probes, then the six-model five-fold native-head
+   comparison at seed 20260903, with eligible existing baseline runs reused.
+   Fold-0 screening is a summary of these same jobs, not a separate training batch.
+3. A separate, four-model controlled head/target diagnostic at that same seed,
+   matching 07A.1's coverage without mixing its changed regression setup into
+   the primary ranking. Its native-head controls come from the five-fold runs.
+4. Aggregate the results and complete backup/restore checks. The current plan
+   needs 25 new primary fold jobs plus four diagnostic jobs if reuse checks pass;
+   multi-seed fine-tuning robustness is deferred.
 
 The plan is proposed and no new training has started. Domain adaptation,
 anatomy ablations, dual-view, gating, and ensemble work are outside its scope;

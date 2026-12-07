@@ -44,12 +44,14 @@ folds. It is explicitly a new baseline on that protocol, not an exact Notebook
 ## Shared server comparisons
 
 Orie authorized harmonizing new methods under
-[`server-harmonized-v1`](comparison-protocol.md). The primary backbone family
+[`server-harmonized-v2`](comparison-protocol.md). The primary backbone family
 keeps the verified development manifest/folds, seed 20260903, baseline input
 and training recipe, and metric definitions fixed. Historical notebook recipes
 remain references and are not silently mixed into that controlled ranking.
 Changes that define a separate experiment, such as cross-site populations,
-must be specified in a separate family with matched controls. Existing dataset
+must be specified in a separate family with matched controls. All initial
+exploratory/diagnostic/CV runs use only training seed 20260903; later multi-seed
+fine-tuning robustness keeps these split assignments fixed. Existing dataset
 manifests and completed run provenance are preserved.
 
 ## Holdout history

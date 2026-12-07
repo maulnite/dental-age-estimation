@@ -10,6 +10,11 @@ Communicate with Orie primarily in Indonesian. Use `gh-orie`, `hf-orie`, and
   `configs/comparison-policy.yaml`. Orie authorized a harmonized protocol;
   notebook-specific recipes are historical references, not mandatory defaults.
   Freeze intended factor changes per family; preserve completed run records.
+- Use only training seed `20260903` for initial experiments, including
+  backbone fine-tuning, probes, screening, diagnostics, and CV. Multi-seed is
+  deferred to a later, separately specified fine-tuning robustness phase with
+  matched controls. Normal derived loader/worker/split seeds are preserved;
+  do not launch additional training-seed replicas during exploration.
 - Preserve `reference-notebook/` byte for byte. Commit only sanitized copies in
   `notebooks/archive/`; those have outputs and attachments removed.
 - Keep radiographs, patient-level metadata/predictions, checkpoints, credentials,

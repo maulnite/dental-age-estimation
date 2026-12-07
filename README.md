@@ -26,6 +26,8 @@ Git contains their output-free reference copies.
 
 ## Research snapshot
 
+![Cohort age distribution and frozen development folds](docs/assets/cohort-overview.svg)
+
 | Cohort / result | Historical notebook evidence |
 | :-- | :-- |
 | Raw → CLEAN V2 → CLEAN V3 | 2,123 → 2,024 → 2,015 images |
@@ -94,8 +96,11 @@ notebooks' Kaggle source and records this deviation explicitly.
 | 21 notebook references + original SHA-256 provenance | Archived; original files preserved |
 | Raw file hashes and image decoding | 2,123 / 2,123 verified |
 | CLEAN V3 and grouped development split | 2,015 images; 1,727 development; leakage 0 |
-| Cloud W&B access | Login verified as `orieabyanm`; new workspace authorized; legacy access remains denied |
-| Scientific baseline / full reproduction | Pending authenticated run; see ledger |
+| Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
+| Checkpoint recovery | Smoke checkpoint downloaded from W&B; SHA-256 matched |
+| Validation checks | 14 local tests passed; optional CI template in `ci/` |
+| Scientific baseline | Running on development fold 0; see ledger |
+| Full historical experiment suite | Research map complete; remaining stages await their ports |
 
 This is research software. Dataset access and redistribution follow the
 source institutions' permissions; no dataset or license grant is bundled here.

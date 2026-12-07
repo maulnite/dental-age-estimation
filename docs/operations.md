@@ -121,6 +121,27 @@ does **not yet expose automatic training resumption**.
 Smoke runs are marked `scope=smoke-only` in all provenance and W&B records.
 Their metrics are pipeline checks, not scientific results.
 
+## Recover artifacts
+
+```bash
+.venv/bin/python scripts/restore_run.py <wandb-run-id>
+```
+
+This downloads the final versioned model/smoke bundle into a new
+`artifacts/restored/<id>/` directory, verifies every listed SHA-256, and writes
+`RESTORE_VERIFICATION.json`. It refuses to overwrite an existing restore.
+The bundle contains config/provenance, history, numeric predictions, and
+best/last full-state checkpoints; it contains no radiographs. A restore test
+on the online smoke checkpoint confirmed that the downloaded bytes match the
+saved manifest. See the ledger for the run and artifact reference.
+
+The aggregate README figure can be regenerated with the existing server
+Matplotlib 3.6.3 installation:
+
+```bash
+.venv/bin/python scripts/plot_cohort.py
+```
+
 ## Validation and commits
 
 ```bash

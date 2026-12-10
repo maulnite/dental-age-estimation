@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="324pt" viewBox="0 0 720 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Dental Age Estimation research pipeline</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324 
+L 720 324 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 201.6 223.56 
+L 676.8 223.56 
+L 676.8 68.04 
+L 201.6 68.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 201.6 223.56 
+L 201.6 68.04 
+" clip-path="url(#pab9b390b26)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m8cefbedd01" d="M 0 0 
+L 0 3.5 
+" style="stroke: #405369; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8cefbedd01" x="201.6" y="223.56" style="fill: #405369; stroke: #405369; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="201.6" y="238.158437" transform="rotate(-0 201.6 238.158437)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 284.243478 223.56 
+L 284.243478 68.04 
+" clip-path="url(#pab9b390b26)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m8cefbedd01" x="284.243478" y="223.56" style="fill: #405369; stroke: #405369; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="284.243478" y="238.158437" transform="rotate(-0 284.243478 238.158437)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 366.886957 223.56 
+L 366.886957 68.04 
+" clip-path="url(#pab9b390b26)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m8cefbedd01" x="366.886957" y="223.56" style="fill: #405369; stroke: #405369; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="366.886957" y="238.158437" transform="rotate(-0 366.886957 238.158437)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 449.530435 223.56 
+L 449.530435 68.04 
+" clip-path="url(#pab9b390b26)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m8cefbedd01" x="449.530435" y="223.56" style="fill: #405369; stroke: #405369; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="449.530435" y="238.158437" transform="rotate(-0 449.530435 238.158437)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 532.173913 223.56 
+L 532.173913 68.04 
+" clip-path="url(#pab9b390b26)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m8cefbedd01" x="532.173913" y="223.56" style="fill: #405369; stroke: #405369; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="532.173913" y="238.158437" transform="rotate(-0 532.173913 238.158437)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 614.817391 223.56 
+L 614.817391 68.04 
+" clip-path="url(#pab9b390b26)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m8cefbedd01" x="614.817391" y="223.56" style="fill: #405369; stroke: #405369; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="614.817391" y="238.158437" transform="rotate(-0 614.817391 238.158437)">10</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: middle" x="439.2" y="257.836563" transform="rotate(-0 439.2 257.836563)">Validation MAE (years) · lower is better</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: end" x="191.6" y="106.230563" transform="rotate(-0 191.6 106.230563)">ConvNeXt-Tiny · DINOv3</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="fill: #405369; font: 10px 'DejaVu Sans'; text-anchor: end" x="191.6" y="192.967875" transform="rotate(-0 191.6 192.967875)">ConvNeXt-Tiny · ImageNet</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 201.6 75.109091 
+L 623.101477 75.109091 
+L 623.101477 100.262911 
+L 201.6 100.262911 
+z
+" clip-path="url(#pab9b390b26)" style="fill: #8a9daf"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 201.6 161.846403 
+L 313.745876 161.846403 
+L 313.745876 187.000223 
+L 201.6 187.000223 
+z
+" clip-path="url(#pab9b390b26)" style="fill: #8a9daf"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 201.6 104.599777 
+L 308.504885 104.599777 
+L 308.504885 129.753597 
+L 201.6 129.753597 
+z
+" clip-path="url(#pab9b390b26)" style="fill: #178e83"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 201.6 191.337089 
+L 326.144602 191.337089 
+L 326.144602 216.490909 
+L 201.6 216.490909 
+z
+" clip-path="url(#pab9b390b26)" style="fill: #178e83"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 201.6 223.56 
+L 676.8 223.56 
+" style="fill: none; stroke: #d6dee8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="fill: #20364b; font: 10px 'DejaVu Sans'; text-anchor: start" x="629.101477" y="90.445376" transform="rotate(-0 629.101477 90.445376)">10.2005</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #20364b; font: 10px 'DejaVu Sans'; text-anchor: start" x="319.745876" y="177.182688" transform="rotate(-0 319.745876 177.182688)">2.7140</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #20364b; font: 10px 'DejaVu Sans'; text-anchor: start" x="314.504885" y="119.936062" transform="rotate(-0 314.504885 119.936062)">2.5871</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #20364b; font: 10px 'DejaVu Sans'; text-anchor: start" x="332.144602" y="206.673374" transform="rotate(-0 332.144602 206.673374)">3.0140</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_8">
+     <path d="M 274.386094 282.044194 
+L 292.386094 282.044194 
+L 292.386094 275.744194 
+L 274.386094 275.744194 
+z
+" style="fill: #8a9daf"/>
+    </g>
+    <g id="text_14">
+     <text style="font: 9px 'DejaVu Sans'; text-anchor: start" x="299.586094" y="282.044194" transform="rotate(-0 299.586094 282.044194)">Backbone LR 2e−4 · control</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 443.192344 282.044194 
+L 461.192344 282.044194 
+L 461.192344 275.744194 
+L 443.192344 275.744194 
+z
+" style="fill: #178e83"/>
+    </g>
+    <g id="text_15">
+     <text style="font: 9px 'DejaVu Sans'; text-anchor: start" x="468.392344" y="282.044194" transform="rotate(-0 468.392344 282.044194)">Backbone LR 3e−5 · follow-up</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="fill: #173f58; font: 700 15px 'DejaVu Sans'; text-anchor: start" x="28.8" y="19.44" transform="rotate(-0 28.8 19.44)">Controlled backbone learning-rate follow-up</text>
+  </g>
+  <g id="text_17">
+   <text style="fill: #536a7b; font: 9.5px 'DejaVu Sans'; text-anchor: start" x="28.8" y="40.5" transform="rotate(-0 28.8 40.5)">Fold 0 · 345 development validation images · seed 20260903 · head LR fixed at 2e−4</text>
+  </g>
+  <g id="text_18">
+   <text style="fill: #64748b; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="28.8" y="312.66" transform="rotate(-0 28.8 312.66)">Same standardized head/target and training controls. Validation-selected results; five-fold confirmation pending.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pab9b390b26">
+   <rect x="201.6" y="68.04" width="475.2" height="155.52"/>
+  </clipPath>
+ </defs>
+</svg>

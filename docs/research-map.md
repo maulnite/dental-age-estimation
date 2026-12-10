@@ -71,7 +71,7 @@ emphasis is a separate definition. See [metric definitions](metrics.md).
 under a [shared comparison protocol](comparison-protocol.md), following Orie's
 authorization to harmonize seeds and other controls. The historical stage map
 above is preserved; exact historical recipe replay is optional and separately
-labelled. Stages 1–4 below are complete. The [DINOv3 technical audit](results/2026-12-10-dinov3-collapse-audit.md) is also complete; the authorized [two-model fold-0 LR follow-up](convnext-lr-followup.md) launched on 2026-12-10 before deciding the original two-ConvNeXt stage-08 path. Five-fold confirmation and stage-08 training remain separate decisions.
+labelled. Stages 1–4 below are complete. The [DINOv3 technical audit](results/2026-12-10-dinov3-collapse-audit.md) and [two-model fold-0 LR follow-up](results/2026-12-10-convnext-lr-followup.md) are also complete. Lower backbone LR avoids DINOv3's constant-output failure on fold 0 (MAE 2.5871); ImageNet is worse with the same intervention (3.0140 vs its 2.7140 control). Five-fold confirmation and stage-08 training remain separate decisions and have not launched.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and

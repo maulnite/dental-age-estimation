@@ -4,6 +4,10 @@ The authorized two-job queue launched at **2026-12-10 06:36:36 UTC** from
 clean Git **`4646b70`**. It runs in an independent Linux session; the launching
 terminal has exited. This is a launch snapshot, not a completed experiment.
 
+**Outcome:** both jobs and cloud verification subsequently completed at
+06:54 UTC. See the [final report](2026-12-10-convnext-lr-followup.md); this
+initial launch evidence is preserved.
+
 **[Frozen protocol](../convnext-lr-followup.md) · [Specification](../../configs/convnext-lr-followup.yaml) · [DINOv3 W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d)**
 
 | Item | Launch evidence |

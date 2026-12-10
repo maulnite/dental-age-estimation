@@ -83,6 +83,8 @@ If that controlled follow-up is stable and useful, separately freeze matched fiv
 runs. Their [separate frozen LR protocol](../convnext-lr-followup.md) passed
 optimizer/runtime checks and was launched in the background. This does not
 change the audit evidence or add results to the completed native-head ranking.
+Both runs subsequently finished; [verified fold-0 results](2026-12-10-convnext-lr-followup.md)
+show DINOv3 MAE 2.5871 and ImageNet 3.0140 under the lower-backbone-LR recipe.
 
 ## Scope and local files
 

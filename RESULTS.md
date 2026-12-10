@@ -22,11 +22,27 @@ locate near-collapse in the saved ConvNeXt representation even in FP32.
 Matched short-run controls show strong backbone-LR sensitivity. This adds no
 validation/model-ranking scores and leaves the primary results above intact.
 
-**Controlled LR follow-up launched, 2026-12-10:** two new fold-0 runs use the
-standardized head/target bundle, backbone LR 3e-5 and unchanged head LR 2e-4.
-They compare with the two completed equal-LR diagnostic controls. Follow
-[execution and live status](docs/convnext-lr-followup.md); no new full-run result
-is reported in this launch snapshot.
+## Controlled LR follow-up — fold 0 only
+
+The two runs completed on **2026-12-10 at 06:54 UTC**. The standardized
+head/target, head LR 2e-4, seed 20260903, split, inputs and training budget are
+fixed; only backbone LR changes. Each result uses 345 development validation
+images. These are separate from the native-head five-fold OOF table above.
+
+| ConvNeXt-Tiny pretraining | Control MAE, backbone LR 2e-4 | Follow-up MAE, backbone LR 3e-5 |
+| :-- | --: | --: |
+| DINOv3 | 10.2005 | **2.5871** |
+| ImageNet | **2.7140** | 3.0140 |
+
+DINOv3's predictions remain variable throughout all 20 epoch evaluations;
+its selected epoch is 18. ImageNet stops at epoch 18 and selects epoch 13.
+Lower LR helps DINOv3 on this fold and harms ImageNet. Five-fold confirmation
+and multi-seed robustness have not started. All three new W&B runs finished;
+five restored bundles, including both controls, pass 43 payload checksums.
+
+**[Complete report](docs/results/2026-12-10-convnext-lr-followup.md) · [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/3a785661) · [Frozen protocol](docs/convnext-lr-followup.md)**
+
+![Controlled fold-0 backbone LR results](docs/assets/convnext-lr-followup.svg)
 
 ## Completed EfficientNet baseline
 **EfficientNet-B0 five-fold baseline completed on 2026-12-07.**

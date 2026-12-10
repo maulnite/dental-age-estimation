@@ -1,0 +1,191 @@
+{
+  "verified_at": "2026-12-10T07:32:29.670988+00:00",
+  "spec_sha256": "44de41e899c0612541c7d93560bf3404563a8b077b648843a7c4981d2eb2bf38",
+  "completed_at": "2026-12-10T06:54:00.322576+00:00",
+  "seed": 20260903,
+  "development_n": 1727,
+  "validation_n": 345,
+  "holdout_evaluated": false,
+  "original_and_followup_source_guards_pass": true,
+  "records": {
+    "convnext_tiny_dinov3": {
+      "control": {
+        "run_id": "153da947",
+        "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_dinov3-f0-153da947:v0",
+        "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/153da947",
+        "best_epoch": 6,
+        "completed_epochs": 11,
+        "metrics": {
+          "mae": 10.200477665334509,
+          "rmse": 14.1792802652674,
+          "r2": -0.07924377082434142,
+          "bias": -3.84217355147652,
+          "macro_mae": 18.72199083898094,
+          "prediction_std": 0.0,
+          "n": 345,
+          "within_1y": 0.057971014492753624,
+          "within_2y": 0.1681159420289855,
+          "within_5y": 0.45507246376811594,
+          "tail_45plus_macro_mae": 34.92523759377969,
+          "historical_tail_30plus_macro_mae": 27.644832188374284
+        }
+      },
+      "lower_lr": {
+        "model_id": "convnext_tiny_dinov3",
+        "run_id": "9b44322d",
+        "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0",
+        "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d",
+        "directory": "runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_dinov3-f0",
+        "best_epoch": 18,
+        "completed_epochs": 20,
+        "prediction_std": 12.78776472906364,
+        "prediction_unique": 336,
+        "optimizer_updates": 1735,
+        "amp_skips": 5,
+        "metrics": {
+          "mae": 2.587134222500566,
+          "rmse": 3.7822368079802096,
+          "r2": 0.9232093027997562,
+          "bias": -0.2423701687135556,
+          "macro_mae": 3.621226585404757,
+          "prediction_std": 12.78776472906364,
+          "n": 345,
+          "within_1y": 0.3188405797101449,
+          "within_2y": 0.5449275362318841,
+          "within_5y": 0.855072463768116,
+          "tail_45plus_macro_mae": 7.130680338112084,
+          "historical_tail_30plus_macro_mae": 5.9062515379549625
+        },
+        "training_git": {
+          "commit": "4646b707a6d08084006e425bafc8988f6c479c6e",
+          "dirty": false,
+          "remote": "https://github.com/maulnite/dental-age-estimation.git"
+        },
+        "minimum_epoch_prediction_std": 11.628660937199555,
+        "minimum_epoch_unique_predictions": 327,
+        "measured_train_and_validation_seconds": 188.57880264427513,
+        "job_started_at": "2026-12-10T06:36:43.984588+00:00",
+        "job_finished_at": "2026-12-10T06:45:31.328905+00:00"
+      }
+    },
+    "convnext_tiny_imagenet": {
+      "control": {
+        "run_id": "5c2d6732",
+        "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_imagenet-f0-5c2d6732:v0",
+        "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/5c2d6732",
+        "best_epoch": 12,
+        "completed_epochs": 17,
+        "metrics": {
+          "mae": 2.71396796848463,
+          "rmse": 3.9005938654735424,
+          "r2": 0.9183281028489146,
+          "bias": -0.34390272057574695,
+          "macro_mae": 3.6618159080779944,
+          "prediction_std": 13.078751168501443,
+          "n": 345,
+          "within_1y": 0.3188405797101449,
+          "within_2y": 0.5246376811594203,
+          "within_5y": 0.8579710144927536,
+          "tail_45plus_macro_mae": 7.098761223457954,
+          "historical_tail_30plus_macro_mae": 5.997688566337715
+        }
+      },
+      "lower_lr": {
+        "model_id": "convnext_tiny_imagenet",
+        "run_id": "a36f8639",
+        "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_imagenet-f0-a36f8639:v0",
+        "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/a36f8639",
+        "directory": "runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_imagenet-f0",
+        "best_epoch": 13,
+        "completed_epochs": 18,
+        "prediction_std": 13.053929899021032,
+        "prediction_unique": 339,
+        "optimizer_updates": 1564,
+        "amp_skips": 2,
+        "metrics": {
+          "mae": 3.0140213090094967,
+          "rmse": 4.333600202197687,
+          "r2": 0.8991887817981379,
+          "bias": -0.2545147826706151,
+          "macro_mae": 3.8758390690543467,
+          "prediction_std": 13.053929899021032,
+          "n": 345,
+          "within_1y": 0.2782608695652174,
+          "within_2y": 0.48985507246376814,
+          "within_5y": 0.8057971014492754,
+          "tail_45plus_macro_mae": 7.133717034314129,
+          "historical_tail_30plus_macro_mae": 6.17215728807497
+        },
+        "training_git": {
+          "commit": "a86189374eab94a38237aa8beccfba63a22c8e67",
+          "dirty": false,
+          "remote": "https://github.com/maulnite/dental-age-estimation.git"
+        },
+        "minimum_epoch_prediction_std": 11.411788899670348,
+        "minimum_epoch_unique_predictions": 333,
+        "measured_train_and_validation_seconds": 171.44552380312234,
+        "job_started_at": "2026-12-10T06:45:33.422430+00:00",
+        "job_finished_at": "2026-12-10T06:53:35.753626+00:00"
+      }
+    }
+  },
+  "restored_bundles": [
+    {
+      "run_id": "9b44322d",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0",
+      "payloads": 10,
+      "all_sha256_match": true
+    },
+    {
+      "run_id": "153da947",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_dinov3-f0-153da947:v0",
+      "payloads": 9,
+      "all_sha256_match": true
+    },
+    {
+      "run_id": "a36f8639",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_imagenet-f0-a36f8639:v0",
+      "payloads": 10,
+      "all_sha256_match": true
+    },
+    {
+      "run_id": "5c2d6732",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_imagenet-f0-5c2d6732:v0",
+      "payloads": 9,
+      "all_sha256_match": true
+    },
+    {
+      "run_id": "3a785661",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-followup-v1:v0",
+      "payloads": 5,
+      "all_sha256_match": true
+    }
+  ],
+  "summary": {
+    "status": "complete",
+    "scope": "fold0-lr-followup-summary",
+    "run_id": "3a785661",
+    "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/3a785661",
+    "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-followup-v1:v0",
+    "holdout_evaluated": false
+  },
+  "remote_runs": [
+    {
+      "id": "9b44322d",
+      "state": "finished",
+      "url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d"
+    },
+    {
+      "id": "a36f8639",
+      "state": "finished",
+      "url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/a36f8639"
+    },
+    {
+      "id": "3a785661",
+      "state": "finished",
+      "url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/3a785661"
+    }
+  ],
+  "verified_restored_payloads": 43,
+  "aggregate_table_recomputed_metrics_match": true
+}

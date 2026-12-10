@@ -7,6 +7,12 @@ the completed native-head OOF ranking. The historical 07B recipe is context;
 this follow-up tests one controlled intervention rather than replaying all
 historical settings.
 
+**Completed 2026-12-10, 06:54 UTC:** both runs and final summary are finished
+and cloud-restored. DINOv3 MAE is **2.5871**, ImageNet **3.0140**; see the
+[verified results and interpretation](results/2026-12-10-convnext-lr-followup.md).
+The controller has exited. The specification and original controls below
+remain unchanged.
+
 ## Frozen comparison
 
 | Factor | Existing diagnostic controls | Two new runs |
@@ -73,11 +79,13 @@ suite passed 72 tests. This technical evidence provides no validation score.
 The queue [launched in the background](results/2026-12-10-convnext-lr-launch.md)
 on 2026-12-10 from clean Git `4646b70`. DINOv3 run
 [9b44322d](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d)
-passed its first epoch and checkpoint upload; ImageNet follows automatically.
-Use local status for current progress; this paragraph records the launch only.
+finished first; ImageNet run
+[a36f8639](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/a36f8639)
+followed automatically. Both model bundles and the final summary were restored
+and verified. Inspect status below; the completed queue cannot be relaunched.
 
 ```bash
-# Exactly two sequential full training jobs; requires clean committed Git.
+# Historical launch command; this completed family refuses duplicate execution.
 .venv/bin/python scripts/launch_convnext_lr.py
 # Read local durable status; no training or network calls.
 .venv/bin/python scripts/status_convnext_lr.py
@@ -97,7 +105,7 @@ runs/convnext-lr-followup-v1/                     [ignored]
 ├── controller.log / logs/
 ├── jobs/lower-lr-convnext_tiny_dinov3-f0/
 ├── jobs/lower-lr-convnext_tiny_imagenet-f0/
-└── aggregate/                                  After both jobs verify
+└── aggregate/                                  Completed comparison and lineage
 artifacts/restored/<run-id>/                     Verified cloud bundles [ignored]
 ```
 

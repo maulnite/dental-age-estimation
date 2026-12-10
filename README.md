@@ -52,13 +52,14 @@ backbone LR 2e-4; lowering it to 3e-5 preserves much more feature variation.
 The audit itself adds no validation score.
 See the [audit report and controls](docs/results/2026-12-10-dinov3-collapse-audit.md).
 
-**Controlled LR follow-up launched, 2026-12-10:** two sequential fold-0 runs
-compare ConvNeXt DINOv3 and ImageNet with backbone LR **3e-5**, unchanged head
-LR **2e-4**, and the existing standardized head/target bundle. Seed **20260903**,
-split, inputs and training budget stay fixed. DINOv3 starts first:
-[live W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d).
-See the [frozen protocol and status command](docs/convnext-lr-followup.md).
-These fold-0 results remain separate from the completed OOF comparison.
+**Controlled LR follow-up completed, 2026-12-10:** lowering backbone LR to
+**3e-5** with unchanged head LR **2e-4** and standardized head/target avoids
+DINOv3's constant-output failure on fold 0: MAE **10.2005 → 2.5871 years**.
+ImageNet worsens under the same intervention: **2.7140 → 3.0140**. Both runs
+and the final W&B summary finished; five restored bundles / 43 payload hashes
+match, including the reused controls. See the [full results and limits](docs/results/2026-12-10-convnext-lr-followup.md).
+These single-fold results remain separate from the completed OOF comparison;
+five-fold confirmation has not started.
 
 ## Research snapshot
 

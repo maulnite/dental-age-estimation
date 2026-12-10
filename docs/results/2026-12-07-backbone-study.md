@@ -49,7 +49,7 @@ This family changes the head to LayerNorm → Dropout(0.2) → a zero-initialize
 | ViT-S/16 · DINOv3 | 6.4046 | 3.1297 | -3.2749 | [28d8dfa0](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/28d8dfa0) |
 | ConvNeXt-Tiny · DINOv3 | 10.2164 | 10.2005 | -0.0159 | [153da947](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/153da947) |
 
-ViT improves markedly under this diagnostic (**6.4046 → 3.1297** on fold 0), which is evidence of recipe sensitivity. ConvNeXt DINOv3 remains collapsed: each primary fold has constant predictions, and the diagnostic fold-0 prediction standard deviation is also zero. Frozen ConvNeXt DINOv3 features still support a nonconstant Ridge probe, so the observed fine-tuning failure is not proof that the frozen representation contains no age information. The causal mechanism remains unresolved; no rescue training was launched after completion.
+ViT improves markedly under this diagnostic (**6.4046 → 3.1297** on fold 0), which is evidence of recipe sensitivity. ConvNeXt DINOv3 remains collapsed: each primary fold has constant predictions, and the diagnostic fold-0 prediction standard deviation is also zero. Frozen ConvNeXt DINOv3 features still support a nonconstant Ridge probe, so the observed fine-tuning failure is not proof that the frozen representation contains no age information. At completion the causal mechanism was unresolved. The subsequent [2026-12-10 technical audit](2026-12-10-dinov3-collapse-audit.md) locates representation collapse and demonstrates short-run backbone-LR sensitivity. No full rescue training has been launched.
 
 ## Reproducibility and stored evidence
 

@@ -46,6 +46,12 @@ Historical notebooks supply the methods; historical recipes and scores remain
 separate. See the [execution guide](docs/backbone-execution.md) for the frozen
 sources, compatibility exceptions, background status and recovery commands.
 
+**DINOv3 audit, 2026-12-10:** saved checkpoints show representation collapse
+under the shared recipe. Matched 32-update training-only checks implicate
+backbone LR 2e-4; lowering it to 3e-5 preserves much more feature variation.
+This is a technical finding, with no new validation score or full rescue run.
+See the [audit report and controls](docs/results/2026-12-10-dinov3-collapse-audit.md).
+
 ## Research snapshot
 
 ![Cohort age distribution and frozen development folds](docs/assets/cohort-overview.svg)

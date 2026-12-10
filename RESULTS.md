@@ -17,6 +17,11 @@
 
 ConvNeXt ImageNet has the lowest pooled MAE; EfficientNet has lower RMSE and older-age errors. Both DINOv3 native runs perform poorly under this common recipe. The ViT fold-0 head/target diagnostic improves to 3.1297 MAE, while ConvNeXt DINOv3 remains collapsed. The single-fold diagnostics and probes remain separate from the primary ranking. See the full report for limits and artifact verification.
 
+**Follow-up technical audit:** [2026-12-10 DINOv3 findings](docs/results/2026-12-10-dinov3-collapse-audit.md)
+locate near-collapse in the saved ConvNeXt representation even in FP32.
+Matched short-run controls show strong backbone-LR sensitivity. This adds no
+validation/model-ranking scores and leaves the primary results above intact.
+
 ## Completed EfficientNet baseline
 **EfficientNet-B0 five-fold baseline completed on 2026-12-07.**
 Every one of the 1,727 development images has exactly one OOF prediction.

@@ -1,0 +1,3555 @@
+{
+  "verified_at": "2026-12-10T06:04:50.782977+00:00",
+  "scope": "technical-diagnostic-no-model-ranking",
+  "summary": {
+    "scope": "technical-diagnostic-no-model-ranking",
+    "models": [
+      "convnext_tiny_imagenet",
+      "convnext_tiny_dinov3",
+      "vit_small_patch16_dinov3"
+    ],
+    "training_seed": 20260903,
+    "holdout_evaluated": false,
+    "validation_used_for_new_optimizer_updates": false,
+    "new_scientific_training_runs": 0,
+    "canary_weights_saved": false,
+    "canary_max_updates_each": 32,
+    "canaries": 5,
+    "forward_cases": 36,
+    "checkpoint_drift_cases": 12,
+    "saved_checkpoint_evidence_reused": true,
+    "fresh_forward_cases": 0,
+    "canary_batch_schedule": "successful-update-index; retry same batch on AMP skip",
+    "gpu_peak_gib": 1.4194045066833496,
+    "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/abkw8n80"
+  },
+  "result": {
+    "status": "complete",
+    "run_id": "abkw8n80",
+    "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/abkw8n80",
+    "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/dinov3-collapse-audit-v2:v0",
+    "scope": "technical-diagnostic-no-model-ranking",
+    "verified_files": 10,
+    "all_sha256_match": true
+  },
+  "original_study_source_hashes_unchanged": true,
+  "backup_verification": [
+    {
+      "run_id": "hk15kjq5",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/dinov3-collapse-audit-v1:v0",
+      "verified_payloads": 10,
+      "local_and_cloud_restore_sha256_match": true
+    },
+    {
+      "run_id": "abkw8n80",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/dinov3-collapse-audit-v2:v0",
+      "verified_payloads": 10,
+      "local_and_cloud_restore_sha256_match": true
+    }
+  ],
+  "feature_caches": {
+    "convnext_tiny_imagenet": {
+      "shape": [
+        1727,
+        768
+      ],
+      "finite": true,
+      "mean_coordinate_std": 0.27644324165721074,
+      "max_coordinate_std": 1.4062595630701245,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.5704244547937964,
+      "sha256": "a700720e3cf5de6bbaba36e8fd6962b07bf9d1b6185263c8e9fc812f840048d0",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-convnext_tiny_imagenet-433ee7ba:v0",
+      "pretrained": {
+        "url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+        "weights_enum": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+        "library": "torchvision",
+        "architecture": "convnext_tiny",
+        "path": "artifacts/torch-cache/checkpoints/convnext_tiny-983f1562.pth",
+        "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+        "bytes": 114419221
+      }
+    },
+    "convnext_tiny_dinov3": {
+      "shape": [
+        1727,
+        768
+      ],
+      "finite": true,
+      "mean_coordinate_std": 0.3035124506353649,
+      "max_coordinate_std": 0.6984187214495642,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.066042758693339,
+      "sha256": "52f22f2e3bf5fb9a2f55ddb4eec487dcc2eae7a71d5ac13c66d205c74d9fb53a",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-convnext_tiny_dinov3-187c44f3:v0",
+      "pretrained": {
+        "repo_id": "timm/convnext_tiny.dinov3_lvd1689m",
+        "revision": "39c7bb32f83c11bbb13cb23058f8852a4dac88ed",
+        "filename": "model.safetensors",
+        "config_sha256": "ca74f08faca70799f011184069ced874174e99cd9a83da966fbc8f176c04498b",
+        "library": "timm",
+        "architecture": "convnext_tiny.dinov3_lvd1689m",
+        "path": "artifacts/pretrained/convnext_tiny_dinov3/model.safetensors",
+        "sha256": "a7637753a2e85d709d1a5474e13382d39e7bc581a35868b477585c970f36847f",
+        "bytes": 111298008
+      }
+    },
+    "vit_small_patch16_dinov3": {
+      "shape": [
+        1727,
+        384
+      ],
+      "finite": true,
+      "mean_coordinate_std": 0.06612624379563954,
+      "max_coordinate_std": 0.1456830405137655,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 0.32074695100260087,
+      "sha256": "03b420c4acfd3cb6d9214b38a48ad7445a40c05fbee860c083d1995dc7e593f7",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-vit_small_patch16_dinov3-a90a37a4:v0",
+      "pretrained": {
+        "repo_id": "timm/vit_small_patch16_dinov3.lvd1689m",
+        "revision": "3bf4720a82ec2066db88137180ff1f83a675cef0",
+        "filename": "model.safetensors",
+        "config_sha256": "8eb1eeb3a94a3faddfcdd9ae693607a9cd9c8b91c34381578f7f0a48ce454eef",
+        "library": "timm",
+        "architecture": "vit_small_patch16_dinov3.lvd1689m",
+        "path": "artifacts/pretrained/vit_small_patch16_dinov3/model.safetensors",
+        "sha256": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+        "bytes": 86362376
+      }
+    }
+  },
+  "fold_history_audit": [
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "family": "native",
+      "fold": 0,
+      "run_id": "04c2f77b",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f0-04c2f77b:v0",
+      "best_epoch": 14,
+      "completed_epochs": 19,
+      "optimizer_updates": 1646,
+      "amp_skips": 7,
+      "first_epoch_loss": 61.43488875139295,
+      "last_epoch_loss": 1.730554083666822,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 12.281535768299532,
+        "min": 5.2265625,
+        "max": 56.53125,
+        "unique": 320
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/04c2f77b"
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f1",
+      "family": "native",
+      "fold": 1,
+      "run_id": "51014a0c",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f1-51014a0c:v0",
+      "best_epoch": 14,
+      "completed_epochs": 19,
+      "optimizer_updates": 1646,
+      "amp_skips": 7,
+      "first_epoch_loss": 59.8151306971162,
+      "last_epoch_loss": 1.5231770711415398,
+      "saved_validation_prediction": {
+        "shape": [
+          348
+        ],
+        "finite": true,
+        "std": 13.413424260948922,
+        "min": 4.296875,
+        "max": 56.8125,
+        "unique": 322
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/51014a0c"
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f2",
+      "family": "native",
+      "fold": 2,
+      "run_id": "8c1ccf6e",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f2-8c1ccf6e:v0",
+      "best_epoch": 19,
+      "completed_epochs": 20,
+      "optimizer_updates": 1733,
+      "amp_skips": 7,
+      "first_epoch_loss": 62.86238911799613,
+      "last_epoch_loss": 1.462828907491155,
+      "saved_validation_prediction": {
+        "shape": [
+          343
+        ],
+        "finite": true,
+        "std": 11.993518010753718,
+        "min": 4.796875,
+        "max": 60.53125,
+        "unique": 322
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/8c1ccf6e"
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f3",
+      "family": "native",
+      "fold": 3,
+      "run_id": "6c61d2db",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f3-6c61d2db:v0",
+      "best_epoch": 19,
+      "completed_epochs": 20,
+      "optimizer_updates": 1733,
+      "amp_skips": 7,
+      "first_epoch_loss": 61.09974406889432,
+      "last_epoch_loss": 1.6176893401629333,
+      "saved_validation_prediction": {
+        "shape": [
+          346
+        ],
+        "finite": true,
+        "std": 12.641681624051254,
+        "min": 4.9609375,
+        "max": 58.9375,
+        "unique": 320
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/6c61d2db"
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f4",
+      "family": "native",
+      "fold": 4,
+      "run_id": "cd702185",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f4-cd702185:v0",
+      "best_epoch": 20,
+      "completed_epochs": 20,
+      "optimizer_updates": 1733,
+      "amp_skips": 7,
+      "first_epoch_loss": 60.5189930354117,
+      "last_epoch_loss": 1.5188235791478246,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 13.145141556986456,
+        "min": 4.6015625,
+        "max": 59.1875,
+        "unique": 317
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/cd702185"
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "family": "diagnostic",
+      "fold": 0,
+      "run_id": "5c2d6732",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_imagenet-f0-5c2d6732:v0",
+      "best_epoch": 12,
+      "completed_epochs": 17,
+      "optimizer_updates": 1477,
+      "amp_skips": 2,
+      "first_epoch_loss": 0.1085033595518852,
+      "last_epoch_loss": 0.0034263944586903,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 13.078751168501443,
+        "min": 5.445259094238281,
+        "max": 69.48815155029297,
+        "unique": 335
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/5c2d6732"
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "family": "native",
+      "fold": 0,
+      "run_id": "91327403",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f0-91327403:v0",
+      "best_epoch": 8,
+      "completed_epochs": 13,
+      "optimizer_updates": 1121,
+      "amp_skips": 10,
+      "first_epoch_loss": 54.55018007910545,
+      "last_epoch_loss": 42.92512015357894,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.3125,
+        "max": 24.3125,
+        "unique": 1
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/91327403"
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f1",
+      "family": "native",
+      "fold": 1,
+      "run_id": "74c7547e",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f1-74c7547e:v0",
+      "best_epoch": 5,
+      "completed_epochs": 10,
+      "optimizer_updates": 860,
+      "amp_skips": 10,
+      "first_epoch_loss": 52.95162359158832,
+      "last_epoch_loss": 41.73465031796041,
+      "saved_validation_prediction": {
+        "shape": [
+          348
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.234375,
+        "max": 24.234375,
+        "unique": 1
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/74c7547e"
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f2",
+      "family": "native",
+      "fold": 2,
+      "run_id": "3df6e484",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f2-3df6e484:v0",
+      "best_epoch": 15,
+      "completed_epochs": 20,
+      "optimizer_updates": 1728,
+      "amp_skips": 12,
+      "first_epoch_loss": 55.57032687677813,
+      "last_epoch_loss": 42.999419548607975,
+      "saved_validation_prediction": {
+        "shape": [
+          343
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.421875,
+        "max": 24.421875,
+        "unique": 1
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/3df6e484"
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f3",
+      "family": "native",
+      "fold": 3,
+      "run_id": "48fd483a",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f3-48fd483a:v0",
+      "best_epoch": 3,
+      "completed_epochs": 8,
+      "optimizer_updates": 686,
+      "amp_skips": 10,
+      "first_epoch_loss": 55.7727250244892,
+      "last_epoch_loss": 42.740513414166095,
+      "saved_validation_prediction": {
+        "shape": [
+          346
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 23.578125,
+        "max": 23.578125,
+        "unique": 1
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/48fd483a"
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f4",
+      "family": "native",
+      "fold": 4,
+      "run_id": "81de49c2",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f4-81de49c2:v0",
+      "best_epoch": 2,
+      "completed_epochs": 7,
+      "optimizer_updates": 597,
+      "amp_skips": 12,
+      "first_epoch_loss": 53.10090063346278,
+      "last_epoch_loss": 41.91507819765039,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.65625,
+        "max": 24.65625,
+        "unique": 1
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/81de49c2"
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "family": "diagnostic",
+      "fold": 0,
+      "run_id": "153da947",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_dinov3-f0-153da947:v0",
+      "best_epoch": 6,
+      "completed_epochs": 11,
+      "optimizer_updates": 955,
+      "amp_skips": 2,
+      "first_epoch_loss": 0.2129708912153492,
+      "last_epoch_loss": 0.2111034410993545,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.153478622436523,
+        "max": 24.153478622436523,
+        "unique": 1
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/153da947"
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "family": "native",
+      "fold": 0,
+      "run_id": "a13c0a4c",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f0-a13c0a4c:v0",
+      "best_epoch": 20,
+      "completed_epochs": 20,
+      "optimizer_updates": 1731,
+      "amp_skips": 9,
+      "first_epoch_loss": 93.48855789559968,
+      "last_epoch_loss": 22.35364671312434,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 7.682810404693316,
+        "min": 6.0703125,
+        "max": 36.28125,
+        "unique": 273
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/a13c0a4c"
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f1",
+      "family": "native",
+      "fold": 1,
+      "run_id": "a43f13f8",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f1-a43f13f8:v0",
+      "best_epoch": 19,
+      "completed_epochs": 20,
+      "optimizer_updates": 1732,
+      "amp_skips": 8,
+      "first_epoch_loss": 91.85570268305943,
+      "last_epoch_loss": 19.806692005846276,
+      "saved_validation_prediction": {
+        "shape": [
+          348
+        ],
+        "finite": true,
+        "std": 8.370809274039717,
+        "min": 5.9140625,
+        "max": 36.46875,
+        "unique": 282
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/a43f13f8"
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f2",
+      "family": "native",
+      "fold": 2,
+      "run_id": "f323e03b",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f2-f323e03b:v0",
+      "best_epoch": 20,
+      "completed_epochs": 20,
+      "optimizer_updates": 1732,
+      "amp_skips": 8,
+      "first_epoch_loss": 94.17258373988156,
+      "last_epoch_loss": 17.69619781846945,
+      "saved_validation_prediction": {
+        "shape": [
+          343
+        ],
+        "finite": true,
+        "std": 9.132991032332503,
+        "min": 6.0,
+        "max": 38.0625,
+        "unique": 264
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/f323e03b"
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f3",
+      "family": "native",
+      "fold": 3,
+      "run_id": "8a1838c6",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f3-8a1838c6:v0",
+      "best_epoch": 20,
+      "completed_epochs": 20,
+      "optimizer_updates": 1732,
+      "amp_skips": 8,
+      "first_epoch_loss": 93.57071384150942,
+      "last_epoch_loss": 21.89610377331733,
+      "saved_validation_prediction": {
+        "shape": [
+          346
+        ],
+        "finite": true,
+        "std": 8.24541577683993,
+        "min": 6.68359375,
+        "max": 36.75,
+        "unique": 288
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/8a1838c6"
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f4",
+      "family": "native",
+      "fold": 4,
+      "run_id": "185fc17e",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f4-185fc17e:v0",
+      "best_epoch": 18,
+      "completed_epochs": 20,
+      "optimizer_updates": 1732,
+      "amp_skips": 8,
+      "first_epoch_loss": 92.68566639482026,
+      "last_epoch_loss": 25.23864820621121,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 7.337243119640055,
+        "min": 5.83984375,
+        "max": 33.21875,
+        "unique": 280
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/185fc17e"
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "family": "diagnostic",
+      "fold": 0,
+      "run_id": "28d8dfa0",
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-vit_small_patch16_dinov3-f0-28d8dfa0:v0",
+      "best_epoch": 14,
+      "completed_epochs": 19,
+      "optimizer_updates": 1651,
+      "amp_skips": 2,
+      "first_epoch_loss": 0.2057731836797014,
+      "last_epoch_loss": 0.0135696989048795,
+      "saved_validation_prediction": {
+        "shape": [
+          345
+        ],
+        "finite": true,
+        "std": 12.226791299714348,
+        "min": 5.501022338867188,
+        "max": 64.55319213867188,
+        "unique": 336
+      },
+      "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/28d8dfa0"
+    }
+  ],
+  "saved_forward": [
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "initial",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.19669175631361627,
+        "min": -0.12381458282470703,
+        "max": 0.5624585151672363,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "features.0": 0.004906965495726413,
+        "features.1": 0.013254943555964469,
+        "features.3": 0.015282882451713447,
+        "features.5": 0.0332385917969804,
+        "features.7": 0.04848167463634551,
+        "classifier.0": 0.3044045064758942,
+        "classifier.1": 0.3044045064758942,
+        "classifier.2": 0.19669175631361627
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "initial",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.19647284644721294,
+        "min": -0.12359619140625,
+        "max": 0.56201171875,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "features.0": 0.0049060634304427106,
+        "features.1": 0.013254555423499731,
+        "features.3": 0.015279303425232975,
+        "features.5": 0.03324149404059722,
+        "features.7": 0.04847888063877128,
+        "classifier.0": 0.3043927504687212,
+        "classifier.1": 0.3043927504687212,
+        "classifier.2": 0.19647284644721294
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 17.818420844830975,
+        "min": 7.364656925201416,
+        "max": 56.48878479003906,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "features.0": 0.0082544172974274,
+        "features.1": 0.016355015889267032,
+        "features.3": 0.01849428889836685,
+        "features.5": 0.06224053362602216,
+        "features.7": 0.21944089189553787,
+        "classifier.0": 0.35326001531053697,
+        "classifier.1": 0.35326001531053697,
+        "classifier.2": 17.818420844830975
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 17.81991271490765,
+        "min": 7.36328125,
+        "max": 56.5,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "features.0": 0.00825423594641089,
+        "features.1": 0.01635496112948699,
+        "features.3": 0.01849514998909675,
+        "features.5": 0.062238123305362436,
+        "features.7": 0.21942565688085588,
+        "classifier.0": 0.3532473962121759,
+        "classifier.1": 0.3532473962121759,
+        "classifier.2": 17.81991271490765
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 18.736524511935503,
+        "min": 7.360353946685791,
+        "max": 58.6805534362793,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "features.0": 0.008374278098063377,
+        "features.1": 0.016670862307720344,
+        "features.3": 0.01877696683644302,
+        "features.5": 0.0640761036374977,
+        "features.7": 0.22487742563615767,
+        "classifier.0": 0.3611461263850139,
+        "classifier.1": 0.3611461263850139,
+        "classifier.2": 18.736524511935503
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 18.738092607220977,
+        "min": 7.359375,
+        "max": 58.6875,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "features.0": 0.008372397906914873,
+        "features.1": 0.016670482306533535,
+        "features.3": 0.018775695972851673,
+        "features.5": 0.06407520023341218,
+        "features.7": 0.2248750425867918,
+        "classifier.0": 0.3611416933172739,
+        "classifier.1": 0.3611416933172739,
+        "classifier.2": 18.738092607220977
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "initial",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 28.196237564086914,
+        "max": 28.196237564086914,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.features.0": 0.004906965495726413,
+        "backbone.features.1": 0.013254943555964469,
+        "backbone.features.3": 0.015282882451713447,
+        "backbone.features.5": 0.0332385917969804,
+        "backbone.features.7": 0.04848167463634551,
+        "backbone.classifier.0": 0.3044045064758942,
+        "backbone.classifier.1": 0.3044045064758942,
+        "backbone.classifier.2": 0.3044045064758942,
+        "backbone": 0.3044045064758942,
+        "head.0": 0.49867502620240406,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "initial",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 28.196237564086914,
+        "max": 28.196237564086914,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.features.0": 0.0049060634304427106,
+        "backbone.features.1": 0.013254555423499731,
+        "backbone.features.3": 0.015279303425232975,
+        "backbone.features.5": 0.03324149404059722,
+        "backbone.features.7": 0.04847888063877128,
+        "backbone.classifier.0": 0.3043927504687212,
+        "backbone.classifier.1": 0.3043927504687212,
+        "backbone.classifier.2": 0.3043927504687212,
+        "backbone": 0.3043927504687212,
+        "head.0": 0.4986596756025698,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 19.640712889687244,
+        "min": 7.4198150634765625,
+        "max": 66.91612243652344,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.features.0": 0.008447116532769442,
+        "backbone.features.1": 0.018229068091957023,
+        "backbone.features.3": 0.018034290665291764,
+        "backbone.features.5": 0.044472417409156556,
+        "backbone.features.7": 0.1411714504680381,
+        "backbone.classifier.0": 0.4367573539996192,
+        "backbone.classifier.1": 0.4367573539996192,
+        "backbone.classifier.2": 0.4367573539996192,
+        "backbone": 0.4367573539996192,
+        "head.0": 0.5326007084158689,
+        "head.2": 1.375869890072465,
+        "head": 1.375869890072465
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 19.640962999483868,
+        "min": 7.42481803894043,
+        "max": 66.92308807373047,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.features.0": 0.008449176962744796,
+        "backbone.features.1": 0.01822966095371939,
+        "backbone.features.3": 0.01803323345183244,
+        "backbone.features.5": 0.044474179396780916,
+        "backbone.features.7": 0.14116621077791583,
+        "backbone.classifier.0": 0.4367495445897427,
+        "backbone.classifier.1": 0.4367495445897427,
+        "backbone.classifier.2": 0.4367495445897427,
+        "backbone": 0.4367495445897427,
+        "head.0": 0.5325767132442237,
+        "head.2": 1.3758874076338707,
+        "head": 1.3758874076338707
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 20.109591870564923,
+        "min": 7.088468551635742,
+        "max": 65.25079345703125,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.features.0": 0.007999172843830761,
+        "backbone.features.1": 0.018058266649970393,
+        "backbone.features.3": 0.018173289121686503,
+        "backbone.features.5": 0.04367199746829625,
+        "backbone.features.7": 0.13863180229780356,
+        "backbone.classifier.0": 0.4412797518018278,
+        "backbone.classifier.1": 0.4412797518018278,
+        "backbone.classifier.2": 0.4412797518018278,
+        "backbone": 0.4412797518018278,
+        "head.0": 0.528278655557331,
+        "head.2": 1.4087157499494471,
+        "head": 1.4087157499494471
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 20.108987599721534,
+        "min": 7.090244293212891,
+        "max": 65.2502212524414,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.features.0": 0.007997454343904642,
+        "backbone.features.1": 0.018057761305556048,
+        "backbone.features.3": 0.018171684928991908,
+        "backbone.features.5": 0.04367241600519955,
+        "backbone.features.7": 0.1386338943749154,
+        "backbone.classifier.0": 0.44126968421243395,
+        "backbone.classifier.1": 0.44126968421243395,
+        "backbone.classifier.2": 0.44126968421243395,
+        "backbone": 0.44126968421243395,
+        "head.0": 0.5282649271665277,
+        "head.2": 1.4086734292711285,
+        "head": 1.4086734292711285
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.22378755111462836,
+        "min": -1.3384809494018555,
+        "max": -0.6594862937927246,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "stem": 0.002246570306964331,
+        "stages.0": 0.01214994356967372,
+        "stages.1": 0.00487585279578744,
+        "stages.2": 0.06643491471563819,
+        "stages.3": 0.146685377824708,
+        "norm_pre": 0.146685377824708,
+        "head.global_pool": 0.146685377824708,
+        "head.norm": 0.3160398051731775,
+        "head.fc": 0.22378755111462836,
+        "head": 0.22378755111462836
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.22350133962557775,
+        "min": -1.3408203125,
+        "max": -0.6611328125,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "stem": 0.002246395996795095,
+        "stages.0": 0.012153107974823886,
+        "stages.1": 0.004874653083507566,
+        "stages.2": 0.06640962169468556,
+        "stages.3": 0.1467788241503223,
+        "norm_pre": 0.1467788241503223,
+        "head.global_pool": 0.1467788241503223,
+        "head.norm": 0.3158519517607418,
+        "head.fc": 0.22350133962557775,
+        "head": 0.22350133962557775
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 5.56082906231432e-06,
+        "min": 24.31372833251953,
+        "max": 24.313745498657227,
+        "unique": 9
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "stem": 0.005986896637884463,
+        "stages.0": 0.016537415853306325,
+        "stages.1": 0.00300213639359061,
+        "stages.2": 0.0018940950982003753,
+        "stages.3": 8.748201462345437e-05,
+        "norm_pre": 8.748201462345437e-05,
+        "head.global_pool": 8.748201462345437e-05,
+        "head.norm": 6.906703302022393e-06,
+        "head.fc": 5.56082906231432e-06,
+        "head": 5.56082906231432e-06
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.3125,
+        "max": 24.3125,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "stem": 0.005986769824555593,
+        "stages.0": 0.016537130891118402,
+        "stages.1": 0.0030022671708421593,
+        "stages.2": 0.0018935325893527824,
+        "stages.3": 0.00020332737600099295,
+        "norm_pre": 0.00020332737600099295,
+        "head.global_pool": 0.00020332737600099295,
+        "head.norm": 1.9385048147579912e-05,
+        "head.fc": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 5.431549906680354e-06,
+        "min": 25.716794967651367,
+        "max": 25.716812133789062,
+        "unique": 8
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "stem": 0.005985140653789318,
+        "stages.0": 0.016633183026979057,
+        "stages.1": 0.0030364924080751245,
+        "stages.2": 0.002363859225740488,
+        "stages.3": 0.00013614677315157048,
+        "norm_pre": 0.00013614677315157048,
+        "head.global_pool": 0.00013614677315157048,
+        "head.norm": 7.4771673867189635e-06,
+        "head.fc": 5.431549906680354e-06,
+        "head": 5.431549906680354e-06
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 25.71875,
+        "max": 25.71875,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "stem": 0.005984881347710531,
+        "stages.0": 0.016633409468024565,
+        "stages.1": 0.003036741596732844,
+        "stages.2": 0.0023634763431932995,
+        "stages.3": 0.00023154797683948704,
+        "norm_pre": 0.00023154797683948704,
+        "head.global_pool": 0.00023154797683948704,
+        "head.norm": 2.037267202083858e-05,
+        "head.fc": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 28.196237564086914,
+        "max": 28.196237564086914,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.stem": 0.002246570306964331,
+        "backbone.stages.0": 0.01214994356967372,
+        "backbone.stages.1": 0.00487585279578744,
+        "backbone.stages.2": 0.06643491471563819,
+        "backbone.stages.3": 0.146685377824708,
+        "backbone.norm_pre": 0.146685377824708,
+        "backbone.head.global_pool": 0.146685377824708,
+        "backbone.head.norm": 0.3160398051731775,
+        "backbone.head.fc": 0.3160398051731775,
+        "backbone.head": 0.3160398051731775,
+        "backbone": 0.3160398051731775,
+        "head.0": 0.15279546010198822,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 28.196237564086914,
+        "max": 28.196237564086914,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.stem": 0.002246395996795095,
+        "backbone.stages.0": 0.012153107974823886,
+        "backbone.stages.1": 0.004874653083507566,
+        "backbone.stages.2": 0.06640962169468556,
+        "backbone.stages.3": 0.1467788241503223,
+        "backbone.norm_pre": 0.1467788241503223,
+        "backbone.head.global_pool": 0.1467788241503223,
+        "backbone.head.norm": 0.3158519517607418,
+        "backbone.head.fc": 0.3158519517607418,
+        "backbone.head": 0.3158519517607418,
+        "backbone": 0.3158519517607418,
+        "head.0": 0.15270167223782147,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 1.1434153373987005e-06,
+        "min": 24.153921127319336,
+        "max": 24.1539249420166,
+        "unique": 3
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.stem": 0.005659991208960797,
+        "backbone.stages.0": 0.01365292548931465,
+        "backbone.stages.1": 0.0015817781155401946,
+        "backbone.stages.2": 0.0007417356702450044,
+        "backbone.stages.3": 4.874766522075378e-05,
+        "backbone.norm_pre": 4.874766522075378e-05,
+        "backbone.head.global_pool": 4.874766522075378e-05,
+        "backbone.head.norm": 8.001487927354858e-06,
+        "backbone.head.fc": 8.001487927354858e-06,
+        "backbone.head": 8.001487927354858e-06,
+        "backbone": 8.001487927354858e-06,
+        "head.0": 4.002360055321806e-06,
+        "head.2": 7.410893687634827e-08,
+        "head": 7.410893687634827e-08
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 24.153478622436523,
+        "max": 24.153478622436523,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.stem": 0.005660314098442924,
+        "backbone.stages.0": 0.013653906544653552,
+        "backbone.stages.1": 0.0015820485022283394,
+        "backbone.stages.2": 0.000744838683302709,
+        "backbone.stages.3": 0.00012807257438212912,
+        "backbone.norm_pre": 0.00012807257438212912,
+        "backbone.head.global_pool": 0.00012807257438212912,
+        "backbone.head.norm": 2.0633722030600003e-05,
+        "backbone.head.fc": 2.0633722030600003e-05,
+        "backbone.head": 2.0633722030600003e-05,
+        "backbone": 2.0633722030600003e-05,
+        "head.0": 1.0299259688673176e-05,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 1.1119102302895565e-06,
+        "min": 25.291114807128906,
+        "max": 25.291118621826172,
+        "unique": 3
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.stem": 0.00565949163975154,
+        "backbone.stages.0": 0.013657726376865196,
+        "backbone.stages.1": 0.0015823781448181494,
+        "backbone.stages.2": 0.0007242792806840174,
+        "backbone.stages.3": 3.6965466846174534e-05,
+        "backbone.norm_pre": 3.6965466846174534e-05,
+        "backbone.head.global_pool": 3.6965466846174534e-05,
+        "backbone.head.norm": 4.6431084793465995e-06,
+        "backbone.head.fc": 4.6431084793465995e-06,
+        "backbone.head": 4.6431084793465995e-06,
+        "backbone": 4.6431084793465995e-06,
+        "head.0": 2.32304862158602e-06,
+        "head.2": 7.087236291172211e-08,
+        "head": 7.087236291172211e-08
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 25.2913761138916,
+        "max": 25.2913761138916,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.stem": 0.005659819339120595,
+        "backbone.stages.0": 0.013658516100390013,
+        "backbone.stages.1": 0.0015828511629811584,
+        "backbone.stages.2": 0.000719381388690574,
+        "backbone.stages.3": 0.0001279027306003149,
+        "backbone.norm_pre": 0.0001279027306003149,
+        "backbone.head.global_pool": 0.0001279027306003149,
+        "backbone.head.norm": 1.7737225004406952e-05,
+        "backbone.head.fc": 1.7737225004406952e-05,
+        "backbone.head": 1.7737225004406952e-05,
+        "backbone": 1.7737225004406952e-05,
+        "head.0": 8.845262860645989e-06,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.04358049241670471,
+        "min": -0.0808505266904831,
+        "max": 0.08397917449474335,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "norm_pre": 0.07288913144991684,
+        "blocks.0": 0.05749650403164249,
+        "blocks.5": 0.07334263303432166,
+        "blocks.11": 4.081046169448797,
+        "norm": 0.06817036661542869,
+        "fc_norm": 0.06817036661542869,
+        "head": 0.04358049241670471
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.04363669445984746,
+        "min": -0.08074951171875,
+        "max": 0.08441162109375,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "norm_pre": 0.07288887458344472,
+        "blocks.0": 0.0574977493201668,
+        "blocks.5": 0.07334803440566655,
+        "blocks.11": 4.079590224958547,
+        "norm": 0.0681475430673615,
+        "fc_norm": 0.0681475430673615,
+        "head": 0.04363669445984746
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 10.864303138670268,
+        "min": 6.543795108795166,
+        "max": 36.19291687011719,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "norm_pre": 0.3422300817091239,
+        "blocks.0": 0.3301740584562098,
+        "blocks.5": 0.3433841866770979,
+        "blocks.11": 18.232156090241446,
+        "norm": 0.3292320324973619,
+        "fc_norm": 0.3292320324973619,
+        "head": 10.864303138670268
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 10.862368164316011,
+        "min": 6.546875,
+        "max": 36.1875,
+        "unique": 15
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "norm_pre": 0.34223007701718516,
+        "blocks.0": 0.33018278492646674,
+        "blocks.5": 0.3434161689556019,
+        "blocks.11": 18.232061475298856,
+        "norm": 0.3292461729309865,
+        "fc_norm": 0.3292461729309865,
+        "head": 10.862368164316011
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 10.864303138670268,
+        "min": 6.543795108795166,
+        "max": 36.19291687011719,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "norm_pre": 0.3422300817091239,
+        "blocks.0": 0.3301740584562098,
+        "blocks.5": 0.3433841866770979,
+        "blocks.11": 18.232156090241446,
+        "norm": 0.3292320324973619,
+        "fc_norm": 0.3292320324973619,
+        "head": 10.864303138670268
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 10.862368164316011,
+        "min": 6.546875,
+        "max": 36.1875,
+        "unique": 15
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "norm_pre": 0.34223007701718516,
+        "blocks.0": 0.33018278492646674,
+        "blocks.5": 0.3434161689556019,
+        "blocks.11": 18.232061475298856,
+        "norm": 0.3292461729309865,
+        "fc_norm": 0.3292461729309865,
+        "head": 10.862368164316011
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 28.196237564086914,
+        "max": 28.196237564086914,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.norm_pre": 0.07288913144991684,
+        "backbone.blocks.0": 0.05749650403164249,
+        "backbone.blocks.5": 0.07334263303432166,
+        "backbone.blocks.11": 4.081046169448797,
+        "backbone.norm": 0.06817036661542869,
+        "backbone.fc_norm": 0.06817036661542869,
+        "backbone.head": 0.06817036661542869,
+        "backbone": 0.06817036661542869,
+        "head.0": 0.21705143146723782,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "initial",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 0.0,
+        "min": 28.196237564086914,
+        "max": 28.196237564086914,
+        "unique": 1
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.norm_pre": 0.07288887458344472,
+        "backbone.blocks.0": 0.0574977493201668,
+        "backbone.blocks.5": 0.07334803440566655,
+        "backbone.blocks.11": 4.079590224958547,
+        "backbone.norm": 0.0681475430673615,
+        "backbone.fc_norm": 0.0681475430673615,
+        "backbone.head": 0.0681475430673615,
+        "backbone": 0.0681475430673615,
+        "head.0": 0.21695502000828207,
+        "head.2": 0.0,
+        "head": 0.0
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 19.195446726128083,
+        "min": 7.31083869934082,
+        "max": 63.38212585449219,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.norm_pre": 0.21189546918413446,
+        "backbone.blocks.0": 0.143964273503963,
+        "backbone.blocks.5": 0.17885029503902072,
+        "backbone.blocks.11": 39.72658069262343,
+        "backbone.norm": 0.32448870347974035,
+        "backbone.fc_norm": 0.32448870347974035,
+        "backbone.head": 0.32448870347974035,
+        "backbone": 0.32448870347974035,
+        "head.0": 0.6328061696440942,
+        "head.2": 1.34467820122715,
+        "head": 1.34467820122715
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 19.19417843144962,
+        "min": 7.31329345703125,
+        "max": 63.38218688964844,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.norm_pre": 0.21189637494381405,
+        "backbone.blocks.0": 0.1439655385606534,
+        "backbone.blocks.5": 0.17883391206611174,
+        "backbone.blocks.11": 39.723430933088004,
+        "backbone.norm": 0.3244730364830652,
+        "backbone.fc_norm": 0.3244730364830652,
+        "backbone.head": 0.3244730364830652,
+        "backbone": 0.3244730364830652,
+        "head.0": 0.6327755487324759,
+        "head.2": 1.3445892925245204,
+        "head": 1.3445892925245204
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP32",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 19.589127478769747,
+        "min": 6.894414901733398,
+        "max": 64.08406066894531,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.norm_pre": 0.21301918921135224,
+        "backbone.blocks.0": 0.14694793038561318,
+        "backbone.blocks.5": 0.17851135123073295,
+        "backbone.blocks.11": 39.01101761675627,
+        "backbone.norm": 0.32138036523308594,
+        "backbone.fc_norm": 0.32138036523308594,
+        "backbone.head": 0.32138036523308594,
+        "backbone": 0.32138036523308594,
+        "head.0": 0.6249207297847842,
+        "head.2": 1.372256213208735,
+        "head": 1.372256213208735
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "precision": "FP16 AMP",
+      "prediction": {
+        "shape": [
+          16
+        ],
+        "finite": true,
+        "std": 19.58914804400508,
+        "min": 6.895076751708984,
+        "max": 64.07921600341797,
+        "unique": 16
+      },
+      "trace_reduction": "spatial channel mean; patch-token mean excluding prefix tokens for rank-3 ViT activations",
+      "layer_mean_coordinate_std": {
+        "backbone.norm_pre": 0.2130193217128594,
+        "backbone.blocks.0": 0.14694639599284412,
+        "backbone.blocks.5": 0.17852711459585682,
+        "backbone.blocks.11": 39.00765510109245,
+        "backbone.norm": 0.3213460429717218,
+        "backbone.fc_norm": 0.3213460429717218,
+        "backbone.head": 0.3213460429717218,
+        "backbone": 0.3213460429717218,
+        "head.0": 0.6248604878483038,
+        "head.2": 1.372257651627142,
+        "head": 1.372257651627142
+      }
+    }
+  ],
+  "gradients": [
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "initial",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 79.85751342773438,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 179.13384665229898
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 78.98600265628333
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.7404506206512451,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 104.57067663308413
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 14.504911971817265
+      }
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.20094981789588928,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 24.05478507945867
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 3.9704910264276476
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "initial",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.2349131852388382,
+      "backbone": {
+        "nonzero_tensors": 0,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.0
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 5.038582316042559
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.006784135475754738,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.9740086579792409
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 1.833944873159352
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.0006845759926363826,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.11312191111375745
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 0.24564916959406427
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "initial",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 84.6134033203125,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 1451.823098389708
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 284.84114538964377
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 39.59269714355469,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 13.72949081826864
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 86.06335094008539
+      }
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 42.15864562988281,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 15.6337943840095
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 105.80365036594262
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "initial",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.2349131852388382,
+      "backbone": {
+        "nonzero_tensors": 0,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.0
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 4.925014627773922
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.1930111199617386,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.052882286771615744
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 3.10780014649338
+      }
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.2028084248304367,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.047946600281706775
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 3.6419837740766265
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "initial",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 80.10811614990234,
+      "backbone": {
+        "nonzero_tensors": 162,
+        "gradient_tensors": 162,
+        "finite": true,
+        "l2_norm": 19.525510735835887
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 30.13513742693889
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 1.7306716442108154,
+      "backbone": {
+        "nonzero_tensors": 162,
+        "gradient_tensors": 162,
+        "finite": true,
+        "l2_norm": 34.15361622291315
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 39.786132313031665
+      }
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 1.7306716442108154,
+      "backbone": {
+        "nonzero_tensors": 162,
+        "gradient_tensors": 162,
+        "finite": true,
+        "l2_norm": 34.15361622291315
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 2,
+        "finite": true,
+        "l2_norm": 39.786132313031665
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "initial",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.2349131852388382,
+      "backbone": {
+        "nonzero_tensors": 0,
+        "gradient_tensors": 162,
+        "finite": true,
+        "l2_norm": 0.0
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 3.519579023776027
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.012214956805109978,
+      "backbone": {
+        "nonzero_tensors": 162,
+        "gradient_tensors": 162,
+        "finite": true,
+        "l2_norm": 0.6811662564395125
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 1.4067103550333733
+      }
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.004018791951239109,
+      "backbone": {
+        "nonzero_tensors": 162,
+        "gradient_tensors": 162,
+        "finite": true,
+        "l2_norm": 0.48567039358289377
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 0.46765809922776463
+      }
+    }
+  ],
+  "checkpoint_drift": [
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "epoch": 14,
+      "finite_all": true,
+      "parameter_tensors": 182,
+      "changed_parameter_tensors": 182,
+      "relative_parameter_l2_drift": 0.07313997300335459,
+      "optimizer_state_steps": [
+        1211.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 4.201536739689894e-05,
+          "weight_decay": 0.0001,
+          "parameters": 182
+        }
+      ]
+    },
+    {
+      "job": "native-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "epoch": 19,
+      "finite_all": true,
+      "parameter_tensors": 182,
+      "changed_parameter_tensors": 182,
+      "relative_parameter_l2_drift": 0.07382362506216258,
+      "optimizer_state_steps": [
+        1646.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 2.225010110783803e-06,
+          "weight_decay": 0.0001,
+          "parameters": 182
+        }
+      ]
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "best",
+      "epoch": 12,
+      "finite_all": true,
+      "parameter_tensors": 184,
+      "changed_parameter_tensors": 184,
+      "relative_parameter_l2_drift": 0.060589438001552,
+      "optimizer_state_steps": [
+        1042.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 6.975280905969276e-05,
+          "weight_decay": 0.0001,
+          "parameters": 184
+        }
+      ]
+    },
+    {
+      "job": "diagnostic-convnext_tiny_imagenet-f0",
+      "checkpoint": "last",
+      "epoch": 17,
+      "finite_all": true,
+      "parameter_tensors": 184,
+      "changed_parameter_tensors": 184,
+      "relative_parameter_l2_drift": 0.06125145887846299,
+      "optimizer_state_steps": [
+        1477.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 1.1844850843257407e-05,
+          "weight_decay": 0.0001,
+          "parameters": 184
+        }
+      ]
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "epoch": 8,
+      "finite_all": true,
+      "parameter_tensors": 182,
+      "changed_parameter_tensors": 182,
+      "relative_parameter_l2_drift": 0.016732340492714624,
+      "optimizer_state_steps": [
+        686.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 0.00013124719094030732,
+          "weight_decay": 0.0001,
+          "parameters": 182
+        }
+      ]
+    },
+    {
+      "job": "native-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "epoch": 13,
+      "finite_all": true,
+      "parameter_tensors": 182,
+      "changed_parameter_tensors": 182,
+      "relative_parameter_l2_drift": 0.017068955338884233,
+      "optimizer_state_steps": [
+        1121.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 5.5327945275915107e-05,
+          "weight_decay": 0.0001,
+          "parameters": 182
+        }
+      ]
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "best",
+      "epoch": 6,
+      "finite_all": true,
+      "parameter_tensors": 184,
+      "changed_parameter_tensors": 184,
+      "relative_parameter_l2_drift": 0.01468675068953932,
+      "optimizer_state_steps": [
+        520.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 0.00015898463260310112,
+          "weight_decay": 0.0001,
+          "parameters": 184
+        }
+      ]
+    },
+    {
+      "job": "diagnostic-convnext_tiny_dinov3-f0",
+      "checkpoint": "last",
+      "epoch": 11,
+      "finite_all": true,
+      "parameter_tensors": 184,
+      "changed_parameter_tensors": 184,
+      "relative_parameter_l2_drift": 0.014876760241465713,
+      "optimizer_state_steps": [
+        955.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 8.493477072849708e-05,
+          "weight_decay": 0.0001,
+          "parameters": 184
+        }
+      ]
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "epoch": 20,
+      "finite_all": true,
+      "parameter_tensors": 164,
+      "changed_parameter_tensors": 164,
+      "relative_parameter_l2_drift": 0.0449655223945141,
+      "optimizer_state_steps": [
+        1731.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 1e-06,
+          "weight_decay": 0.0001,
+          "parameters": 164
+        }
+      ]
+    },
+    {
+      "job": "native-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "epoch": 20,
+      "finite_all": true,
+      "parameter_tensors": 164,
+      "changed_parameter_tensors": 164,
+      "relative_parameter_l2_drift": 0.0449655223945141,
+      "optimizer_state_steps": [
+        1731.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 1e-06,
+          "weight_decay": 0.0001,
+          "parameters": 164
+        }
+      ]
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "best",
+      "epoch": 14,
+      "finite_all": true,
+      "parameter_tensors": 166,
+      "changed_parameter_tensors": 166,
+      "relative_parameter_l2_drift": 0.036176159682456265,
+      "optimizer_state_steps": [
+        1216.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 4.201536739689894e-05,
+          "weight_decay": 0.0001,
+          "parameters": 166
+        }
+      ]
+    },
+    {
+      "job": "diagnostic-vit_small_patch16_dinov3-f0",
+      "checkpoint": "last",
+      "epoch": 19,
+      "finite_all": true,
+      "parameter_tensors": 166,
+      "changed_parameter_tensors": 166,
+      "relative_parameter_l2_drift": 0.0364122247604845,
+      "optimizer_state_steps": [
+        1651.0
+      ],
+      "optimizer_groups": [
+        {
+          "lr": 2.225010110783803e-06,
+          "weight_decay": 0.0001,
+          "parameters": 166
+        }
+      ]
+    }
+  ],
+  "corrected_canaries": [
+    {
+      "status": "complete",
+      "specification": {
+        "name": "dinov3-native-shared-lr-amp",
+        "model_id": "convnext_tiny_dinov3",
+        "backbone_lr": 0.0002,
+        "head_lr": 0.0002,
+        "amp": true
+      },
+      "trajectory": [
+        {
+          "updates": 0,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.22378755111462836,
+            "min": -1.3384809494018555,
+            "max": -0.6594862937927246,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          }
+        },
+        {
+          "updates": 1,
+          "skipped": 8,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.09606390211537806,
+            "min": 12.305946350097656,
+            "max": 12.61171817779541,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.08237410501763373,
+            "max_coordinate_std": 0.3241257425579856,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.5018007668770972,
+            "absmax": 11.72612190246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.012007291633364559,
+            "max_coordinate_std": 0.1328240210202891,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.30896351920996934,
+            "absmax": 10.103525161743164
+          },
+          "last_training_loss": 84.6220703125,
+          "gradient_norm_preclip": 1477.8106689453125,
+          "amp_scale": 256.0
+        },
+        {
+          "updates": 2,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.05380300035660032,
+            "min": 6.566454887390137,
+            "max": 6.767850875854492,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.06095897887107741,
+            "max_coordinate_std": 0.2104729239359613,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.1722888430091585,
+            "absmax": 8.171568870544434
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.02428825480483303,
+            "max_coordinate_std": 0.15293547293731338,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8311627059416654,
+            "absmax": 24.499469757080078
+          },
+          "last_training_loss": 112.01345825195312,
+          "gradient_norm_preclip": 2579.8984375,
+          "amp_scale": 128.0
+        },
+        {
+          "updates": 4,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.018856229532045785,
+            "min": 9.092044830322266,
+            "max": 9.155914306640625,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.01377884862519641,
+            "max_coordinate_std": 0.05697028858503506,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.9919814045481055,
+            "absmax": 11.413015365600586
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.005198630814645514,
+            "max_coordinate_std": 0.03224507494126102,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8135187192891723,
+            "absmax": 5.634647846221924
+          },
+          "last_training_loss": 35.65800857543945,
+          "gradient_norm_preclip": 452.8151550292969,
+          "amp_scale": 128.0
+        },
+        {
+          "updates": 8,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.0007627990340115722,
+            "min": 20.108747482299805,
+            "max": 20.11082649230957,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.0007457548540754092,
+            "max_coordinate_std": 0.0043771692877644704,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.7154015678963932,
+            "absmax": 8.520123481750488
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.0008893755055118689,
+            "max_coordinate_std": 0.0034084883005732008,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.5763910733241215,
+            "absmax": 37.48992919921875
+          },
+          "last_training_loss": 38.056400299072266,
+          "gradient_norm_preclip": 225.44515991210938,
+          "amp_scale": 128.0
+        },
+        {
+          "updates": 16,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.00025272414369363155,
+            "min": 20.375932693481445,
+            "max": 20.376760482788086,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 8.359978203776327e-05,
+            "max_coordinate_std": 0.0007755396382897194,
+            "varying_coordinates_above_1e_minus6": 767,
+            "rms": 1.6382735977163427,
+            "absmax": 4.903500080108643
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.0001694236747962135,
+            "max_coordinate_std": 0.001292597710964678,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 4.623668080974837,
+            "absmax": 63.03175735473633
+          },
+          "last_training_loss": 31.46826171875,
+          "gradient_norm_preclip": 72.24286651611328,
+          "amp_scale": 128.0
+        },
+        {
+          "updates": 32,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.00011145730701976236,
+            "min": 21.308223724365234,
+            "max": 21.308589935302734,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 5.0427736052643196e-05,
+            "max_coordinate_std": 0.00048739592800413665,
+            "varying_coordinates_above_1e_minus6": 767,
+            "rms": 1.708724836638224,
+            "absmax": 4.3469462394714355
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.00015298516360723173,
+            "max_coordinate_std": 0.001141359318384849,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 6.91354092256658,
+            "absmax": 67.81768035888672
+          },
+          "last_training_loss": 32.67033386230469,
+          "gradient_norm_preclip": 71.95243072509766,
+          "amp_scale": 128.0
+        }
+      ],
+      "attempts": 41,
+      "batch_schedule": "successful-update-index; retry same batch on AMP skip"
+    },
+    {
+      "status": "complete",
+      "specification": {
+        "name": "dinov3-native-lower-backbone-lr-amp",
+        "model_id": "convnext_tiny_dinov3",
+        "backbone_lr": 3e-05,
+        "head_lr": 0.0002,
+        "amp": true
+      },
+      "trajectory": [
+        {
+          "updates": 0,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.22378755111462836,
+            "min": -1.3384809494018555,
+            "max": -0.6594862937927246,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          }
+        },
+        {
+          "updates": 1,
+          "skipped": 8,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.3343461438021803,
+            "min": 6.373734951019287,
+            "max": 7.4016618728637695,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.43424357281152576,
+            "max_coordinate_std": 1.2408542109191931,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.9218405088149668,
+            "absmax": 7.474506378173828
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.050842311931353655,
+            "max_coordinate_std": 0.192605758064287,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.24223596378863246,
+            "absmax": 6.895647048950195
+          },
+          "last_training_loss": 84.6220703125,
+          "gradient_norm_preclip": 1477.8106689453125,
+          "amp_scale": 256.0
+        },
+        {
+          "updates": 2,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.14588745269968936,
+            "min": 12.904654502868652,
+            "max": 13.472229957580566,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3864123365379953,
+            "max_coordinate_std": 1.1340349841111776,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.950604726495471,
+            "absmax": 9.765342712402344
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.03115123426207228,
+            "max_coordinate_std": 0.24892683065980475,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.1678934059159071,
+            "absmax": 6.826600551605225
+          },
+          "last_training_loss": 129.53213500976562,
+          "gradient_norm_preclip": 3222.974609375,
+          "amp_scale": 128.0
+        },
+        {
+          "updates": 4,
+          "skipped": 9,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 1.2766673482562838,
+            "min": 13.797399520874023,
+            "max": 17.997404098510742,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.2548313062127101,
+            "max_coordinate_std": 0.7549078808601334,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.630025202528868,
+            "absmax": 14.310229301452637
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.026649848385266375,
+            "max_coordinate_std": 0.5420797265655654,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.2303421621842338,
+            "absmax": 7.04223108291626
+          },
+          "last_training_loss": 29.912811279296875,
+          "gradient_norm_preclip": 1039.5623779296875,
+          "amp_scale": 128.0
+        },
+        {
+          "updates": 8,
+          "skipped": 10,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.5435262716565908,
+            "min": 12.183621406555176,
+            "max": 14.182656288146973,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.10069502209701679,
+            "max_coordinate_std": 0.4667702417978399,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.164836807709826,
+            "absmax": 8.83555793762207
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.018295351330583912,
+            "max_coordinate_std": 0.6200650285253804,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.40812103676095923,
+            "absmax": 20.95114517211914
+          },
+          "last_training_loss": 36.76124954223633,
+          "gradient_norm_preclip": 2541.159423828125,
+          "amp_scale": 64.0
+        },
+        {
+          "updates": 16,
+          "skipped": 10,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 1.1437627938697021,
+            "min": 15.185240745544434,
+            "max": 18.396574020385742,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.22236747140811972,
+            "max_coordinate_std": 0.9000255696521897,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.0887085869194673,
+            "absmax": 19.221006393432617
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.033414107286870394,
+            "max_coordinate_std": 0.20226424590309244,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.2949400948754299,
+            "absmax": 3.2403922080993652
+          },
+          "last_training_loss": 33.43916320800781,
+          "gradient_norm_preclip": 1154.37060546875,
+          "amp_scale": 64.0
+        },
+        {
+          "updates": 32,
+          "skipped": 10,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 1.0223323664257262,
+            "min": 18.20833969116211,
+            "max": 21.372224807739258,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.13648087567015418,
+            "max_coordinate_std": 0.5070011151344158,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.055554080244092,
+            "absmax": 18.24848747253418
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.026424994016984543,
+            "max_coordinate_std": 0.2370876109200624,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.3964664741265355,
+            "absmax": 5.113552570343018
+          },
+          "last_training_loss": 29.130226135253906,
+          "gradient_norm_preclip": 620.1094360351562,
+          "amp_scale": 64.0
+        }
+      ],
+      "attempts": 42,
+      "batch_schedule": "successful-update-index; retry same batch on AMP skip"
+    },
+    {
+      "status": "complete",
+      "specification": {
+        "name": "dinov3-native-frozen-backbone-amp",
+        "model_id": "convnext_tiny_dinov3",
+        "backbone_lr": 0.0,
+        "head_lr": 0.0002,
+        "amp": true
+      },
+      "trajectory": [
+        {
+          "updates": 0,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.22378755111462836,
+            "min": -1.3384809494018555,
+            "max": -0.6594862937927246,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          }
+        },
+        {
+          "updates": 1,
+          "skipped": 6,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.22558743565002753,
+            "min": -1.099708914756775,
+            "max": -0.4127178490161896,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          },
+          "last_training_loss": 84.6220703125,
+          "gradient_norm_preclip": 284.84259033203125,
+          "amp_scale": 1024.0
+        },
+        {
+          "updates": 2,
+          "skipped": 6,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.2273189446138298,
+            "min": -0.8610561490058899,
+            "max": -0.16684088110923767,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          },
+          "last_training_loss": 164.56610107421875,
+          "gradient_norm_preclip": 281.04498291015625,
+          "amp_scale": 1024.0
+        },
+        {
+          "updates": 4,
+          "skipped": 6,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.22919927759848427,
+            "min": -0.3810901939868927,
+            "max": 0.32058078050613403,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          },
+          "last_training_loss": 75.01986694335938,
+          "gradient_norm_preclip": 283.9884338378906,
+          "amp_scale": 1024.0
+        },
+        {
+          "updates": 8,
+          "skipped": 6,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.23451469393601024,
+            "min": 0.5767278671264648,
+            "max": 1.2976518869400024,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          },
+          "last_training_loss": 70.14990234375,
+          "gradient_norm_preclip": 283.9884338378906,
+          "amp_scale": 1024.0
+        },
+        {
+          "updates": 16,
+          "skipped": 6,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.2465404009391356,
+            "min": 2.4924991130828857,
+            "max": 3.2512197494506836,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          },
+          "last_training_loss": 60.57558059692383,
+          "gradient_norm_preclip": 267.74755859375,
+          "amp_scale": 1024.0
+        },
+        {
+          "updates": 32,
+          "skipped": 6,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.2758762443581667,
+            "min": 6.322330951690674,
+            "max": 7.158478736877441,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          },
+          "last_training_loss": 44.09794616699219,
+          "gradient_norm_preclip": 205.83389282226562,
+          "amp_scale": 1024.0
+        }
+      ],
+      "attempts": 38,
+      "batch_schedule": "successful-update-index; retry same batch on AMP skip"
+    },
+    {
+      "status": "complete",
+      "specification": {
+        "name": "dinov3-native-shared-lr-fp32",
+        "model_id": "convnext_tiny_dinov3",
+        "backbone_lr": 0.0002,
+        "head_lr": 0.0002,
+        "amp": false
+      },
+      "trajectory": [
+        {
+          "updates": 0,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.22378755111462836,
+            "min": -1.3384809494018555,
+            "max": -0.6594862937927246,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3160398051731775,
+            "max_coordinate_std": 0.8511489490021389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.067375865232081,
+            "absmax": 8.17143440246582
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.146685377824708,
+            "max_coordinate_std": 0.4501994718331874,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7940469271627008,
+            "absmax": 8.791728973388672
+          }
+        },
+        {
+          "updates": 1,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.09792250530176023,
+            "min": 12.325486183166504,
+            "max": 12.637317657470703,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.08274954016035548,
+            "max_coordinate_std": 0.32593218963969917,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.5041319888421563,
+            "absmax": 11.717279434204102
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.012048289878038678,
+            "max_coordinate_std": 0.13413267517408262,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.3086142418284472,
+            "absmax": 10.077346801757812
+          },
+          "last_training_loss": 84.6134033203125,
+          "gradient_norm_preclip": 1479.50146484375,
+          "amp_scale": 1.0
+        },
+        {
+          "updates": 2,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.03969413656080667,
+            "min": 6.563127517700195,
+            "max": 6.73416805267334,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.060263276402197384,
+            "max_coordinate_std": 0.2056191427933001,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.16829043089175,
+            "absmax": 8.208475112915039
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.024019193734151317,
+            "max_coordinate_std": 0.12273889190531626,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8299667130357282,
+            "absmax": 24.60451316833496
+          },
+          "last_training_loss": 111.94416046142578,
+          "gradient_norm_preclip": 2572.745849609375,
+          "amp_scale": 1.0
+        },
+        {
+          "updates": 4,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.0190448965554463,
+            "min": 9.387839317321777,
+            "max": 9.4465970993042,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.011087357096443984,
+            "max_coordinate_std": 0.04797454676160613,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.9970662937908812,
+            "absmax": 10.570218086242676
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.004548288059707725,
+            "max_coordinate_std": 0.025024492983161617,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8920026914923105,
+            "absmax": 6.002361297607422
+          },
+          "last_training_loss": 35.660125732421875,
+          "gradient_norm_preclip": 465.8132019042969,
+          "amp_scale": 1.0
+        },
+        {
+          "updates": 8,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.0015237461352387248,
+            "min": 20.48517417907715,
+            "max": 20.49006462097168,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.0009399143753834175,
+            "max_coordinate_std": 0.00591933977718916,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 1.6937997266067615,
+            "absmax": 7.6782941818237305
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.001113023381311218,
+            "max_coordinate_std": 0.005214939145545209,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 2.602770980129274,
+            "absmax": 42.612274169921875
+          },
+          "last_training_loss": 42.168819427490234,
+          "gradient_norm_preclip": 361.3992614746094,
+          "amp_scale": 1.0
+        },
+        {
+          "updates": 16,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.00034306633748318083,
+            "min": 20.311595916748047,
+            "max": 20.31270408630371,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 9.799010340116536e-05,
+            "max_coordinate_std": 0.0010858116534103025,
+            "varying_coordinates_above_1e_minus6": 767,
+            "rms": 1.5904550304493985,
+            "absmax": 5.104681491851807
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.0002090871525674409,
+            "max_coordinate_std": 0.0013001400368220417,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 4.610189131557358,
+            "absmax": 70.85121154785156
+          },
+          "last_training_loss": 31.20240020751953,
+          "gradient_norm_preclip": 71.09615325927734,
+          "amp_scale": 1.0
+        },
+        {
+          "updates": 32,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.00022453803063626556,
+            "min": 22.03195571899414,
+            "max": 22.032676696777344,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 7.394846104411046e-05,
+            "max_coordinate_std": 0.0008171218254449715,
+            "varying_coordinates_above_1e_minus6": 767,
+            "rms": 1.7023934080634273,
+            "absmax": 4.758795738220215
+          },
+          "stage3": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.00027575893833386013,
+            "max_coordinate_std": 0.002100483594437943,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 7.372130342184642,
+            "absmax": 81.96326446533203
+          },
+          "last_training_loss": 33.605804443359375,
+          "gradient_norm_preclip": 89.83860778808594,
+          "amp_scale": 1.0
+        }
+      ],
+      "attempts": 32,
+      "batch_schedule": "successful-update-index; retry same batch on AMP skip"
+    },
+    {
+      "status": "complete",
+      "specification": {
+        "name": "imagenet-native-shared-lr-amp-control",
+        "model_id": "convnext_tiny_imagenet",
+        "backbone_lr": 0.0002,
+        "head_lr": 0.0002,
+        "amp": true
+      },
+      "trajectory": [
+        {
+          "updates": 0,
+          "skipped": 0,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.19669175631361627,
+            "min": -0.12381458282470703,
+            "max": 0.5624585151672363,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.3044045064758942,
+            "max_coordinate_std": 1.4872628895369389,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.6091487783916025,
+            "absmax": 6.679538249969482
+          },
+          "stage3": null
+        },
+        {
+          "updates": 1,
+          "skipped": 5,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.3671479179725199,
+            "min": 2.1478190422058105,
+            "max": 3.370959758758545,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.28744783400057344,
+            "max_coordinate_std": 1.100050073793495,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.6732674855411999,
+            "absmax": 4.193552017211914
+          },
+          "stage3": null,
+          "last_training_loss": 80.13980102539062,
+          "gradient_norm_preclip": 188.92837524414062,
+          "amp_scale": 2048.0
+        },
+        {
+          "updates": 2,
+          "skipped": 5,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.2411113138082615,
+            "min": 4.4117302894592285,
+            "max": 5.323983192443848,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.2691999398378987,
+            "max_coordinate_std": 0.9981738254608202,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.7627509341924847,
+            "absmax": 5.055385112762451
+          },
+          "stage3": null,
+          "last_training_loss": 148.9659881591797,
+          "gradient_norm_preclip": 196.74058532714844,
+          "amp_scale": 2048.0
+        },
+        {
+          "updates": 4,
+          "skipped": 5,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.18899854733699828,
+            "min": 7.312700271606445,
+            "max": 7.965835094451904,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.22226899506762257,
+            "max_coordinate_std": 0.823956834317965,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8321191992945862,
+            "absmax": 5.831315994262695
+          },
+          "stage3": null,
+          "last_training_loss": 46.706642150878906,
+          "gradient_norm_preclip": 147.46417236328125,
+          "amp_scale": 2048.0
+        },
+        {
+          "updates": 8,
+          "skipped": 5,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.19608227572179524,
+            "min": 10.04062271118164,
+            "max": 10.808813095092773,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.14833526855950255,
+            "max_coordinate_std": 0.6251050274107158,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8554904795313999,
+            "absmax": 4.827639102935791
+          },
+          "stage3": null,
+          "last_training_loss": 35.089698791503906,
+          "gradient_norm_preclip": 82.09463500976562,
+          "amp_scale": 2048.0
+        },
+        {
+          "updates": 16,
+          "skipped": 5,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 0.8679381635672052,
+            "min": 10.650678634643555,
+            "max": 13.318552017211914,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.13944812408903742,
+            "max_coordinate_std": 0.7216120108803985,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.8806681331774638,
+            "absmax": 4.714188575744629
+          },
+          "stage3": null,
+          "last_training_loss": 29.167299270629883,
+          "gradient_norm_preclip": 80.1385498046875,
+          "amp_scale": 2048.0
+        },
+        {
+          "updates": 32,
+          "skipped": 5,
+          "prediction": {
+            "shape": [
+              16
+            ],
+            "finite": true,
+            "std": 3.4420349119419766,
+            "min": 6.323673725128174,
+            "max": 15.557830810546875,
+            "unique": 16
+          },
+          "head_features": {
+            "shape": [
+              16,
+              768
+            ],
+            "finite": true,
+            "mean_coordinate_std": 0.22067076225636084,
+            "max_coordinate_std": 1.5200361517240635,
+            "varying_coordinates_above_1e_minus6": 768,
+            "rms": 0.863247043567182,
+            "absmax": 5.02400541305542
+          },
+          "stage3": null,
+          "last_training_loss": 23.464799880981445,
+          "gradient_norm_preclip": 48.810951232910156,
+          "amp_scale": 2048.0
+        }
+      ],
+      "attempts": 37,
+      "batch_schedule": "successful-update-index; retry same batch on AMP skip"
+    }
+  ],
+  "limits": [
+    "16 training images; batch 4; 32 in-memory updates per canary; no random augmentation",
+    "No validation or holdout scoring and no saved canary weights",
+    "v1 canaries superseded because AMP skips changed successful-update batch order",
+    "Lower LR canary is evidence of short-run sensitivity, not a validated rescue recipe"
+  ]
+}

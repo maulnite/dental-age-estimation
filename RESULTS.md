@@ -1,5 +1,35 @@
 # Experiment results
 
+## Stage 08A three-model simplex — completed
+
+Add the existing EfficientNet-B0 OOF predictions to the low-LR ConvNeXt pair.
+Search 231 nonnegative weight triples at step 0.05, using the other four folds
+for each held fold. A matched two-model control restricts the same grid to
+EfficientNet weight zero. The original two-model step-0.01 results are reused.
+
+| Method | OOF MAE | RMSE | Macro MAE | 45+ macro MAE | Composite |
+| :-- | --: | --: | --: | --: | --: |
+| Fixed 50/50 | 2.7593 | 4.1171 | 3.5520 | 6.6129 | 3.1556 |
+| Prior two-model CF-MAE, step .01 | 2.7478 | 4.1300 | 3.5712 | 6.7154 | 3.1595 |
+| Matched two-model MAE, step .05 | 2.7475 | 4.1288 | 3.5678 | 6.7043 | 3.1577 |
+| **Three-model MAE, step .05** | **2.7188** | **4.0545** | **3.5216** | **6.5914** | **3.1202** |
+
+The primary difference versus the matched pair is **−0.0288 years**, conditional
+group-bootstrap 95% CI **[−0.0604, +0.0041]**, crossing zero. The secondary
+difference versus fixed 50/50 is −0.0405, CI [−0.0757, −0.0041], without
+multiplicity adjustment. These are conditional development estimates; earlier
+selection and model/weight estimation uncertainty are excluded.
+
+EfficientNet receives 20–35% weight, with lower held MAE in four of five folds
+versus the matched pair. Fold 3 worsens and is retained. Its native-head/common-LR
+recipe differs from the standardized-head/low-LR ConvNeXt recipe. No new image
+training or additional seed was run. All **14 new + 52 parent payloads** verified,
+six cloud runs finished, and 129 pre-analysis tests passed.
+
+**[Complete report](docs/results/2026-12-10-stage08a-three-model.md) · [W&B empfpc2h](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/empfpc2h) · [Frozen protocol](docs/stage08a-three-model-protocol.md)**
+
+![Three-model simplex ensemble results](docs/assets/stage08a-three-model.svg)
+
 ## Stage 08A cross-fitted scalar weights — completed
 
 Two scalar-weight methods use the same base OOF inputs and five folds as the

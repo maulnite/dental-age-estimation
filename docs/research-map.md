@@ -83,9 +83,12 @@ also completed: OOF MAE **2.7593**, a small 0.0562-year gain over DINOv3 whose
 conditional CI crosses zero. Correlations, hard-selection oracle and subgroup/
 disagreement audits are complete. The [two-model cross-fitted scalar branch](results/2026-12-10-stage08a-crossfit.md)
 also completed: CF-MAE **2.7478**, CF-Composite **2.7516**. Both intervals versus
-fixed 50/50 cross zero, with slightly worse macro/tail results. Three-model
-weights, stacking/gates and multi-seed work remain later tasks; this is not a
-full historical 08A rerun or fully nested evaluation.
+fixed 50/50 cross zero, with slightly worse macro/tail results. The
+[secondary three-model simplex branch](results/2026-12-10-stage08a-three-model.md)
+also completed: MAE **2.7188**, versus matched two-model step-0.05 **2.7475**;
+the primary interval crosses zero. This completes the planned deployable 08A
+branches under the server protocol. Stacking/gates and multi-seed work remain
+later tasks; these are not exact historical-score replays or fully nested estimates.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and
@@ -101,9 +104,10 @@ full historical 08A rerun or fully nested evaluation.
    This extends the old
    three-finalist confirmation; original notebook hyperparameters and shortlist
    are not mandatory defaults for the harmonized server comparison.
-5. The matched ConvNeXt fixed 50/50/complementarity and two-model scalar
-   cross-fitting branches are complete. Further fusion/gating comparisons and
-   dual-view 08E require separately frozen factor lists and matched controls.
+5. Fixed 50/50/complementarity, two-model scalar cross-fitting and the secondary
+   three-model simplex branches are complete. Next is 08B calibration/stacking/
+   gating; that family and dual-view 08E need separately frozen factor lists
+   and matched controls.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

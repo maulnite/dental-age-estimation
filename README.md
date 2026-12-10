@@ -24,17 +24,22 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result, 2026-12-10:** five-fold scalar weight cross-fitting
-achieves OOF MAE **2.7478 years** (CF-MAE) and **2.7516** (CF-Composite), versus
-fixed 50/50 **2.7593**. The primary gain is only **0.0115 years**;
-CF-MAE − fixed conditional 95% CI **[−0.0301, +0.0069]** crosses zero.
-Both learned methods slightly worsen RMSE, macro and older-age errors versus
-the fixed blend. Keep the simple fixed blend as a reference; the extra fitting
-has not established a robust improvement. This CPU-only two-model branch uses
-the existing base OOF inputs and no new image training or seed. All **42 new/
-parent payload hashes** match. See the [full report and limits](docs/results/2026-12-10-stage08a-crossfit.md).
+**Latest server result, 2026-12-10:** the cross-fitted **three-model simplex**
+achieves OOF MAE **2.7188 years**, versus matched two-model step-0.05 **2.7475**
+and fixed 50/50 **2.7593**. The primary difference versus the matched pair is
+**−0.0288**, conditional 95% CI **[−0.0604, +0.0041]**, crossing zero.
+The secondary interval versus fixed 50/50 is below zero, without multiplicity
+adjustment. RMSE, macro and composite point estimates improve, while fold 3
+worsens. This is a development candidate; incremental robustness is unproven.
+The CPU-only branch reuses all existing OOF inputs, including EfficientNet's
+different base recipe. All **66 new/parent payload hashes** match. See the
+[full report and limits](docs/results/2026-12-10-stage08a-three-model.md).
 
-![Cross-fitted scalar ensemble results](docs/assets/stage08a-crossfit.svg)
+![Three-model simplex ensemble results](docs/assets/stage08a-three-model.svg)
+
+The [preceding two-model cross-fitting branch](docs/results/2026-12-10-stage08a-crossfit.md)
+reached MAE **2.7478** (MAE objective) and **2.7516** (MAE/macro composite).
+Its small gains over fixed 50/50 have conditional intervals crossing zero.
 
 The [preceding fixed-blend/complementarity branch](docs/results/2026-12-10-stage08a-fixed.md)
 remains preserved: fixed 50/50 MAE **2.7593**, RMSE **4.1171**, macro MAE **3.5520**,
@@ -175,7 +180,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
 | Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
 | Checkpoint recovery | Five model bundles + OOF bundle restored; all listed checksums matched |
-| Validation checks | 113 local tests passed; optional CI template in `ci/` |
+| Validation checks | 129 local tests passed; optional CI template in `ci/` |
 | Scientific baseline | Five-fold EfficientNet-B0: pooled OOF MAE **3.034 years**, 1,727 images |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
 

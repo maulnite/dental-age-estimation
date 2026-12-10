@@ -5,6 +5,11 @@ Authorized by Orie on **2026-12-10** after reviewing the remaining historical
 [configuration](../configs/stage08a-three-model.yaml) and scientific sources
 before fitting any new coefficient on the actual OOF predictions.
 
+**Completed 2026-12-10 at 13:30:06 UTC**, frozen source `8e5d6ad`: three-model
+MAE **2.7188**, matched pair **2.7475**, fixed **2.7593**. The primary matched-pair
+interval crosses zero. All 14 new and 52 parent payloads verified; 129 tests
+passed. See the [complete report](results/2026-12-10-stage08a-three-model.md).
+
 ## Inputs and intended factor
 
 Use the existing low-LR ConvNeXt DINOv3 (`2vgl5vg8`) and ImageNet (`ilwsxgzq`)

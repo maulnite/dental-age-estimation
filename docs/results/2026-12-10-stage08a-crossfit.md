@@ -90,3 +90,9 @@ Weight fitting excludes each held fold’s labels directly, but this is **not fu
 Keep fixed 50/50 as the simple ensemble reference. CF-MAE has the lowest pooled MAE point estimate in this limited comparison, while the incremental gain is small, uncertain and accompanied by worse RMSE/macro/tail results. CF-Composite does not improve the held pooled composite over fixed 50/50. There is no evidence here that extra scalar fitting clearly earns its complexity.
 
 This completes the authorized two-model scalar branch of 08A. The historical three-model EfficientNet simplex, full-OOF optimistic search, stacking/age-aware gates, dual-view training and later multi-seed robustness were not run. Any next family needs its own frozen factors and matched controls; this run does not automatically authorize or justify heavier training.
+
+**Subsequent comparison:** the separately frozen [three-model simplex branch](2026-12-10-stage08a-three-model.md)
+completed at 13:30:06 UTC. It reaches MAE 2.7188, with a matched step-0.05 pair
+at 2.7475 and a primary conditional interval crossing zero. This two-model
+study and its artifacts remain unchanged; the later comparison reuses its
+predictions without refitting.

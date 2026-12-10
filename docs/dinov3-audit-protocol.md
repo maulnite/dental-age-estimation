@@ -5,7 +5,7 @@ study. This is a bounded technical diagnosis, with training seed **20260903**.
 It preserves the completed study and does not extend its model ranking.
 
 The frozen specification is
-[`configs/dinov3-collapse-audit.yaml`](../configs/dinov3-collapse-audit.yaml).
+[`configs/dinov3-collapse-audit-v2.yaml`](../configs/dinov3-collapse-audit-v2.yaml).
 The original study source/config hashes must still validate before execution.
 Audit source and configuration are committed before the online W&B run.
 
@@ -52,7 +52,9 @@ attempts** per canary; total at most **160 in-memory optimizer updates**.
 
 Record optimizer updates/skips, gradient norms, training loss, FP32 prediction
 variation and pooled stage/head feature variation at fixed update counts.
-Discard canary weights after observation. No canary is scored on validation,
+Batch order is indexed by **successful optimizer updates**; AMP overflow skips
+retry the same batch, so all arms see the same input sequence at matched real
+update counts. Discard canary weights after observation. No canary is scored on validation,
 selected for deployment, saved as a model bundle, or mixed into the OOF table.
 Four CPU threads and a 20% CUDA allocator cap remain in force. Existing users'
 GPU processes are not altered.
@@ -68,9 +70,21 @@ changes target/head, differential learning rates, sampler, augmentation,
 accumulation, stopping, selection and fold seed policy together.
 
 The audit creates aggregate JSON, provenance and source-artifact lineage in
-`runs/dinov3-collapse-audit-v1/`, and an online W&B `diagnostic-audit` artifact.
+`runs/dinov3-collapse-audit-v2/`, and an online W&B `diagnostic-audit` artifact.
 The artifact is downloaded and all payload checksums verified before the audit
 is marked complete. Raw images, per-image representations, patient-level rows
 and canary weights are excluded from its publication. Git receives the protocol,
 aggregate findings and verification evidence. Any later rescue experiment
 requires a separately frozen comparison with matched controls and budget.
+
+## Execution amendment
+
+The first technical audit (`hk15kjq5`, `dinov3-collapse-audit-v1`) completed
+and retains all original evidence. Inspection found that indexing batches by
+attempt count allowed different AMP skip counts to change the sequence seen
+by successful optimizer updates. Those initial canaries are exploratory and
+are superseded as controlled evidence. Revision 2 pins the first artifact and
+all its checksums, reuses its unchanged saved-checkpoint/feature/gradient
+evidence, checks identical training-image membership, and reruns only the five
+canaries with matched successful-update batch order. A regression test covers
+different synthetic overflow schedules. The old scientific study is unchanged.

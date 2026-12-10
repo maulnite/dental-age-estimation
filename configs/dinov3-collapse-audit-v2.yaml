@@ -1,0 +1,85 @@
+name: dinov3-collapse-audit-v2
+scope: technical-diagnostic-no-model-ranking
+output: runs/dinov3-collapse-audit-v2
+study: configs/backbone-study.yaml
+seed: 20260903
+models:
+- convnext_tiny_imagenet
+- convnext_tiny_dinov3
+- vit_small_patch16_dinov3
+families:
+- native
+- diagnostic
+checkpoints:
+- initial
+- best
+- last
+cpu_threads: 4
+gpu_memory_fraction: 0.2
+input_images: 16
+batch_size: 4
+max_updates: 32
+max_attempts: 64
+canary_input: fixed_training_only_source_age_stratified_rows_without_augmentation
+canary_objective: raw_age_huber_delta5
+canary_weight_decay: 0.0001
+canary_gradient_clip: 5.0
+canary_initial_amp_scale: 65536
+canary_scheduler: none_within_this_bounded_early_update_diagnostic
+canary_ranking_or_validation_selection: false
+canary_weights_saved: false
+canaries:
+- name: dinov3-native-shared-lr-amp
+  model_id: convnext_tiny_dinov3
+  backbone_lr: 0.0002
+  head_lr: 0.0002
+  amp: true
+- name: dinov3-native-lower-backbone-lr-amp
+  model_id: convnext_tiny_dinov3
+  backbone_lr: 3.0e-05
+  head_lr: 0.0002
+  amp: true
+- name: dinov3-native-frozen-backbone-amp
+  model_id: convnext_tiny_dinov3
+  backbone_lr: 0.0
+  head_lr: 0.0002
+  amp: true
+- name: dinov3-native-shared-lr-fp32
+  model_id: convnext_tiny_dinov3
+  backbone_lr: 0.0002
+  head_lr: 0.0002
+  amp: false
+- name: imagenet-native-shared-lr-amp-control
+  model_id: convnext_tiny_imagenet
+  backbone_lr: 0.0002
+  head_lr: 0.0002
+  amp: true
+historical_notebook_references:
+- notebooks/archive/07a1-pretraining-fairness-dinov3-rescue.ipynb
+- notebooks/archive/07b-5fold-backbone-pretraining-confirmation.ipynb
+historical_07b_recipe_differences:
+  backbone_lr: 3.0e-05
+  head_lr: 0.0003
+  standardized_zero_initialized_head: true
+  lds_sampling: true
+  physical_batch: 8
+  gradient_accumulation: 2
+  effective_batch: 16
+  augmentation: stronger_style_gamma_color_jitter
+  max_epochs: 15
+  patience: 4
+  selection: half_mae_plus_half_macro_mae
+  training_seed: base_seed_plus_1000_plus_fold
+  source_07b_code_cells:
+  - 16
+  - 24
+  - 28
+  - 32
+  - 34
+canary_batch_schedule: successful_update_index_retry_same_batch_after_amp_skip
+execution_amendment: Correct successful-update batch matching across precision/LR
+  arms; preserve exploratory v1 canaries without using them as controlled evidence
+reuse_saved_audit:
+  directory: runs/dinov3-collapse-audit-v1
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/dinov3-collapse-audit-v1:v0
+  checksums_sha256: 316e33ced952a63d14d785cbf6c483ade14241234d9960d52b76752da07ddad1

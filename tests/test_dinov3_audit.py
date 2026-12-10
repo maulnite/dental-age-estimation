@@ -74,3 +74,58 @@ def test_zero_head_expected_first_step_blocks_backbone_gradient_without_disconne
     optimizer.step()
     after = audit.gradient_audit(model, x, y, criterion)
     assert after["backbone"]["l2_norm"] > 0
+
+
+def test_canary_successful_update_batches_match_despite_different_amp_skips(monkeypatch):
+    def execute(skip_attempts):
+        selected, latest = [], []
+
+        class Model(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.fc = nn.Linear(1, 1)
+
+            def cuda(self):
+                return self
+
+            def get_classifier(self):
+                return self.fc
+
+            def forward(self, x):
+                latest[:] = [int(x[0, 0])]
+                return self.fc(x)
+
+        class Scaler:
+            def __init__(self, **kwargs):
+                self.attempt, self.value = 0, 65536.
+
+            def scale(self, loss):
+                return loss
+
+            def unscale_(self, optimizer):
+                pass
+
+            def get_scale(self):
+                return self.value
+
+            def step(self, optimizer):
+                if self.attempt not in skip_attempts:
+                    selected.append(latest[0])
+                    optimizer.step()
+
+            def update(self):
+                if self.attempt in skip_attempts:
+                    self.value /= 2
+                self.attempt += 1
+
+        monkeypatch.setattr(audit, "build_backbone", lambda *args, **kwargs: Model())
+        monkeypatch.setattr(audit, "layer_trace", lambda *args, **kwargs: {"prediction": {"std": 1.}, "layers": {}})
+        monkeypatch.setattr(audit.torch.cuda.amp, "GradScaler", Scaler)
+        monkeypatch.setattr(audit.torch.cuda, "empty_cache", lambda: None)
+        case = {"name":"test", "model_id":"test", "backbone_lr":.0002, "head_lr":.0002, "amp":False}
+        config = {"seed":20260903, "weights":"unused", "batch_size":1, "max_updates":4, "max_attempts":12}
+        result = audit.run_canary(case, torch.arange(4.).reshape(-1, 1), torch.arange(4.), config)
+        assert result["status"] == "complete"
+        return selected
+
+    assert execute(set()) == execute({0, 2, 5}) == [0, 1, 2, 3]

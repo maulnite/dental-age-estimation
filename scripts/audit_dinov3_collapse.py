@@ -184,7 +184,9 @@ def run_canary(specification, images, targets, settings):
         for attempt in range(settings["max_attempts"]):
             model.train()
             optimizer.zero_grad(set_to_none=True)
-            x, y = batches[attempt % len(batches)]
+            # An AMP skip must retry the same batch: all arms must see the
+            # same successful-update input sequence despite different skips.
+            x, y = batches[updates % len(batches)]
             with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=specification["amp"]):
                 loss = criterion(model(x).reshape(-1), y)
             if not torch.isfinite(loss):
@@ -206,7 +208,8 @@ def run_canary(specification, images, targets, settings):
                 break
         if updates < settings["max_updates"]:
             raise ValueError("Bounded canary exhausted its attempts before requested optimizer updates")
-        result = {"status": "complete", "specification": specification, "trajectory": trajectory}
+        result = {"status": "complete", "specification": specification, "trajectory": trajectory,
+                  "attempts": attempt + 1, "batch_schedule": "successful-update-index; retry same batch on AMP skip"}
     except (ValueError, RuntimeError) as error:
         result = {"status": "observed-technical-failure", "error": str(error), "specification": specification, "trajectory": trajectory}
     del model, optimizer, scaler
@@ -241,10 +244,32 @@ def run_audit(config_path):
     tracking = {**baseline["tracking"], "group": config["name"]}
     outputs = {"frozen_features": {}, "training_runs": [], "checkpoints": [], "forward": [], "gradients": [], "canaries": []}
     input_artifacts = set()
+    reuse = config.get("reuse_saved_audit")
+    previous_input_hash = None
+    if reuse:
+        previous_root = Path(reuse["directory"])
+        previous_result = json.loads((previous_root / "result.json").read_text())
+        previous_provenance = json.loads((previous_root / "provenance.json").read_text())
+        if (previous_result["status"] != "complete" or not previous_result["all_sha256_match"] or
+                previous_result["artifact"] != reuse["artifact"] or
+                file_hash(previous_root / "checksums.json") != reuse["checksums_sha256"] or
+                previous_provenance["study_sha256"] != provenance["study_sha256"] or
+                previous_provenance["manifest_sha256"] != provenance["manifest_sha256"]):
+            raise ValueError("Prior saved-checkpoint audit provenance changed")
+        for name, digest in json.loads((previous_root / "checksums.json").read_text()).items():
+            if file_hash(previous_root / name) != digest:
+                raise ValueError("Prior audit payload changed")
+        for name in outputs:
+            if name != "canaries":
+                outputs[name] = json.loads((previous_root / f"{name}.json").read_text())
+        previous_input_hash = json.loads((previous_root / "input-summary.json").read_text())["ordered_sample_ids_sha256"]
+        provenance["saved_checkpoint_evidence_reused_from"] = {**reuse, "original_source_sha256": previous_provenance["source_sha256"]}
+        write_json(directory / "provenance.json", provenance)
+        input_artifacts.add((previous_result["artifact"], "diagnostic-audit"))
     with start_run({**config, "tracking": tracking}, directory, "technical-audit", config["name"]) as run:
         write_json(directory / "wandb-run.json", {"id": run.id, "url": run.url})
         frame, image_root, _ = load_development(baseline["data"]["prepared_dir"], verify_images=False)
-        for model_id in config["models"]:
+        for model_id in ([] if reuse else config["models"]):
             probe = state["jobs"]["probe-" + model_id]
             folder = Path(probe["directory"])
             features = np.load(folder / "features.npy", mmap_mode="r")
@@ -268,15 +293,18 @@ def run_audit(config_path):
                     "saved_validation_prediction": vector_summary(prediction.prediction),
                     "wandb_url": result["wandb_url"]})
         chosen = select_training_rows(frame, config["input_images"])
+        input_hash = hashlib.sha256("\n".join(chosen.sample_id).encode()).hexdigest()
+        if previous_input_hash and previous_input_hash != input_hash:
+            raise ValueError("Corrected canaries must use the exact prior audit training rows")
         cache = PixelCache(study["pixel_cache"], frame, baseline["image"])
         dataset = DentalDataset(chosen, image_root, transforms(baseline["image"], False), cache=cache)
         images = torch.stack([dataset[i]["image"] for i in range(len(dataset))]).cuda()
         targets = torch.stack([dataset[i]["age"] for i in range(len(dataset))]).cuda()
         write_json(directory / "input-summary.json", {"role": "training rows only; cv_fold != 0", "n": len(chosen),
             "selection": "deterministic round-robin over source/age-bin training strata", "source_counts": chosen.source.value_counts().to_dict(),
-            "ordered_sample_ids_sha256": hashlib.sha256("\n".join(chosen.sample_id).encode()).hexdigest(),
+            "ordered_sample_ids_sha256": input_hash,
             "images_uploaded": False, "validation_or_holdout_used_in_canaries": False})
-        for model_id in config["models"]:
+        for model_id in ([] if reuse else config["models"]):
             for family in config["families"]:
                 key = f"{family}-{model_id}-f0"
                 job = state["jobs"][key]
@@ -333,6 +361,8 @@ def run_audit(config_path):
                    "new_scientific_training_runs": 0, "canary_weights_saved": False,
                    "canary_max_updates_each": config["max_updates"], "canaries": len(config["canaries"]),
                    "forward_cases": len(outputs["forward"]), "checkpoint_drift_cases": len(outputs["checkpoints"]),
+                   "saved_checkpoint_evidence_reused": bool(reuse), "fresh_forward_cases": 0 if reuse else len(outputs["forward"]),
+                   "canary_batch_schedule": "successful-update-index; retry same batch on AMP skip",
                    "gpu_peak_gib": torch.cuda.max_memory_allocated() / 1024**3, "wandb_url": run.url}
         write_json(directory / "summary.json", summary)
         names = [f"{name}.json" for name in outputs] + ["summary.json", "input-summary.json", "provenance.json", "config.json"]
@@ -353,5 +383,5 @@ def run_audit(config_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="configs/dinov3-collapse-audit.yaml")
+    parser.add_argument("--config", default="configs/dinov3-collapse-audit-v2.yaml")
     run_audit(parser.parse_args().config)

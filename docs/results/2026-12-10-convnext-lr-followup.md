@@ -100,10 +100,16 @@ artifacts/restored/3a785661/    Five verified summary payloads
 The result justifies considering a separately frozen five-fold follow-up
 before stage 08A. Reusing the two validated fold-0 runs in a matched low-LR
 five-fold extension would require **eight additional fold jobs**, with no
-extra training seeds. This extension has **not** been launched. Any decision to
+extra training seeds. At this fold-0 reporting milestone, the extension had
+not yet launched; see the subsequent continuation note below. Any decision to
 use a different ImageNet recipe as an ensemble member must explicitly record
 that recipe choice and its development selection.
 
 This family was motivated by earlier development results and inspected only
 one fold/seed. It does not establish a five-fold winner, seed robustness, an
 untouched test estimate, or an exact reproduction of historical 07B's recipe.
+
+**Subsequent continuation, 2026-12-10:** Orie authorized the eight remaining
+matched low-LR fold jobs. Both fold-0 results were revalidated and reused
+unchanged. The [separately frozen five-fold queue](../convnext-lr-cv-protocol.md)
+has launched; this report preserves the earlier fold-0 findings and decision.

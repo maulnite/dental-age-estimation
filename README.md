@@ -59,7 +59,14 @@ ImageNet worsens under the same intervention: **2.7140 → 3.0140**. Both runs
 and the final W&B summary finished; five restored bundles / 43 payload hashes
 match, including the reused controls. See the [full results and limits](docs/results/2026-12-10-convnext-lr-followup.md).
 These single-fold results remain separate from the completed OOF comparison;
-five-fold confirmation has not started.
+the low-LR five-fold OOF result will follow the continuation below.
+
+**Five-fold continuation launched, 2026-12-10:** the same low-LR recipe now
+continues on folds 1–4 for both models: **eight new jobs**, with both verified
+fold-0 results reused unchanged. Seed **20260903** and the trainer stay fixed.
+The detached queue produces two full OOF artifacts and a matched comparison,
+with cloud restore checks. See the [five-fold protocol and status command](docs/convnext-lr-cv-protocol.md)
+and [first active W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bd70cdf6).
 
 ## Research snapshot
 
@@ -142,7 +149,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
 | Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
 | Checkpoint recovery | Five model bundles + OOF bundle restored; all listed checksums matched |
-| Validation checks | 72 local tests passed; optional CI template in `ci/` |
+| Validation checks | 84 local tests passed; optional CI template in `ci/` |
 | Scientific baseline | Five-fold EfficientNet-B0: pooled OOF MAE **3.034 years**, 1,727 images |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
 

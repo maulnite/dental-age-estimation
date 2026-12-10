@@ -37,6 +37,13 @@ validation controls for different folds.
 
 ## Reuse, source checks and launch
 
+**Launched 2026-12-10 at 07:49:30 UTC:** controller PID/session 1930429;
+DINOv3 fold-1 W&B run
+[bd70cdf6](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bd70cdf6)
+passed its first epoch and checkpoint upload. See the
+[launch snapshot](results/2026-12-10-convnext-lr-fivefold-launch.md) and use
+the local status command below for current progress.
+
 | Model | Immutable reused fold 0 | New training folds |
 | :-- | :-- | :-- |
 | DINOv3 | [9b44322d](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d), MAE 2.5871 | 1, 2, 3, 4 |

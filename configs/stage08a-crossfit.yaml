@@ -1,0 +1,76 @@
+name: stage08a-crossfit-convnext-v1
+output: runs/stage08a-crossfit-convnext-v1
+parent_fixed: configs/stage08a-fixed.yaml
+parent_fixed_sha256: 32f6a531c45eed98567589f845d02a0784bd455b0185dc3706299e7f93bd07ac
+parent_verification: docs/results/stage08a-fixed-verification.json
+parent_verification_sha256: 9fc3b8560032b18690ef1485e5ba72d41938756a6d43dcf9168fd090ac78982e
+parent_cv: configs/convnext-lr-cv.yaml
+parent_cv_sha256: ebd68921fcfb3e2958039c5d610422ba871cc1918183b89222c2e76131800bd3
+prepared_dir: data/processed/legacy-v2
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+inputs:
+  convnext_tiny_dinov3:
+    directory: runs/convnext-lr-fivefold-v1/aggregates/convnext_tiny_dinov3
+    run_id: 2vgl5vg8
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-fivefold-v1-convnext_tiny_dinov3-oof:v0
+    checksums_sha256: 0065d97d13a4ab9db1a8563ede5dc73a4d1e6f420e0a08a59259af88c06b27f3
+    oof_sha256: 70148fb8fab7a142fd7d8ec2e2d7c5051f5d3a19afdd3310d58ac7c07ee7d755
+  convnext_tiny_imagenet:
+    directory: runs/convnext-lr-fivefold-v1/aggregates/convnext_tiny_imagenet
+    run_id: ilwsxgzq
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-fivefold-v1-convnext_tiny_imagenet-oof:v0
+    checksums_sha256: d71ec4bc69296fa4927f1eddce33721f5521daea55a089bc7d2315fd395031c0
+    oof_sha256: 978fdcf87e09910f8f250a2ecd34fdcf6316a16c4512d866996967a5cd9265a7
+models:
+- convnext_tiny_dinov3
+- convnext_tiny_imagenet
+seed: 20260903
+fixed_control:
+  run_id: vjd6d8t5
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/stage08a-fixed-convnext-v1:v0
+  checksums_sha256: 25b9bd2599b5f8994f0066efc60d5351d912d0e954f37a4186070caa0e17a23d
+methods:
+- cf_mae
+- cf_composite
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+grid:
+  start: 0.0
+  stop: 1.0
+  points: 101
+tie_rule: first_exact_minimum_ascending_dinov3_weight
+composite_coefficients:
+- 0.5
+- 0.5
+fit_parameters: true
+new_training_jobs: 0
+holdout_evaluated: false
+cpu_threads: 4
+bootstrap_draws: 1000
+primary_comparison:
+- cf_mae
+- fixed_50_50
+planned_comparisons:
+- - cf_mae
+  - fixed_50_50
+- - cf_mae
+  - convnext_tiny_dinov3
+- - cf_mae
+  - convnext_tiny_imagenet
+- - cf_composite
+  - fixed_50_50
+- - cf_composite
+  - convnext_tiny_dinov3
+- - cf_composite
+  - convnext_tiny_imagenet
+bootstrap_scope: conditional_group_resampling_overall_mae_without_refitting
+global_full_oof_weight_fit: false
+prediction_clipping: false
+source_sha256:
+  src/dental_age/crossfitted_ensemble.py: 2e46f5fabb528b606551edebfc6182db22269a1d442ac64dcafe3017e8b9be90
+  scripts/run_crossfitted_ensemble.py: 813c29d55ccee84577c8512ab4b3a2892f51f3ad902e72452a31efcad396f160
+  scripts/verify_crossfitted_ensemble.py: 6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd

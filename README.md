@@ -24,7 +24,17 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result:** the complete six-backbone study has finished.
+**Latest server result, 2026-12-10:** the matched low-LR five-fold study is
+complete. ConvNeXt-Tiny DINOv3 achieves pooled OOF MAE **2.8154 years** versus
+ImageNet **3.0250**, covering the same **1,727 development images** with seed
+**20260903**. DINOv3 has lower MAE in every fold; ImageNet has lower 45+ macro
+MAE. All 13 model/OOF/summary bundles are cloud-restored and verified. See the
+[full results and limits](docs/results/2026-12-10-convnext-lr-fivefold.md).
+
+![Complete matched low-LR five-fold comparison](docs/assets/convnext-lr-fivefold.svg)
+
+**Earlier common-recipe comparison:** the complete six-backbone study finished
+on 2026-12-07.
 ConvNeXt-Tiny ImageNet achieved the lowest pooled OOF MAE, **2.8927 years**, on
 **1,727 development images** across five frozen folds. EfficientNet-B0 remains
 at **3.0336**; the native DINOv3 variants performed poorly under the shared recipe.
@@ -59,14 +69,15 @@ ImageNet worsens under the same intervention: **2.7140 → 3.0140**. Both runs
 and the final W&B summary finished; five restored bundles / 43 payload hashes
 match, including the reused controls. See the [full results and limits](docs/results/2026-12-10-convnext-lr-followup.md).
 These single-fold results remain separate from the completed OOF comparison;
-the low-LR five-fold OOF result will follow the continuation below.
+the completed low-LR five-fold result is reported above.
 
-**Five-fold continuation launched, 2026-12-10:** the same low-LR recipe now
-continues on folds 1–4 for both models: **eight new jobs**, with both verified
-fold-0 results reused unchanged. Seed **20260903** and the trainer stay fixed.
-The detached queue produces two full OOF artifacts and a matched comparison,
-with cloud restore checks. See the [five-fold protocol and status command](docs/convnext-lr-cv-protocol.md)
-and [first active W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bd70cdf6).
+**Five-fold continuation completed, 2026-12-10:** all **eight new jobs**
+finished, with both verified fold-0 results reused unchanged. The controller
+exited normally at 09:01:48 UTC. Two complete OOF artifacts and the
+[final W&B comparison](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ibxdjuez)
+are backed up: **13 restored bundles / 126 payload hashes match**, including
+the reused models. The [frozen protocol](docs/convnext-lr-cv-protocol.md) preserves
+this separate tuned family; stage 08A and multi-seed work have not started.
 
 ## Research snapshot
 

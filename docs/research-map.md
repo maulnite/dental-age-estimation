@@ -71,7 +71,14 @@ emphasis is a separate definition. See [metric definitions](metrics.md).
 under a [shared comparison protocol](comparison-protocol.md), following Orie's
 authorization to harmonize seeds and other controls. The historical stage map
 above is preserved; exact historical recipe replay is optional and separately
-labelled. Stages 1–4 below are complete. The [DINOv3 technical audit](results/2026-12-10-dinov3-collapse-audit.md) and [two-model fold-0 LR follow-up](results/2026-12-10-convnext-lr-followup.md) are also complete. Lower backbone LR avoids DINOv3's constant-output failure on fold 0 (MAE 2.5871); ImageNet is worse with the same intervention (3.0140 vs its 2.7140 control). Orie subsequently authorized the [matched low-LR five-fold continuation](convnext-lr-cv-protocol.md), launched on 2026-12-10 with two reused folds and eight new jobs. Stage-08 execution and multi-seed work remain later tasks.
+labelled. Stages 1–4 below are complete. The [DINOv3 technical audit](results/2026-12-10-dinov3-collapse-audit.md)
+and [two-model fold-0 LR follow-up](results/2026-12-10-convnext-lr-followup.md)
+led to the authorized [matched low-LR five-fold continuation](convnext-lr-cv-protocol.md).
+That study also completed on 2026-12-10: DINOv3 pooled OOF MAE **2.8154**, ImageNet
+**3.0250**, with lower DINOv3 MAE in every fold and lower ImageNet 45+ macro MAE.
+See the [verified full report](results/2026-12-10-convnext-lr-fivefold.md).
+This is a separate standardized-head/low-LR family from the primary backbone
+ranking. Stage 08A's fixed blend and multi-seed work have not started.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and

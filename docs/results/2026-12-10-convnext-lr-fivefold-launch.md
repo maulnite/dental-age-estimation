@@ -5,6 +5,11 @@ The authorized queue launched at **2026-12-10 07:49:30 UTC** from clean Git
 the durable controller remains running. This is an initial health snapshot,
 not a final OOF score.
 
+**Outcome:** the queue subsequently completed at **09:01:48 UTC**. All eight
+new folds and the final OOF/summary bundles finished and passed cloud restore
+verification. See the [final results](2026-12-10-convnext-lr-fivefold.md);
+this initial launch snapshot is preserved.
+
 **[Protocol](../convnext-lr-cv-protocol.md) · [Frozen specification](../../configs/convnext-lr-cv.yaml) · [Reuse verification](../../configs/convnext-lr-cv-reuse.json) · [First W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bd70cdf6)**
 
 | Item | Launch evidence |

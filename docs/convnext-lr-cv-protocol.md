@@ -6,6 +6,12 @@ The family is `convnext-lr-fivefold-v1`, with one training seed **20260903**.
 The [frozen specification](../configs/convnext-lr-cv.yaml) retains the earlier
 fold-0 results unchanged and adds exactly **eight training jobs**.
 
+**Completed 2026-12-10, 09:01:48 UTC:** eight new jobs finished, two folds
+were reused, and the controller exited normally. Pooled OOF MAE is **2.8154**
+for DINOv3 and **3.0250** for ImageNet. All 13 cloud runs are finished; 126
+restored payload checksums match. See the [final report](results/2026-12-10-convnext-lr-fivefold.md)
+for verified results, age tradeoffs and interpretation.
+
 ## Question and controls
 
 Compare **ConvNeXt-Tiny DINOv3 and ImageNet** across the same five verified
@@ -73,9 +79,9 @@ publication with correct model metadata. No new GPU fitting was performed by
 this reuse audit.
 
 ```bash
-# Launch once, from clean committed Git; detaches with persistent logs.
+# Historical launch command; this completed study refuses duplicate execution.
 .venv/bin/python scripts/launch_convnext_lr_cv.py
-# Read-only live status, safe after the launching terminal has exited.
+# Read-only status; confirms completion without starting another run.
 .venv/bin/python scripts/status_convnext_lr_cv.py
 ```
 

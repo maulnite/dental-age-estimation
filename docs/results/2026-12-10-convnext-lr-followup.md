@@ -112,4 +112,6 @@ untouched test estimate, or an exact reproduction of historical 07B's recipe.
 **Subsequent continuation, 2026-12-10:** Orie authorized the eight remaining
 matched low-LR fold jobs. Both fold-0 results were revalidated and reused
 unchanged. The [separately frozen five-fold queue](../convnext-lr-cv-protocol.md)
-has launched; this report preserves the earlier fold-0 findings and decision.
+subsequently completed. Its [full five-fold report](2026-12-10-convnext-lr-fivefold.md)
+records DINOv3 OOF MAE 2.8154 and ImageNet 3.0250. This report preserves the
+earlier fold-0 findings and decision.

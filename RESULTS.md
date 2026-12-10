@@ -1,5 +1,33 @@
 # Experiment results
 
+## Matched low-LR ConvNeXt — completed five-fold OOF
+
+Completed **2026-12-10, 09:01:48 UTC**: eight new jobs, two reused fold-0
+results, one training seed **20260903**, and **1,727 exact frozen development
+members** per model. Both use backbone LR 3e-5, head LR 2e-4 and the same
+standardized head/target. This is separate from the native-head/common-LR
+comparison below.
+
+| Pretraining | OOF MAE | RMSE | R² | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: | --: |
+| **DINOv3** | **2.8154** | 4.2761 | 0.9087 | 3.7107 | 7.0195 |
+| ImageNet | 3.0250 | 4.3365 | 0.9061 | 3.7119 | **6.5670** |
+
+DINOv3 has lower MAE in all five folds, with no constant-output failure in
+saved epoch evaluations. ImageNet retains lower 45+ macro error. The pooled
+MAE difference (ImageNet − DINOv3) is +0.2096 years, conditional group-bootstrap
+95% CI [+0.1132, +0.3202]. This interval excludes training/selection uncertainty;
+one training seed and earlier fold-0 exploration limit the claim.
+
+All 13 model/OOF/summary runs are finished remotely, and **126 restored payload
+SHA-256 values match**. No stage-08 blend or additional seed has been run.
+
+**[Complete report](docs/results/2026-12-10-convnext-lr-fivefold.md) · [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ibxdjuez) · [Protocol](docs/convnext-lr-cv-protocol.md)**
+
+![Matched low-LR five-fold OOF](docs/assets/convnext-lr-fivefold.svg)
+
+## Original shared-recipe six-backbone study
+
 **The six-backbone study completed on 2026-12-07.** Thirty native fold results, six frozen probes and four head/target diagnostics are complete; five EfficientNet folds were reused. All runs use training seed **20260903** and exclude the historical holdout.
 
 | Backbone / pretraining | Five-fold OOF MAE, years |
@@ -37,7 +65,7 @@ images. These are separate from the native-head five-fold OOF table above.
 DINOv3's predictions remain variable throughout all 20 epoch evaluations;
 its selected epoch is 18. ImageNet stops at epoch 18 and selects epoch 13.
 Lower LR helps DINOv3 on this fold and harms ImageNet. Five-fold confirmation
-is now running under its [separate frozen protocol](docs/convnext-lr-cv-protocol.md);
+subsequently completed under its [separate frozen protocol](docs/convnext-lr-cv-protocol.md);
 multi-seed robustness remains deferred. All three fold-0 W&B runs finished;
 five restored bundles, including both controls, pass 43 payload checksums.
 
@@ -45,10 +73,9 @@ five restored bundles, including both controls, pass 43 payload checksums.
 
 ![Controlled fold-0 backbone LR results](docs/assets/convnext-lr-followup.svg)
 
-The five-fold continuation reuses both completed low-LR fold-0 runs and adds
-exactly eight fold-1–4 jobs. It compares both backbones within the same low-LR
-recipe; no full OOF result is reported in this launch snapshot. Stage 08A
-and additional training seeds do not launch with this queue.
+The five-fold continuation reused both completed low-LR fold-0 runs and added
+exactly eight fold-1–4 jobs. Its full OOF results are reported above. Stage 08A
+and additional training seeds were not launched by the queue.
 
 ## Completed EfficientNet baseline
 **EfficientNet-B0 five-fold baseline completed on 2026-12-07.**

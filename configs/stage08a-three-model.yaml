@@ -1,0 +1,68 @@
+name: stage08a-three-model-v1
+output: runs/stage08a-three-model-v1
+parent_crossfit: configs/stage08a-crossfit.yaml
+parent_crossfit_sha256: e992ac55d2638071f2eb068e2243c8e86fd4c53fbc23ef0b7572be48d8bfe2da
+parent_verification: docs/results/stage08a-crossfit-verification.json
+baseline_reuse: configs/backbone-baseline-reuse.json
+baseline_source_proof: docs/baseline-source-verification.json
+historical_reference: notebooks/archive/08a-oof-error-complementarity-crossfitted-ensemble.ipynb
+crossfit_control:
+  directory: runs/stage08a-crossfit-convnext-v1
+  run_id: h0i6citq
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/stage08a-crossfit-convnext-v1:v0
+  checksums_sha256: d9214758ae630e5d678c070f93250b3770f4925295a4f80cb729006c98c5eaf0
+efficientnet:
+  directory: runs/baseline-efficientnet-fivefold-v1/aggregate
+  run_id: 7i7qdddo
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/baseline-efficientnet-fivefold-v1:v0
+  checksums_sha256: a660d3ec69b5fca8178798d1bd161e358521ac58b9fe1421c81467dadd1aeb89
+  oof_sha256: c9d6f3c209d3b95e82d4a4a62c6dd8baf9421d8986dbd558e0d5ae8e4d44e89e
+models:
+- convnext_tiny_dinov3
+- convnext_tiny_imagenet
+- efficientnet_b0_imagenet
+methods:
+- cf_two_mae_step05
+- cf_three_mae_step05
+seed: 20260903
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+simplex_denominator: 20
+simplex_candidates: 231
+two_model_candidates: 21
+objective: mae
+tie_rule: first_exact_minimum_ascending_dino_then_imagenet_integer_units
+new_training_jobs: 0
+holdout_evaluated: false
+cpu_threads: 4
+bootstrap_draws: 1000
+primary_comparison:
+- cf_three_mae_step05
+- cf_two_mae_step05
+planned_comparisons:
+- - cf_three_mae_step05
+  - cf_two_mae_step05
+- - cf_three_mae_step05
+  - fixed_50_50
+- - cf_three_mae_step05
+  - cf_mae
+- - cf_three_mae_step05
+  - convnext_tiny_dinov3
+full_oof_refit: false
+prediction_clipping: false
+bootstrap_scope: conditional_group_resampling_overall_mae_without_refitting
+recipe_difference: EfficientNet native head/raw target and common LR; ConvNeXt standardized
+  head/target and low backbone LR.
+source_sha256:
+  src/dental_age/three_model_ensemble.py: aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a
+  scripts/run_three_model_ensemble.py: 2d87cb0a6b17b27d38b81daac8142234fc9e5cb592cffe6185fdf950d115c70c
+  scripts/verify_three_model_ensemble.py: 7219d46678f2fb906e03089dd9b37c56f3d445300040115a2e7ef2f52c1a6ff2
+parent_verification_sha256: c7bd90a89c28ae1c0143090b13ad54a58b10715c37a41a856457b195d46d2f78
+baseline_reuse_sha256: a9e129fc6ce6aa96901cd46c71bf49ad4e98821a425cd60ccd98b2514f95873b
+baseline_source_proof_sha256: f29e0ce663a1a9ddad90344a705e8dbef1ffcc73f467067b9c173f8a9b4ac213
+historical_reference_sha256: 701c31854e52aa9b7170222b9d4ca17a00ce1e03b9498068d468c8a3b02c4332
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43

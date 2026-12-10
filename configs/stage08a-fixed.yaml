@@ -1,0 +1,42 @@
+name: stage08a-fixed-convnext-v1
+output: runs/stage08a-fixed-convnext-v1
+parent_cv: configs/convnext-lr-cv.yaml
+parent_cv_sha256: ebd68921fcfb3e2958039c5d610422ba871cc1918183b89222c2e76131800bd3
+parent_verification: docs/results/convnext-lr-cv-verification.json
+parent_verification_sha256: 61c27d8337eb521a3b2c896a854997c06659bcd27a4cc0784d428d76508d9512
+seed: 20260903
+models:
+- convnext_tiny_dinov3
+- convnext_tiny_imagenet
+weights:
+- 0.5
+- 0.5
+fit_parameters: false
+new_training_jobs: 0
+holdout_evaluated: false
+cpu_threads: 4
+bootstrap_draws: 1000
+primary_reference: convnext_tiny_dinov3
+bootstrap_scope: conditional_group_resampling_of_fitted_predictions_overall_mae_only
+prepared_dir: data/processed/legacy-v2
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+inputs:
+  convnext_tiny_dinov3:
+    directory: runs/convnext-lr-fivefold-v1/aggregates/convnext_tiny_dinov3
+    run_id: 2vgl5vg8
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-fivefold-v1-convnext_tiny_dinov3-oof:v0
+    checksums_sha256: 0065d97d13a4ab9db1a8563ede5dc73a4d1e6f420e0a08a59259af88c06b27f3
+    oof_sha256: 70148fb8fab7a142fd7d8ec2e2d7c5051f5d3a19afdd3310d58ac7c07ee7d755
+  convnext_tiny_imagenet:
+    directory: runs/convnext-lr-fivefold-v1/aggregates/convnext_tiny_imagenet
+    run_id: ilwsxgzq
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-fivefold-v1-convnext_tiny_imagenet-oof:v0
+    checksums_sha256: d71ec4bc69296fa4927f1eddce33721f5521daea55a089bc7d2315fd395031c0
+    oof_sha256: 978fdcf87e09910f8f250a2ecd34fdcf6316a16c4512d866996967a5cd9265a7
+oracle: label-informed-diagnostic-only-never-deployable
+disagreement_bins: four_quantiles_drop_duplicate_edges_never_split_ties_constant_values_one_bin
+historical_reference: notebooks/archive/08a-oof-error-complementarity-crossfitted-ensemble.ipynb
+historical_reference_sha256: 701c31854e52aa9b7170222b9d4ca17a00ce1e03b9498068d468c8a3b02c4332
+source_sha256:
+  src/dental_age/fixed_ensemble.py: a166ef2c8a070d23f26521713e810f176b983617c65d8553b4eb45e6d9bbc921
+  scripts/run_fixed_ensemble.py: 3f6578a0ba3b9596916f97ffef342be9503878931c3bff44306b7a15c690e421

@@ -1,5 +1,31 @@
 # Experiment results
 
+## Stage 08A fixed 50/50 blend — completed
+
+The two matched low-LR ConvNeXt OOF inputs are combined with fixed float64
+50/50 weights, with no clipping or parameter fitting. All 1,727 development
+images and base folds remain unchanged.
+
+| Method | OOF MAE | RMSE | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: |
+| DINOv3 | 2.8154 | 4.2761 | 3.7107 | 7.0195 |
+| ImageNet | 3.0250 | 4.3365 | 3.7119 | **6.5670** |
+| **Fixed 50/50** | **2.7593** | **4.1171** | **3.5520** | 6.6129 |
+
+The gain over DINOv3 is **0.0562 years**, with conditional paired
+group-bootstrap 95% CI for blend − DINOv3 **[−0.1117, +0.0035]**. It crosses
+zero; the small point-estimate improvement is not established as robust.
+The blend improves MAE in four of five folds and is worse on fold 0.
+
+The label-informed hard-selection oracle reaches 2.1521 MAE but is explicitly
+nondeployable and never enters prediction exports or method selection. The
+fixed branch and all 14 restored payloads verified; no learned-weight search
+or new model training was performed.
+
+**[Complete report](docs/results/2026-12-10-stage08a-fixed.md) · [W&B vjd6d8t5](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vjd6d8t5) · [Frozen protocol](docs/stage08a-fixed-protocol.md)**
+
+![Stage 08A fixed-ensemble results](docs/assets/stage08a-fixed.svg)
+
 ## Matched low-LR ConvNeXt — completed five-fold OOF
 
 Completed **2026-12-10, 09:01:48 UTC**: eight new jobs, two reused fold-0
@@ -20,7 +46,8 @@ MAE difference (ImageNet − DINOv3) is +0.2096 years, conditional group-bootstr
 one training seed and earlier fold-0 exploration limit the claim.
 
 All 13 model/OOF/summary runs are finished remotely, and **126 restored payload
-SHA-256 values match**. No stage-08 blend or additional seed has been run.
+SHA-256 values match**. The fixed stage-08 branch subsequently completed as
+reported above; no learned weights or additional training seeds have been run.
 
 **[Complete report](docs/results/2026-12-10-convnext-lr-fivefold.md) · [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ibxdjuez) · [Protocol](docs/convnext-lr-cv-protocol.md)**
 

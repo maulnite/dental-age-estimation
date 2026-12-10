@@ -24,14 +24,21 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result, 2026-12-10:** the matched low-LR five-fold study is
+**Latest server result, 2026-12-10:** the fixed **50/50 ConvNeXt blend** achieves
+OOF MAE **2.7593 years** versus DINOv3 **2.8154**. Its gain is small:
+blend − DINOv3 **−0.0562**, conditional group-bootstrap 95% CI **[−0.1117, +0.0035]**,
+crossing zero. RMSE improves to **4.1171** and macro MAE to **3.5520**.
+This CPU-only fixed branch of 08A fits no parameters; its 14 cloud payload
+hashes match after download. See the [full report and limits](docs/results/2026-12-10-stage08a-fixed.md).
+
+![Fixed ensemble and complementarity results](docs/assets/stage08a-fixed.svg)
+
+**Preceding matched base-model result:** the low-LR five-fold study is
 complete. ConvNeXt-Tiny DINOv3 achieves pooled OOF MAE **2.8154 years** versus
 ImageNet **3.0250**, covering the same **1,727 development images** with seed
 **20260903**. DINOv3 has lower MAE in every fold; ImageNet has lower 45+ macro
 MAE. All 13 model/OOF/summary bundles are cloud-restored and verified. See the
 [full results and limits](docs/results/2026-12-10-convnext-lr-fivefold.md).
-
-![Complete matched low-LR five-fold comparison](docs/assets/convnext-lr-fivefold.svg)
 
 **Earlier common-recipe comparison:** the complete six-backbone study finished
 on 2026-12-07.
@@ -77,7 +84,8 @@ exited normally at 09:01:48 UTC. Two complete OOF artifacts and the
 [final W&B comparison](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ibxdjuez)
 are backed up: **13 restored bundles / 126 payload hashes match**, including
 the reused models. The [frozen protocol](docs/convnext-lr-cv-protocol.md) preserves
-this separate tuned family; stage 08A and multi-seed work have not started.
+this separate tuned family. Stage 08A's fixed branch subsequently completed;
+learned weights and multi-seed work have not started.
 
 ## Research snapshot
 
@@ -160,7 +168,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
 | Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
 | Checkpoint recovery | Five model bundles + OOF bundle restored; all listed checksums matched |
-| Validation checks | 84 local tests passed; optional CI template in `ci/` |
+| Validation checks | 98 local tests passed; optional CI template in `ci/` |
 | Scientific baseline | Five-fold EfficientNet-B0: pooled OOF MAE **3.034 years**, 1,727 images |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
 

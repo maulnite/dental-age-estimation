@@ -78,7 +78,11 @@ That study also completed on 2026-12-10: DINOv3 pooled OOF MAE **2.8154**, Image
 **3.0250**, with lower DINOv3 MAE in every fold and lower ImageNet 45+ macro MAE.
 See the [verified full report](results/2026-12-10-convnext-lr-fivefold.md).
 This is a separate standardized-head/low-LR family from the primary backbone
-ranking. Stage 08A's fixed blend and multi-seed work have not started.
+ranking. The [fixed 50/50 branch of stage 08A](results/2026-12-10-stage08a-fixed.md)
+also completed: OOF MAE **2.7593**, a small 0.0562-year gain over DINOv3 whose
+conditional CI crosses zero. Correlations, hard-selection oracle and subgroup/
+disagreement audits are complete. Learned two/three-model weights and multi-seed
+work remain later tasks; this is not a full historical 08A rerun.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and
@@ -94,8 +98,9 @@ ranking. Stage 08A's fixed blend and multi-seed work have not started.
    This extends the old
    three-finalist confirmation; original notebook hyperparameters and shortlist
    are not mandatory defaults for the harmonized server comparison.
-5. Implement fixed blends, dual-view 08E, and cross-fitted fusion under
-   separately frozen factor lists and matched controls.
+5. The matched ConvNeXt fixed 50/50 blend and complementarity branch are complete.
+   Continue learned-weight/fusion comparisons and dual-view 08E under separately
+   frozen factor lists and matched controls.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

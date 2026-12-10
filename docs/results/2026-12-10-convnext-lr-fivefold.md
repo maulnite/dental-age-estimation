@@ -135,3 +135,8 @@ The next planned stage is **08A**: a separately frozen complementarity analysis
 and fixed 50/50 blend of the two aligned low-LR OOF inputs. No stage-08 blend,
 learned fusion, extra training seed or additional model fitting was launched
 by this controller.
+
+**Subsequent fixed analysis:** the [stage 08A fixed branch](2026-12-10-stage08a-fixed.md)
+completed separately with blend MAE 2.7593 and a small primary gain whose
+conditional CI crosses zero. The base OOF artifacts and this comparison
+remain unchanged.

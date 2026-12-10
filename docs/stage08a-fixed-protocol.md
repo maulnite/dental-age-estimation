@@ -7,6 +7,12 @@ training jobs**, uses the existing development OOF arrays, and runs on CPU.
 The [frozen specification](../configs/stage08a-fixed.yaml) is committed before
 calculating the new ensemble's actual development score.
 
+**Completed 2026-12-10 at 11:08:42 UTC:** fixed blend MAE **2.7593** versus
+DINOv3 **2.8154**, with conditional paired CI for the difference
+**[−0.1117, +0.0035]**. The interval crosses zero. The new W&B bundle's 14
+payloads and both inputs' 16 payloads verified. See the
+[complete result and interpretation](results/2026-12-10-stage08a-fixed.md).
+
 ## Hypothesis and inputs
 
 Do the two low-LR ConvNeXt models make sufficiently complementary errors for
@@ -106,7 +112,7 @@ Future learned weights/gates require a separately frozen cross-fitting protocol.
 ```bash
 # Read-only validation; does not calculate the new blend's score.
 .venv/bin/python scripts/run_fixed_ensemble.py --validate-inputs
-# Execute the frozen study from clean committed Git; CPU only.
+# Historical execution command; the completed output directory refuses overwrite.
 .venv/bin/python scripts/run_fixed_ensemble.py
 ```
 

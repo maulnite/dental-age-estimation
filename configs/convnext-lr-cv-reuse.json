@@ -1,0 +1,219 @@
+{
+  "created_at": "2026-12-10T07:47:12.220886+00:00",
+  "source_git": {
+    "commit": "68fee79b5be49cbb532fecfe57d8b618e036b934",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/convnext_lr_cv.py": "9ce011df042bbc828d82236fe44752fa89c785f25e82ab6f426321511f356f28",
+    "scripts/convnext_lr_cv_job.py": "9ee699af8f34bfc1710b505d96de91defcabf8abd6adb0c29b904410fecea27b",
+    "scripts/run_convnext_lr_cv.py": "7db5f2346816777a750dba86034776384d8ba65034f950898bc2a0886e2bface",
+    "scripts/launch_convnext_lr_cv.py": "495cfd2a48ff989707ed7c20fa26564afe296ae13e37b2b17f26c879bb3db1f3",
+    "scripts/status_convnext_lr_cv.py": "f887615a5b622c79878ba7d436b8b5840276d6377a41626c5ed8f74ba11e542d",
+    "scripts/verify_convnext_lr_cv.py": "811e403d08962e06796479de3519ce91d9151e0e50581c198fcfc5e422d02da0"
+  },
+  "source_followup_sha256": "44de41e899c0612541c7d93560bf3404563a8b077b648843a7c4981d2eb2bf38",
+  "development_manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "seed": 20260903,
+  "models": {
+    "convnext_tiny_dinov3": {
+      "fold0": {
+        "fold": 0,
+        "model_id": "convnext_tiny_dinov3",
+        "run_id": "9b44322d",
+        "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0",
+        "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d",
+        "directory": "runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_dinov3-f0",
+        "git": {
+          "commit": "4646b707a6d08084006e425bafc8988f6c479c6e",
+          "dirty": false,
+          "remote": "https://github.com/maulnite/dental-age-estimation.git"
+        },
+        "train_n": 1382,
+        "validation_n": 345,
+        "best_epoch": 18,
+        "completed_epochs": 20,
+        "optimizer_updates": 1735,
+        "amp_skips": 5,
+        "measured_epoch_seconds": 188.57880264427513,
+        "prediction_std": 12.78776472906364,
+        "minimum_epoch_prediction_std": 11.628660937199555,
+        "metrics": {
+          "mae": 2.587134222500566,
+          "rmse": 3.7822368079802096,
+          "r2": 0.9232093027997562,
+          "bias": -0.2423701687135556,
+          "macro_mae": 3.621226585404757,
+          "prediction_std": 12.78776472906364,
+          "n": 345,
+          "within_1y": 0.3188405797101449,
+          "within_2y": 0.5449275362318841,
+          "within_5y": 0.855072463768116,
+          "tail_45plus_macro_mae": 7.130680338112084,
+          "historical_tail_30plus_macro_mae": 5.9062515379549625
+        }
+      },
+      "pretrained_sha256": "a7637753a2e85d709d1a5474e13382d39e7bc581a35868b477585c970f36847f",
+      "cloud_restore_payloads": 10,
+      "cloud_restore_all_sha256_match": true,
+      "fold_controls": [
+        {
+          "fold": 0,
+          "seed": 20260903,
+          "train_n": 1382,
+          "validation_n": 345,
+          "target_mean": 28.19623733719247,
+          "target_std_ddof1": 14.275123829352255,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 1,
+          "seed": 20260903,
+          "train_n": 1379,
+          "validation_n": 348,
+          "target_mean": 28.02189992748368,
+          "target_std_ddof1": 13.903789216898618,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 2,
+          "seed": 20260903,
+          "train_n": 1384,
+          "validation_n": 343,
+          "target_mean": 28.2610549132948,
+          "target_std_ddof1": 14.375145530020712,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 3,
+          "seed": 20260903,
+          "train_n": 1381,
+          "validation_n": 346,
+          "target_mean": 28.27248370745836,
+          "target_std_ddof1": 14.196545159964131,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 4,
+          "seed": 20260903,
+          "train_n": 1382,
+          "validation_n": 345,
+          "target_mean": 28.028798842257594,
+          "target_std_ddof1": 14.008162351255935,
+          "fitting_recipe_equal": true
+        }
+      ]
+    },
+    "convnext_tiny_imagenet": {
+      "fold0": {
+        "fold": 0,
+        "model_id": "convnext_tiny_imagenet",
+        "run_id": "a36f8639",
+        "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_imagenet-f0-a36f8639:v0",
+        "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/a36f8639",
+        "directory": "runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_imagenet-f0",
+        "git": {
+          "commit": "a86189374eab94a38237aa8beccfba63a22c8e67",
+          "dirty": false,
+          "remote": "https://github.com/maulnite/dental-age-estimation.git"
+        },
+        "train_n": 1382,
+        "validation_n": 345,
+        "best_epoch": 13,
+        "completed_epochs": 18,
+        "optimizer_updates": 1564,
+        "amp_skips": 2,
+        "measured_epoch_seconds": 171.44552380312234,
+        "prediction_std": 13.053929899021032,
+        "minimum_epoch_prediction_std": 11.411788899670348,
+        "metrics": {
+          "mae": 3.0140213090094967,
+          "rmse": 4.333600202197687,
+          "r2": 0.8991887817981379,
+          "bias": -0.2545147826706151,
+          "macro_mae": 3.8758390690543467,
+          "prediction_std": 13.053929899021032,
+          "n": 345,
+          "within_1y": 0.2782608695652174,
+          "within_2y": 0.48985507246376814,
+          "within_5y": 0.8057971014492754,
+          "tail_45plus_macro_mae": 7.133717034314129,
+          "historical_tail_30plus_macro_mae": 6.17215728807497
+        }
+      },
+      "pretrained_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "cloud_restore_payloads": 10,
+      "cloud_restore_all_sha256_match": true,
+      "fold_controls": [
+        {
+          "fold": 0,
+          "seed": 20260903,
+          "train_n": 1382,
+          "validation_n": 345,
+          "target_mean": 28.19623733719247,
+          "target_std_ddof1": 14.275123829352255,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 1,
+          "seed": 20260903,
+          "train_n": 1379,
+          "validation_n": 348,
+          "target_mean": 28.02189992748368,
+          "target_std_ddof1": 13.903789216898618,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 2,
+          "seed": 20260903,
+          "train_n": 1384,
+          "validation_n": 343,
+          "target_mean": 28.2610549132948,
+          "target_std_ddof1": 14.375145530020712,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 3,
+          "seed": 20260903,
+          "train_n": 1381,
+          "validation_n": 346,
+          "target_mean": 28.27248370745836,
+          "target_std_ddof1": 14.196545159964131,
+          "fitting_recipe_equal": true
+        },
+        {
+          "fold": 4,
+          "seed": 20260903,
+          "train_n": 1382,
+          "validation_n": 345,
+          "target_mean": 28.028798842257594,
+          "target_std_ddof1": 14.008162351255935,
+          "fitting_recipe_equal": true
+        }
+      ]
+    }
+  },
+  "pretrained_bytes_rehashed": true,
+  "unchanged_trainer_sha256": "99750a4f3ae6d865c4fb0fb099ba9e9a13e53c714052889b5acdfdf298f2cf0a",
+  "no_new_gpu_updates": true,
+  "all_passed": true
+}

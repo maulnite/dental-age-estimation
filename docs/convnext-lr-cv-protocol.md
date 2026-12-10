@@ -56,6 +56,15 @@ follow-up source guards continue to apply. All new controller/config/aggregation
 sources are separately pinned. Commit the finalized spec before scientific
 training. No old config, manifest, run or notebook is rewritten.
 
+**Reuse verified:** the read-only audit from clean source `68fee79` passed
+for both completed folds and all ten resolved configs. The [pinned report](../configs/convnext-lr-cv-reuse.json)
+retains both original MAEs (2.5871 / 3.0140), rehashes all 20 restored model
+payloads and both pretrained files, and confirms unchanged fitting fields.
+All **84 tests passed**, including arbitrary-fold validation, rejection of
+validation-label target standardization, and complete synthetic OOF/summary
+publication with correct model metadata. No new GPU fitting was performed by
+this reuse audit.
+
 ```bash
 # Launch once, from clean committed Git; detaches with persistent logs.
 .venv/bin/python scripts/launch_convnext_lr_cv.py

@@ -43,4 +43,6 @@ source_sha256:
   scripts/launch_convnext_lr_cv.py: 495cfd2a48ff989707ed7c20fa26564afe296ae13e37b2b17f26c879bb3db1f3
   scripts/status_convnext_lr_cv.py: f887615a5b622c79878ba7d436b8b5840276d6377a41626c5ed8f74ba11e542d
   scripts/verify_convnext_lr_cv.py: 811e403d08962e06796479de3519ce91d9151e0e50581c198fcfc5e422d02da0
-reuse_verification: null
+reuse_verification:
+  path: configs/convnext-lr-cv-reuse.json
+  sha256: 47a914b205d95a6e0bf53f6a676e39157463d76265d5bf72b7fbb314c3723d8a

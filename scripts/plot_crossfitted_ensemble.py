@@ -71,6 +71,8 @@ def main():
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, metadata={"Date": None, "Creator": "Dental Age Estimation research pipeline"})
+    if output.suffix.lower() == ".svg":
+        output.write_text("\n".join(line.rstrip() for line in output.read_text().splitlines()) + "\n")
     if args.preview:
         fig.savefig(args.preview, dpi=150)
     plt.close(fig)

@@ -1,0 +1,170 @@
+name: stage08b-smart-v1
+output: runs/stage08b-smart-v1
+parent_three: configs/stage08a-three-model.yaml
+parent_three_sha256: 7c03d6b5f2b1e8b2a2d876dde25ed055a025a7e97766bb7c58da3e4e6a8333d1
+parent_verification: docs/results/stage08a-three-model-verification.json
+historical_reference: notebooks/archive/08b-crossfitted-smart-stacking-ageaware-gating.ipynb
+three_model_control:
+  run_id: empfpc2h
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/stage08a-three-model-v1:v0
+  checksums_sha256: ddc53a49060aea6814a39e4adc96061dea3f2d1a17a4a5f8a3527d6c223d1d2f
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+methods:
+- cf_affine
+- cf_huber_calibration
+- cf_ageaware_weight
+- cf_logistic_gate
+- cf_hgb_stacker
+- cf_hgb_3model
+seed: 20260903
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+features:
+- prediction_dinov3
+- prediction_imagenet
+- predicted_mean
+- signed_difference
+- absolute_disagreement
+three_model_extra_feature: prediction_efficientnet
+parameters:
+  cf_affine:
+    copy_X: true
+    fit_intercept: true
+    n_jobs: 1
+    positive: false
+  cf_huber_calibration:
+    alpha: 0.0001
+    epsilon: 1.35
+    fit_intercept: true
+    max_iter: 1000
+    tol: 1.0e-05
+    warm_start: false
+  cf_hgb_stacker:
+    categorical_features: null
+    early_stopping: false
+    interaction_cst: null
+    l2_regularization: 2.0
+    learning_rate: 0.04
+    loss: absolute_error
+    max_bins: 255
+    max_depth: null
+    max_iter: 250
+    max_leaf_nodes: 15
+    min_samples_leaf: 30
+    monotonic_cst: null
+    n_iter_no_change: 10
+    quantile: null
+    random_state: 20260903
+    scoring: loss
+    tol: 1.0e-07
+    validation_fraction: 0.1
+    verbose: 0
+    warm_start: false
+  cf_hgb_3model:
+    categorical_features: null
+    early_stopping: false
+    interaction_cst: null
+    l2_regularization: 2.0
+    learning_rate: 0.04
+    loss: absolute_error
+    max_bins: 255
+    max_depth: null
+    max_iter: 250
+    max_leaf_nodes: 15
+    min_samples_leaf: 30
+    monotonic_cst: null
+    n_iter_no_change: 10
+    quantile: null
+    random_state: 20260903
+    scoring: loss
+    tol: 1.0e-07
+    validation_fraction: 0.1
+    verbose: 0
+    warm_start: false
+  cf_logistic_gate:
+    scaler:
+      copy: true
+      with_mean: true
+      with_std: true
+    classifier:
+      C: 1.0
+      class_weight: null
+      dual: false
+      fit_intercept: true
+      intercept_scaling: 1
+      l1_ratio: null
+      max_iter: 2000
+      multi_class: auto
+      n_jobs: 1
+      penalty: l2
+      random_state: 20260903
+      solver: lbfgs
+      tol: 0.0001
+      verbose: 0
+      warm_start: false
+  cf_ageaware_weight:
+    grid_points: 101
+    min_bin_n: 40
+    shrink_n: 100.0
+    boundaries:
+    - 10.0
+    - 18.0
+    - 30.0
+    - 45.0
+    - 60.0
+    shrink_target: learned_meta_training_global_weight
+    tie_rule: first_exact_minimum_ascending_dinov3_weight
+meta_runtime:
+  joblib: 1.2.0
+  scipy: 1.10.0
+  threadpoolctl: 3.1.0
+cpu_threads: 4
+bootstrap_draws: 1000
+new_training_jobs: 0
+meta_rule_fits: 30
+holdout_evaluated: false
+primary_comparison:
+- cf_logistic_gate
+- fixed_50_50
+planned_comparisons:
+- - cf_affine
+  - fixed_50_50
+- - cf_huber_calibration
+  - fixed_50_50
+- - cf_ageaware_weight
+  - fixed_50_50
+- - cf_logistic_gate
+  - fixed_50_50
+- - cf_hgb_stacker
+  - fixed_50_50
+- - cf_hgb_3model
+  - fixed_50_50
+- - cf_affine
+  - cf_three_mae_step05
+- - cf_huber_calibration
+  - cf_three_mae_step05
+- - cf_ageaware_weight
+  - cf_three_mae_step05
+- - cf_logistic_gate
+  - cf_three_mae_step05
+- - cf_hgb_stacker
+  - cf_three_mae_step05
+- - cf_hgb_3model
+  - cf_three_mae_step05
+- - cf_hgb_3model
+  - cf_hgb_stacker
+bootstrap_scope: conditional_group_resampling_overall_mae_without_refitting
+prediction_clipping: false
+full_oof_refit: false
+gate_target_tie_rule: imagenet_wins_exact_error_ties
+single_class_gate_rule: constant_training_class_probability
+source_sha256:
+  src/dental_age/smart_stacking.py: 1eecd1e9c782b071c5f0723118fdeb5773575788f4b29ccffb072e9d3e59405b
+  scripts/run_smart_stacking.py: 1c096112327aea9ce1ec745a676697e8860e6202671497bbd641be843cb54853
+  scripts/verify_smart_stacking.py: 08d5b0ceaefa32ff199582ac7c0ac52accadc0643ca024a630fc8fa7a2689c2a
+parent_verification_sha256: b86341edf1e61755d0bbcc7349003514968d123fafc18bf25f16cc4c88e41f17
+historical_reference_sha256: d8016d06b5973b5ca884a3d73bc7432607068ba35e8def0cc0d2e2b9a3ed7ac7

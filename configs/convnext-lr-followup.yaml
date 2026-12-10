@@ -1,0 +1,39 @@
+name: convnext-lr-followup-v1
+output: runs/convnext-lr-followup-v1
+study: configs/backbone-study.yaml
+study_sha256: b80af08ff3639859b6ad9abfd1d654d80cbd6f321ab7cfc836eabd91b0337030
+seed: 20260903
+models:
+- convnext_tiny_dinov3
+- convnext_tiny_imagenet
+folds:
+- 0
+changed_factors:
+- backbone_learning_rate
+backbone_lr: 3.0e-05
+head_lr: 0.0002
+head_target: existing-standardized-diagnostic-bundle
+scheduler: CosineAnnealingLR-per-group-common-absolute-floor-1e-6
+budget: 20-epochs-patience5-MAE-selection
+holdout_evaluated: false
+concurrent_training_processes: 1
+controls:
+  convnext_tiny_dinov3:
+    directory: runs/backbone-study-single-seed-v1/jobs/diagnostic-convnext_tiny_dinov3-f0
+    run_id: 153da947
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_dinov3-f0-153da947:v0
+    checksums_sha256: e2f263a344dd4b0e24e903cad9f28eec1783bdcb462b2712d751bcc5ac96b384
+  convnext_tiny_imagenet:
+    directory: runs/backbone-study-single-seed-v1/jobs/diagnostic-convnext_tiny_imagenet-f0
+    run_id: 5c2d6732
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_imagenet-f0-5c2d6732:v0
+    checksums_sha256: ed69c68c125eb9fbbba936b2189d9648457cc3f5e2d61418cb333ea3cd0c3d22
+source_sha256:
+  src/dental_age/convnext_lr.py: f0cb0b52a46a0892ca58fd900cd64d87a5f065e83d3b3dee53942618361732af
+  src/dental_age/convnext_lr_training.py: 99750a4f3ae6d865c4fb0fb099ba9e9a13e53c714052889b5acdfdf298f2cf0a
+  scripts/convnext_lr_job.py: 057ab1eb8d24c5670238b51a130e4ac66644abd0ef4e4671ee745fe47ffd6895
+  scripts/run_convnext_lr.py: f54998edd03a27217e75a9daf1cc8e73f11ad716904225a0834be2bd5403c73d
+  scripts/launch_convnext_lr.py: 5dd37742b3a81d4a6829f936d906f5605ce5da6f27d63db677faecff15150a60
+  scripts/status_convnext_lr.py: 76cf34bafddc89ed7403e8bd4e07d0dd97a02788507a119eef1e6e3da85da16a
+  scripts/preflight_convnext_lr.py: ce5e5050e19279ef3c6fdcf195313b204e01b266e60fa8948d8b3342f290753c
+preflight: null

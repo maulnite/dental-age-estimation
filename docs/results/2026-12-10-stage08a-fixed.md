@@ -147,3 +147,9 @@ weight or stacking comparison can test whether limited complementarity can be
 used more effectively; oracle headroom alone is insufficient justification for
 a heavy gate or new image-model training. No such search, learned model,
 additional seed or later stage was launched in this fixed analysis.
+
+**Subsequent comparison:** the separately frozen [two-model scalar cross-fitting
+branch](2026-12-10-stage08a-crossfit.md) completed at 11:46:53 UTC. Its small
+additional MAE gains have conditional intervals crossing zero and worsen
+macro/tail errors relative to the fixed blend. The fixed reference and all
+original artifacts above remain unchanged.

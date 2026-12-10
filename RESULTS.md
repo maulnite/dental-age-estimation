@@ -1,5 +1,32 @@
 # Experiment results
 
+## Stage 08A cross-fitted scalar weights — completed
+
+Two scalar-weight methods use the same base OOF inputs and five folds as the
+fixed 50/50 branch. For each held fold, weights are learned on the other four
+folds only. No new image models or extra training seeds are run.
+
+| Method | OOF MAE | RMSE | Macro MAE | 45+ macro MAE | Composite |
+| :-- | --: | --: | --: | --: | --: |
+| Fixed 50/50 | 2.7593 | **4.1171** | **3.5520** | **6.6129** | **3.1556** |
+| CF-MAE | **2.7478** | 4.1300 | 3.5712 | 6.7154 | 3.1595 |
+| CF-Composite | 2.7516 | 4.1225 | 3.5613 | 6.6669 | 3.1564 |
+
+The primary CF-MAE − fixed difference is **−0.0115 years**, conditional paired
+group-bootstrap 95% CI **[−0.0301, +0.0069]**, crossing zero. CF-Composite's
+interval versus fixed also crosses zero. The small pooled MAE gains accompany
+worse RMSE, macro/composite and older-age results; fixed 50/50 remains the
+simple reference. This is development cross-fitting, not fully nested or
+independent confirmation.
+
+All **12 new and 30 parent restored payloads** match their SHA-256 manifests;
+four cloud runs are finished. Independent scalar search/predictions, metric
+tables and grouped bootstrap match; 113 pre-analysis tests passed.
+
+**[Complete report](docs/results/2026-12-10-stage08a-crossfit.md) · [W&B h0i6citq](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/h0i6citq) · [Frozen protocol](docs/stage08a-crossfit-protocol.md)**
+
+![Cross-fitted scalar ensemble results](docs/assets/stage08a-crossfit.svg)
+
 ## Stage 08A fixed 50/50 blend — completed
 
 The two matched low-LR ConvNeXt OOF inputs are combined with fixed float64
@@ -46,8 +73,9 @@ MAE difference (ImageNet − DINOv3) is +0.2096 years, conditional group-bootstr
 one training seed and earlier fold-0 exploration limit the claim.
 
 All 13 model/OOF/summary runs are finished remotely, and **126 restored payload
-SHA-256 values match**. The fixed stage-08 branch subsequently completed as
-reported above; no learned weights or additional training seeds have been run.
+SHA-256 values match**. The fixed and two-model scalar cross-fitted stage-08
+branches subsequently completed as reported above; no additional training
+seeds have been run.
 
 **[Complete report](docs/results/2026-12-10-convnext-lr-fivefold.md) · [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ibxdjuez) · [Protocol](docs/convnext-lr-cv-protocol.md)**
 

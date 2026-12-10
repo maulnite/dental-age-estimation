@@ -24,14 +24,21 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result, 2026-12-10:** the fixed **50/50 ConvNeXt blend** achieves
-OOF MAE **2.7593 years** versus DINOv3 **2.8154**. Its gain is small:
-blend − DINOv3 **−0.0562**, conditional group-bootstrap 95% CI **[−0.1117, +0.0035]**,
-crossing zero. RMSE improves to **4.1171** and macro MAE to **3.5520**.
-This CPU-only fixed branch of 08A fits no parameters; its 14 cloud payload
-hashes match after download. See the [full report and limits](docs/results/2026-12-10-stage08a-fixed.md).
+**Latest server result, 2026-12-10:** five-fold scalar weight cross-fitting
+achieves OOF MAE **2.7478 years** (CF-MAE) and **2.7516** (CF-Composite), versus
+fixed 50/50 **2.7593**. The primary gain is only **0.0115 years**;
+CF-MAE − fixed conditional 95% CI **[−0.0301, +0.0069]** crosses zero.
+Both learned methods slightly worsen RMSE, macro and older-age errors versus
+the fixed blend. Keep the simple fixed blend as a reference; the extra fitting
+has not established a robust improvement. This CPU-only two-model branch uses
+the existing base OOF inputs and no new image training or seed. All **42 new/
+parent payload hashes** match. See the [full report and limits](docs/results/2026-12-10-stage08a-crossfit.md).
 
-![Fixed ensemble and complementarity results](docs/assets/stage08a-fixed.svg)
+![Cross-fitted scalar ensemble results](docs/assets/stage08a-crossfit.svg)
+
+The [preceding fixed-blend/complementarity branch](docs/results/2026-12-10-stage08a-fixed.md)
+remains preserved: fixed 50/50 MAE **2.7593**, RMSE **4.1171**, macro MAE **3.5520**,
+with a small gain over DINOv3 whose conditional CI crosses zero.
 
 **Preceding matched base-model result:** the low-LR five-fold study is
 complete. ConvNeXt-Tiny DINOv3 achieves pooled OOF MAE **2.8154 years** versus
@@ -168,7 +175,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
 | Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
 | Checkpoint recovery | Five model bundles + OOF bundle restored; all listed checksums matched |
-| Validation checks | 98 local tests passed; optional CI template in `ci/` |
+| Validation checks | 113 local tests passed; optional CI template in `ci/` |
 | Scientific baseline | Five-fold EfficientNet-B0: pooled OOF MAE **3.034 years**, 1,727 images |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
 

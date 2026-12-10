@@ -5,6 +5,11 @@ cross-fitting plan. Family: `stage08a-crossfit-convnext-v1`. Freeze the
 [specification](../configs/stage08a-crossfit.yaml), scientific sources and this
 protocol in Git before fitting any new weight on the actual OOF inputs.
 
+**Completed 2026-12-10 at 11:46:53 UTC**, frozen source `6973eca`: CF-MAE MAE
+2.7478 and CF-Composite 2.7516 versus fixed 50/50 2.7593. Both conditional
+intervals versus fixed cross zero; macro/tail errors slightly worsen. All 12
+new and 30 parent payloads verified. See the [full result](results/2026-12-10-stage08a-crossfit.md).
+
 ## Question and controls
 
 Can a scalar weight learned on the other four development folds improve the

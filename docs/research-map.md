@@ -81,8 +81,11 @@ This is a separate standardized-head/low-LR family from the primary backbone
 ranking. The [fixed 50/50 branch of stage 08A](results/2026-12-10-stage08a-fixed.md)
 also completed: OOF MAE **2.7593**, a small 0.0562-year gain over DINOv3 whose
 conditional CI crosses zero. Correlations, hard-selection oracle and subgroup/
-disagreement audits are complete. Learned two/three-model weights and multi-seed
-work remain later tasks; this is not a full historical 08A rerun.
+disagreement audits are complete. The [two-model cross-fitted scalar branch](results/2026-12-10-stage08a-crossfit.md)
+also completed: CF-MAE **2.7478**, CF-Composite **2.7516**. Both intervals versus
+fixed 50/50 cross zero, with slightly worse macro/tail results. Three-model
+weights, stacking/gates and multi-seed work remain later tasks; this is not a
+full historical 08A rerun or fully nested evaluation.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and
@@ -98,9 +101,9 @@ work remain later tasks; this is not a full historical 08A rerun.
    This extends the old
    three-finalist confirmation; original notebook hyperparameters and shortlist
    are not mandatory defaults for the harmonized server comparison.
-5. The matched ConvNeXt fixed 50/50 blend and complementarity branch are complete.
-   Continue learned-weight/fusion comparisons and dual-view 08E under separately
-   frozen factor lists and matched controls.
+5. The matched ConvNeXt fixed 50/50/complementarity and two-model scalar
+   cross-fitting branches are complete. Further fusion/gating comparisons and
+   dual-view 08E require separately frozen factor lists and matched controls.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

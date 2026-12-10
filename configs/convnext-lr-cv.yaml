@@ -1,0 +1,46 @@
+name: convnext-lr-fivefold-v1
+output: runs/convnext-lr-fivefold-v1
+source_followup: configs/convnext-lr-followup.yaml
+source_followup_sha256: 44de41e899c0612541c7d93560bf3404563a8b077b648843a7c4981d2eb2bf38
+seed: 20260903
+models:
+- convnext_tiny_dinov3
+- convnext_tiny_imagenet
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+new_training_folds:
+- 1
+- 2
+- 3
+- 4
+changed_factors:
+- backbone_and_pretraining_identity
+backbone_lr: 3.0e-05
+head_lr: 0.0002
+holdout_evaluated: false
+concurrent_training_processes: 1
+bootstrap_draws: 1000
+bootstrap_scope: conditional-on-fitted-predictions-near-duplicate-groups-not-training-seed-replicates
+fold0:
+  convnext_tiny_dinov3:
+    directory: runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_dinov3-f0
+    run_id: 9b44322d
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0
+    checksums_sha256: f3bc731aa6ab6f9b351c58733828fd5aca91067588d03a60f95ab801000f8234
+  convnext_tiny_imagenet:
+    directory: runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_imagenet-f0
+    run_id: a36f8639
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_imagenet-f0-a36f8639:v0
+    checksums_sha256: 3cdbbd92b9f62d5fd30afbd937fd83e5d822b34447dc4424d39924c7afc50ebe
+source_sha256:
+  src/dental_age/convnext_lr_cv.py: 9ce011df042bbc828d82236fe44752fa89c785f25e82ab6f426321511f356f28
+  scripts/convnext_lr_cv_job.py: 9ee699af8f34bfc1710b505d96de91defcabf8abd6adb0c29b904410fecea27b
+  scripts/run_convnext_lr_cv.py: 7db5f2346816777a750dba86034776384d8ba65034f950898bc2a0886e2bface
+  scripts/launch_convnext_lr_cv.py: 495cfd2a48ff989707ed7c20fa26564afe296ae13e37b2b17f26c879bb3db1f3
+  scripts/status_convnext_lr_cv.py: f887615a5b622c79878ba7d436b8b5840276d6377a41626c5ed8f74ba11e542d
+  scripts/verify_convnext_lr_cv.py: 811e403d08962e06796479de3519ce91d9151e0e50581c198fcfc5e422d02da0
+reuse_verification: null

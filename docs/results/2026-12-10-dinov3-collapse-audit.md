@@ -79,6 +79,11 @@ Freeze a two-model fold-0 follow-up: **DINOv3 ConvNeXt and ImageNet ConvNeXt**, 
 
 If that controlled follow-up is stable and useful, separately freeze matched five-fold confirmation. Neither those runs, a seed sweep, nor stage 08 training were started by this audit.
 
+**Subsequent execution, 2026-12-10:** Orie authorized the proposed two fold-0
+runs. Their [separate frozen LR protocol](../convnext-lr-followup.md) passed
+optimizer/runtime checks and was launched in the background. This does not
+change the audit evidence or add results to the completed native-head ranking.
+
 ## Scope and local files
 
 The corrected canaries saw only 16 training images repeatedly; batch size and augmentation differ from the full runs. Thirty-two stable updates are not evidence of full-run stability or good validation accuracy. Saved best/last checkpoints do not locate the exact first collapse update in the original training stream. The historical holdout was not loaded or evaluated.

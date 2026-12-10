@@ -71,7 +71,7 @@ emphasis is a separate definition. See [metric definitions](metrics.md).
 under a [shared comparison protocol](comparison-protocol.md), following Orie's
 authorization to harmonize seeds and other controls. The historical stage map
 above is preserved; exact historical recipe replay is optional and separately
-labelled. Stages 1–4 below are complete. The [DINOv3 technical audit](results/2026-12-10-dinov3-collapse-audit.md) is also complete; a controlled LR follow-up is proposed before reproducing the original two-ConvNeXt stage-08 path.
+labelled. Stages 1–4 below are complete. The [DINOv3 technical audit](results/2026-12-10-dinov3-collapse-audit.md) is also complete; the authorized [two-model fold-0 LR follow-up](convnext-lr-followup.md) launched on 2026-12-10 before deciding the original two-ConvNeXt stage-08 path. Five-fold confirmation and stage-08 training remain separate decisions.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and

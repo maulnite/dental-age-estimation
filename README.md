@@ -49,8 +49,16 @@ sources, compatibility exceptions, background status and recovery commands.
 **DINOv3 audit, 2026-12-10:** saved checkpoints show representation collapse
 under the shared recipe. Matched 32-update training-only checks implicate
 backbone LR 2e-4; lowering it to 3e-5 preserves much more feature variation.
-This is a technical finding, with no new validation score or full rescue run.
+The audit itself adds no validation score.
 See the [audit report and controls](docs/results/2026-12-10-dinov3-collapse-audit.md).
+
+**Controlled LR follow-up launched, 2026-12-10:** two sequential fold-0 runs
+compare ConvNeXt DINOv3 and ImageNet with backbone LR **3e-5**, unchanged head
+LR **2e-4**, and the existing standardized head/target bundle. Seed **20260903**,
+split, inputs and training budget stay fixed. DINOv3 starts first:
+[live W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d).
+See the [frozen protocol and status command](docs/convnext-lr-followup.md).
+These fold-0 results remain separate from the completed OOF comparison.
 
 ## Research snapshot
 
@@ -133,7 +141,7 @@ notebooks' Kaggle source and records this deviation explicitly.
 | Cloud W&B access | Private project active; audit and GPU smoke runs finished online |
 | Historical recovery | 07B/08E OOF + 15 checkpoint files from 08G.1; all 1,727 development folds confirmed |
 | Checkpoint recovery | Five model bundles + OOF bundle restored; all listed checksums matched |
-| Validation checks | 36 local tests passed; optional CI template in `ci/` |
+| Validation checks | 72 local tests passed; optional CI template in `ci/` |
 | Scientific baseline | Five-fold EfficientNet-B0: pooled OOF MAE **3.034 years**, 1,727 images |
 | Full historical experiment suite | Research map complete; remaining stages await their ports |
 

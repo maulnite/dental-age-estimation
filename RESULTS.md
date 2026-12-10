@@ -22,6 +22,12 @@ locate near-collapse in the saved ConvNeXt representation even in FP32.
 Matched short-run controls show strong backbone-LR sensitivity. This adds no
 validation/model-ranking scores and leaves the primary results above intact.
 
+**Controlled LR follow-up launched, 2026-12-10:** two new fold-0 runs use the
+standardized head/target bundle, backbone LR 3e-5 and unchanged head LR 2e-4.
+They compare with the two completed equal-LR diagnostic controls. Follow
+[execution and live status](docs/convnext-lr-followup.md); no new full-run result
+is reported in this launch snapshot.
+
 ## Completed EfficientNet baseline
 **EfficientNet-B0 five-fold baseline completed on 2026-12-07.**
 Every one of the 1,727 development images has exactly one OOF prediction.

@@ -70,6 +70,12 @@ suite passed 72 tests. This technical evidence provides no validation score.
 
 ## Execution and recovery
 
+The queue [launched in the background](results/2026-12-10-convnext-lr-launch.md)
+on 2026-12-10 from clean Git `4646b70`. DINOv3 run
+[9b44322d](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d)
+passed its first epoch and checkpoint upload; ImageNet follows automatically.
+Use local status for current progress; this paragraph records the launch only.
+
 ```bash
 # Exactly two sequential full training jobs; requires clean committed Git.
 .venv/bin/python scripts/launch_convnext_lr.py

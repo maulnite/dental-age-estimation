@@ -107,3 +107,8 @@ This completes the planned deployable ensemble branches of 08A under the harmoni
 Cross-fitting excludes direct held labels from coefficient fitting, but the other folds’ base predictions may depend on models trained on the current held fold. Each base checkpoint is validation-selected, and recipes were screened earlier. This is development analysis, not fully nested independent confirmation or seed robustness. The historical holdout was already opened and stays excluded.
 
 The next methodological branch is 08B calibration/stacking/gating on the frozen OOF inputs, with separately frozen methods, references and seed controls. No 08B fitting or later image-model training was launched in this run.
+
+**Subsequent comparison:** [08B](2026-12-10-stage08b-smart.md) completed at
+16:32:16 UTC. Its logistic gate reaches MAE 2.7459, with a small conditional
+gain over fixed 50/50; none of the six new methods beats this simplex's MAE
+2.7188. The original simplex artifacts and coefficients remain unchanged.

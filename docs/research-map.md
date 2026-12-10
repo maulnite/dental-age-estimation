@@ -87,8 +87,12 @@ fixed 50/50 cross zero, with slightly worse macro/tail results. The
 [secondary three-model simplex branch](results/2026-12-10-stage08a-three-model.md)
 also completed: MAE **2.7188**, versus matched two-model step-0.05 **2.7475**;
 the primary interval crosses zero. This completes the planned deployable 08A
-branches under the server protocol. Stacking/gates and multi-seed work remain
-later tasks; these are not exact historical-score replays or fully nested estimates.
+branches under the server protocol. [Stage 08B](results/2026-12-10-stage08b-smart.md)
+also completed six calibration/stacking/gating methods: logistic gate MAE
+**2.7459**, with a small conditional improvement over fixed 50/50 but no new
+method below the simplex's 2.7188 MAE. All 30 meta states replay and independent
+refits match. Representation screening and multi-seed work remain later tasks;
+these are not exact historical-score replays or fully nested estimates.
 
 1. Freeze source data and audit actual file hashes.
 2. Recover CLEAN V2/V3, near-duplicate groups, historical split recipes, and
@@ -104,10 +108,10 @@ later tasks; these are not exact historical-score replays or fully nested estima
    This extends the old
    three-finalist confirmation; original notebook hyperparameters and shortlist
    are not mandatory defaults for the harmonized server comparison.
-5. Fixed 50/50/complementarity, two-model scalar cross-fitting and the secondary
-   three-model simplex branches are complete. Next is 08B calibration/stacking/
-   gating; that family and dual-view 08E need separately frozen factor lists
-   and matched controls.
+5. Fixed 50/50/complementarity, two-model scalar cross-fitting, the secondary
+   three-model simplex and 08B calibration/stacking/gating are complete.
+   Next is 08C representation screening; that family and dual-view 08E need
+   separately frozen factor lists and matched controls.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

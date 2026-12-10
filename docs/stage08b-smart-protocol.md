@@ -4,6 +4,12 @@ Authorized by Orie on **2026-12-10**, following the completed three-model 08A
 branch. Family `stage08b-smart-v1`; [frozen configuration](../configs/stage08b-smart.yaml).
 Commit/push this protocol and pinned sources before fitting actual OOF data.
 
+**Completed 2026-12-10 at 16:32:16 UTC**, frozen source `4c944be`: logistic gate
+MAE 2.7459 vs fixed 2.7593, primary conditional CI [−0.0229, −0.0047]. No new
+method beats the prior simplex MAE 2.7188. All 30 states replay and independent
+refits match; 13 new + 66 parent payloads verified. See the
+[full result](results/2026-12-10-stage08b-smart.md).
+
 ## Inputs and comparison boundary
 
 Reuse the exact three base OOF arrays, frozen 1,727-image development cohort,

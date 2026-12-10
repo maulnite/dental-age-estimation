@@ -1,5 +1,39 @@
 # Experiment results
 
+## Stage 08B calibration, stacking and gating — completed
+
+Six fixed-budget methods were cross-fitted on the existing OOF inputs, with
+train-only features/scalers and seed 20260903 on every stochastic fit. No new
+image model was trained. The single primary comparison was logistic gate
+versus fixed 50/50, frozen before scoring.
+
+| Method | OOF MAE | RMSE | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: |
+| Existing three-model simplex | **2.7188** | **4.0545** | 3.5216 | 6.5914 |
+| Fixed 50/50 | 2.7593 | 4.1171 | 3.5520 | 6.6129 |
+| Affine calibration | 2.7727 | 4.1024 | **3.4487** | **6.2129** |
+| Huber calibration | 2.7651 | 4.1116 | 3.5233 | 6.4943 |
+| Predicted-age weights | 2.7436 | 4.0972 | 3.5423 | 6.6232 |
+| Logistic gate | 2.7459 | 4.0957 | 3.5565 | 6.6816 |
+| HGB two models | 2.8263 | 4.2411 | 3.5887 | 6.5633 |
+| HGB three models | 2.8076 | 4.1974 | 3.5781 | 6.5725 |
+
+Logistic gate − fixed is **−0.0133 years**, conditional paired group-bootstrap
+95% CI **[−0.0229, −0.0047]**, with lower MAE on all five folds. The gain is
+small and the gate remains above the existing three-model simplex's MAE.
+No new method beats that simplex in pooled MAE. Affine calibration improves
+older-age error at a cost to overall MAE; nonlinear HGB stacking underperforms
+fixed 50/50. All methods and the 12 unadjusted secondary comparisons are kept.
+
+All **30 downloaded model/rule states** replay correctly; independent refits
+on the four training folds match. All **13 new + 66 parent payloads** verify,
+seven cloud runs finished, and 149 pre-analysis tests passed. These remain
+conditional development estimates with base-OOF/selection dependencies.
+
+**[Complete report](docs/results/2026-12-10-stage08b-smart.md) · [W&B 0n946w7h](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/0n946w7h) · [Frozen protocol](docs/stage08b-smart-protocol.md)**
+
+![Stage 08B results](docs/assets/stage08b-smart.svg)
+
 ## Stage 08A three-model simplex — completed
 
 Add the existing EfficientNet-B0 OOF predictions to the low-LR ConvNeXt pair.

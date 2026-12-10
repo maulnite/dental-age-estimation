@@ -1,0 +1,141 @@
+{
+  "source_sha256": {
+    "src/dental_age/convnext_lr.py": "f0cb0b52a46a0892ca58fd900cd64d87a5f065e83d3b3dee53942618361732af",
+    "src/dental_age/convnext_lr_training.py": "99750a4f3ae6d865c4fb0fb099ba9e9a13e53c714052889b5acdfdf298f2cf0a",
+    "scripts/convnext_lr_job.py": "057ab1eb8d24c5670238b51a130e4ac66644abd0ef4e4671ee745fe47ffd6895",
+    "scripts/run_convnext_lr.py": "f54998edd03a27217e75a9daf1cc8e73f11ad716904225a0834be2bd5403c73d",
+    "scripts/launch_convnext_lr.py": "5dd37742b3a81d4a6829f936d906f5605ce5da6f27d63db677faecff15150a60",
+    "scripts/status_convnext_lr.py": "76cf34bafddc89ed7403e8bd4e07d0dd97a02788507a119eef1e6e3da85da16a",
+    "scripts/preflight_convnext_lr.py": "ce5e5050e19279ef3c6fdcf195313b204e01b266e60fa8948d8b3342f290753c"
+  },
+  "study_sha256": "b80af08ff3639859b6ad9abfd1d654d80cbd6f321ab7cfc836eabd91b0337030",
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "seed": 20260903,
+  "models": {
+    "convnext_tiny_dinov3": {
+      "equal_lr_parity": {
+        "bitwise_states_and_moments_equal": true,
+        "grouping_preserves_rng": true,
+        "attempts": 6,
+        "updates_per_arm": 5,
+        "amp_skips_per_arm": 1
+      },
+      "lower_lr_updates": 2,
+      "lower_lr_attempts": 3,
+      "both_groups_changed": {
+        "backbone": true,
+        "head": true
+      },
+      "checkpoint_restore_bitwise_equal": true,
+      "optimizer_groups": [
+        {
+          "name": "backbone",
+          "initial_lr": 3e-05,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "elements": 27820128,
+          "parameter_tensors": 180
+        },
+        {
+          "name": "head",
+          "initial_lr": 0.0002,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "elements": 2305,
+          "parameter_tensors": 4
+        }
+      ],
+      "peak_cuda_bytes": 3502852608
+    },
+    "convnext_tiny_imagenet": {
+      "equal_lr_parity": {
+        "bitwise_states_and_moments_equal": true,
+        "grouping_preserves_rng": true,
+        "attempts": 6,
+        "updates_per_arm": 4,
+        "amp_skips_per_arm": 2
+      },
+      "lower_lr_updates": 2,
+      "lower_lr_attempts": 4,
+      "both_groups_changed": {
+        "backbone": true,
+        "head": true
+      },
+      "checkpoint_restore_bitwise_equal": true,
+      "optimizer_groups": [
+        {
+          "name": "backbone",
+          "initial_lr": 3e-05,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "elements": 27820128,
+          "parameter_tensors": 180
+        },
+        {
+          "name": "head",
+          "initial_lr": 0.0002,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "elements": 2305,
+          "parameter_tensors": 4
+        }
+      ],
+      "peak_cuda_bytes": 3710980608
+    }
+  },
+  "cpu_equal_lr_full_cosine": {
+    "bitwise_states_and_moments_equal": true,
+    "grouping_preserves_rng": true,
+    "attempts": 20,
+    "updates_per_arm": 20,
+    "amp_skips_per_arm": 0
+  },
+  "all_passed": true,
+  "input_n": 16,
+  "input_membership_sha256": "5e457719eba7101d11a50d92645d04d5ae811a5c15878f2946ddf3e4970ca4a2",
+  "remote_restore_sha256_match": true,
+  "restored_payloads": 3,
+  "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-preflight-v1:v0",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/0e653780",
+  "run_id": "0e653780",
+  "source_git": {
+    "commit": "9da7d6b28f134db78fd5285728956418a3ebf207",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "full_report_sha256": "b74eddac0b57246c11c2016cef148e25cf489070e3a2356e631bffa0b9574223",
+  "verified_at": "2026-12-10T06:35:23.258509+00:00"
+}

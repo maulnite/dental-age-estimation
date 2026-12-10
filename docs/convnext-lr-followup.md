@@ -61,6 +61,13 @@ The scientific specification is finalized with the verified preflight report
 hash and committed before launch. All existing shared dependencies remain in
 place. No completed scientific trainer or run is edited.
 
+**Passed:** [preflight 0e653780](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/0e653780),
+source `9da7d6b`; [verified report](../configs/convnext-lr-preflight.json).
+Both real models passed bitwise equal-LR parity (five DINOv3 and four ImageNet
+real updates per arm), two lower-LR updates, both-group weight changes and
+checkpoint restoration. All three cloud payload checksums match. The full local
+suite passed 72 tests. This technical evidence provides no validation score.
+
 ## Execution and recovery
 
 ```bash

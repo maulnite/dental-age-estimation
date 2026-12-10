@@ -36,4 +36,7 @@ source_sha256:
   scripts/launch_convnext_lr.py: 5dd37742b3a81d4a6829f936d906f5605ce5da6f27d63db677faecff15150a60
   scripts/status_convnext_lr.py: 76cf34bafddc89ed7403e8bd4e07d0dd97a02788507a119eef1e6e3da85da16a
   scripts/preflight_convnext_lr.py: ce5e5050e19279ef3c6fdcf195313b204e01b266e60fa8948d8b3342f290753c
-preflight: null
+preflight:
+  path: configs/convnext-lr-preflight.json
+  sha256: 371098f62f67e6c9c60d48ec6d2a1d941bf6a7abe3ea0773a0da41fe9767b429
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/convnext-lr-preflight-v1:v0

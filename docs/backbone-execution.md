@@ -1,5 +1,7 @@
 # Running the single-seed backbone study
 
+**Completed 2026-12-07 at 23:17 UTC.** All 35 new jobs and five reused baseline folds are complete. See the [final report](results/2026-12-07-backbone-study.md); the commands below also inspect the completed study.
+
 The [backbone plan](backbone-study-plan.md) is implemented by a durable suite
 controller. It reuses five verified EfficientNet runs, runs six frozen probes,
 trains 25 new native-head folds and four head/target diagnostics, and publishes

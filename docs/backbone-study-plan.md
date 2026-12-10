@@ -6,7 +6,7 @@ historical finalists. Domain adaptation, anatomy ablations, dual-view, gating,
 and ensembles are outside this plan. Implementation and real-batch GPU
 preflight are complete. The [execution guide](backbone-execution.md) documents
 the frozen specification, background launcher, status checks, and recovery.
-Scientific execution status is recorded in the experiment ledger.
+The full queue completed on 2026-12-07; see the [final report](results/2026-12-07-backbone-study.md) and experiment ledger.
 
 **Updated control:** Orie specified a single training seed, **20260903**, for
 all initial experiments. Multi-seed is reserved for later fine-tuning

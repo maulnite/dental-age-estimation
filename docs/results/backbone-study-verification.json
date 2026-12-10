@@ -1,0 +1,214 @@
+{
+  "verified_at": "2026-12-10T05:36:15.464647+00:00",
+  "status": "complete",
+  "job_counts": {
+    "new_complete": 35,
+    "baseline_reused": 5
+  },
+  "development_images_per_model": 1727,
+  "models": 6,
+  "training_seed": 20260903,
+  "holdout_evaluated": false,
+  "restored_bundles": 47,
+  "verified_payloads": 411,
+  "all_sha256_match": true,
+  "oof_coverage_and_metrics_recomputed": true,
+  "final_run": {
+    "status": "complete",
+    "scope": "single-seed-backbone-study",
+    "run_id": "b5n9c3kq",
+    "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1:v0",
+    "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/b5n9c3kq",
+    "holdout_evaluated": false
+  },
+  "bundles": {
+    "e94464b8": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-baseline-efficientnet-development-f0-e94464b8:v0",
+      "payloads": 9
+    },
+    "55ce3a6d": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-baseline-efficientnet-development-f1-55ce3a6d:v0",
+      "payloads": 9
+    },
+    "cf5af2f4": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-baseline-efficientnet-development-f2-cf5af2f4:v0",
+      "payloads": 9
+    },
+    "956f64ce": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-baseline-efficientnet-development-f3-956f64ce:v0",
+      "payloads": 9
+    },
+    "de3d60f2": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-baseline-efficientnet-development-f4-de3d60f2:v0",
+      "payloads": 9
+    },
+    "61ae8c6e": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-efficientnet_b0_imagenet-61ae8c6e:v0",
+      "payloads": 8
+    },
+    "7f0f0ee1": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-resnet50_imagenet-7f0f0ee1:v0",
+      "payloads": 8
+    },
+    "d6401ef7": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-resnet50_imagenet-f0-d6401ef7:v0",
+      "payloads": 9
+    },
+    "808cb454": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-resnet50_imagenet-f1-808cb454:v0",
+      "payloads": 9
+    },
+    "0852376a": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-resnet50_imagenet-f2-0852376a:v0",
+      "payloads": 9
+    },
+    "61ad1247": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-resnet50_imagenet-f3-61ad1247:v0",
+      "payloads": 9
+    },
+    "7e2e6c82": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-resnet50_imagenet-f4-7e2e6c82:v0",
+      "payloads": 9
+    },
+    "ed48f019": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-densenet121_imagenet-ed48f019:v0",
+      "payloads": 8
+    },
+    "0b62e444": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-densenet121_imagenet-f0-0b62e444:v0",
+      "payloads": 9
+    },
+    "c2e4b883": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-densenet121_imagenet-f1-c2e4b883:v0",
+      "payloads": 9
+    },
+    "7ebc5506": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-densenet121_imagenet-f2-7ebc5506:v0",
+      "payloads": 9
+    },
+    "e7d3b476": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-densenet121_imagenet-f3-e7d3b476:v0",
+      "payloads": 9
+    },
+    "b6bef9ee": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-densenet121_imagenet-f4-b6bef9ee:v0",
+      "payloads": 9
+    },
+    "433ee7ba": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-convnext_tiny_imagenet-433ee7ba:v0",
+      "payloads": 8
+    },
+    "04c2f77b": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f0-04c2f77b:v0",
+      "payloads": 9
+    },
+    "51014a0c": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f1-51014a0c:v0",
+      "payloads": 9
+    },
+    "8c1ccf6e": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f2-8c1ccf6e:v0",
+      "payloads": 9
+    },
+    "6c61d2db": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f3-6c61d2db:v0",
+      "payloads": 9
+    },
+    "cd702185": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_imagenet-f4-cd702185:v0",
+      "payloads": 9
+    },
+    "a90a37a4": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-vit_small_patch16_dinov3-a90a37a4:v0",
+      "payloads": 8
+    },
+    "a13c0a4c": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f0-a13c0a4c:v0",
+      "payloads": 9
+    },
+    "a43f13f8": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f1-a43f13f8:v0",
+      "payloads": 9
+    },
+    "f323e03b": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f2-f323e03b:v0",
+      "payloads": 9
+    },
+    "8a1838c6": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f3-8a1838c6:v0",
+      "payloads": 9
+    },
+    "185fc17e": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-vit_small_patch16_dinov3-f4-185fc17e:v0",
+      "payloads": 9
+    },
+    "187c44f3": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-probe-convnext_tiny_dinov3-187c44f3:v0",
+      "payloads": 8
+    },
+    "91327403": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f0-91327403:v0",
+      "payloads": 9
+    },
+    "74c7547e": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f1-74c7547e:v0",
+      "payloads": 9
+    },
+    "3df6e484": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f2-3df6e484:v0",
+      "payloads": 9
+    },
+    "48fd483a": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f3-48fd483a:v0",
+      "payloads": 9
+    },
+    "81de49c2": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-native-convnext_tiny_dinov3-f4-81de49c2:v0",
+      "payloads": 9
+    },
+    "c1a1c4ee": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-efficientnet_b0_imagenet-f0-c1a1c4ee:v0",
+      "payloads": 9
+    },
+    "5c2d6732": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_imagenet-f0-5c2d6732:v0",
+      "payloads": 9
+    },
+    "28d8dfa0": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-vit_small_patch16_dinov3-f0-28d8dfa0:v0",
+      "payloads": 9
+    },
+    "153da947": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-backbone-diagnostic-convnext_tiny_dinov3-f0-153da947:v0",
+      "payloads": 9
+    },
+    "7i7qdddo": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/baseline-efficientnet-fivefold-v1:v0",
+      "payloads": 10
+    },
+    "2rg7b172": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1-resnet50_imagenet-oof:v0",
+      "payloads": 7
+    },
+    "uct9ku8m": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1-densenet121_imagenet-oof:v0",
+      "payloads": 7
+    },
+    "wp12na3u": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1-convnext_tiny_imagenet-oof:v0",
+      "payloads": 7
+    },
+    "p99ztsp6": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1-vit_small_patch16_dinov3-oof:v0",
+      "payloads": 7
+    },
+    "jsv2vvmi": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1-convnext_tiny_dinov3-oof:v0",
+      "payloads": 7
+    },
+    "b5n9c3kq": {
+      "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/backbone-study-single-seed-v1:v0",
+      "payloads": 12
+    }
+  }
+}

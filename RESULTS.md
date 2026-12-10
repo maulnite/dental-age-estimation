@@ -1,5 +1,23 @@
 # Experiment results
 
+**The six-backbone study completed on 2026-12-07.** Thirty native fold results, six frozen probes and four head/target diagnostics are complete; five EfficientNet folds were reused. All runs use training seed **20260903** and exclude the historical holdout.
+
+| Backbone / pretraining | Five-fold OOF MAE, years |
+| :-- | --: |
+| ConvNeXt-Tiny · ImageNet | 2.8927 |
+| DenseNet-121 · ImageNet | 2.9971 |
+| EfficientNet-B0 · ImageNet | 3.0336 |
+| ResNet-50 · ImageNet | 3.1214 |
+| ViT-S/16 · DINOv3 | 6.5754 |
+| ConvNeXt-Tiny · DINOv3 | 10.6616 |
+
+**[Full backbone report](docs/results/2026-12-07-backbone-study.md) · [W&B final study](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/b5n9c3kq) · [Frozen study](configs/backbone-study.yaml)**
+
+![Completed six-backbone OOF comparison](docs/assets/backbone-study-oof.svg)
+
+ConvNeXt ImageNet has the lowest pooled MAE; EfficientNet has lower RMSE and older-age errors. Both DINOv3 native runs perform poorly under this common recipe. The ViT fold-0 head/target diagnostic improves to 3.1297 MAE, while ConvNeXt DINOv3 remains collapsed. The single-fold diagnostics and probes remain separate from the primary ranking. See the full report for limits and artifact verification.
+
+## Completed EfficientNet baseline
 **EfficientNet-B0 five-fold baseline completed on 2026-12-07.**
 Every one of the 1,727 development images has exactly one OOF prediction.
 The historical holdout was excluded.

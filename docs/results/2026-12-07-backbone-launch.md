@@ -1,6 +1,7 @@
 # Backbone study background launch — 2026-12-07
 
-The complete backbone study is running as a detached sequential process.
+**Completed at 2026-12-07 23:17 UTC.** See the [final study report](2026-12-07-backbone-study.md).
+The text below preserves the original detached-launch snapshot.
 This is a launch snapshot, not a final result or continuously updated status.
 
 | Execution control | Frozen value |

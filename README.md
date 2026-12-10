@@ -24,26 +24,27 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result:** EfficientNet-B0 completed all five development folds:
-pooled OOF MAE **3.0336 years**, RMSE **4.3955 years**, R² **0.9035**
-on **1,727 images**. The historical holdout was excluded.
-Open **[RESULTS.md](RESULTS.md)** for the report, W&B runs, and local artifact
-locations. All five model bundles and the OOF bundle were restored and verified.
+**Latest server result:** the complete six-backbone study has finished.
+ConvNeXt-Tiny ImageNet achieved the lowest pooled OOF MAE, **2.8927 years**, on
+**1,727 development images** across five frozen folds. EfficientNet-B0 remains
+at **3.0336**; the native DINOv3 variants performed poorly under the shared recipe.
+The historical holdout was excluded. Open **[RESULTS.md](RESULTS.md)** for all
+six models, separate probe/diagnostic results, and verified artifact locations.
 
-![Completed baseline: fold, age, and source errors](docs/assets/baseline-fivefold-oof.svg)
+![Completed six-backbone development comparison](docs/assets/backbone-study-oof.svg)
 
-New server experiments follow a [common comparison protocol](docs/comparison-protocol.md):
-the same development folds, primary seed, input recipe, training budget, and
-evaluation rules within each family. Historical notebooks supply the methods;
-exact historical hyperparameter replay is optional and separately labelled.
-**Running in background:** the [complete backbone study](docs/backbone-study-plan.md),
-six frozen probes, five-fold comparison, and controlled-head diagnostics,
-all with training seed **20260903**. Screening summarizes the same fold-0
-runs; multi-seed is deferred to later fine-tuning robustness. It covers
-07A–07B; other research branches follow separately. See the [launch record](docs/results/2026-12-07-backbone-launch.md). Its pretrained weights,
-source hashes, and ten real-batch GPU checks are frozen. See the
-[background execution guide](docs/backbone-execution.md) for launch, status,
-and recovery commands.
+The [complete backbone study](docs/results/2026-12-07-backbone-study.md) covers
+six frozen probes, 30 native fold results (five baseline folds reused), and
+four head/target diagnostics, all with training seed **20260903**. All 35 new
+jobs completed; the controller has exited. Checkpoints and numerical bundles
+are backed up in private W&B. Screening summarizes the same fold-0 runs;
+multi-seed remains deferred to later fine-tuning robustness. Other research
+branches follow separately.
+
+New server experiments follow a [common comparison protocol](docs/comparison-protocol.md).
+Historical notebooks supply the methods; historical recipes and scores remain
+separate. See the [execution guide](docs/backbone-execution.md) for the frozen
+sources, compatibility exceptions, background status and recovery commands.
 
 ## Research snapshot
 

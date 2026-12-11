@@ -357,6 +357,28 @@ an additional verification rather than replacing an existing proof. Numeric
 sample predictions stay in ignored `runs/` and private W&B; Git receives only
 aggregate reports, figures and verification summaries.
 
+## Stage 08E detached five-fold continuation
+
+The [08E protocol](representation-cv-protocol.md) reuses both 08C fold-0
+representations and trains eight sequential jobs on folds 1–4. Run the
+launcher once, from clean Git, after its reuse audit has been pinned:
+
+```bash
+.venv/bin/python scripts/launch_representation_cv.py
+.venv/bin/python scripts/status_representation_cv.py
+tail -n 20 runs/stage08e-representation-fivefold-v1/controller.log
+tail -n 20 runs/stage08e-representation-fivefold-v1/logs/letterbox_320-f1.log
+```
+
+Use the active job from status for its log filename. `launch.json` records the
+detached controller PID/start ticks; `status.json` records progress and errors.
+The queue waits for a clean Git tree and at least 12 GiB free GPU memory
+before each new child. It stops on failure without overwriting partial runs.
+After all folds it publishes/restores two OOF bundles and a fixed-fusion
+summary, then runs independent verification to `verification.json` before
+declaring completion. Inspect status when asked; do not keep an interactive
+session waiting through training. No later experiment starts automatically.
+
 ## Documentation references
 
 - [W&B initialization](https://docs.wandb.ai/models/ref/python/functions/init)

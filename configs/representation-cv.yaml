@@ -1,0 +1,127 @@
+name: stage08e-representation-fivefold-v1
+output: runs/stage08e-representation-fivefold-v1
+parent_representation: configs/representation-screen.yaml
+parent_representation_sha256: 215c5ffba18f0e5baad9708c8fa82d2768870339e663106ef5f6911fb6c568d3
+parent_global: configs/stage08a-fixed.yaml
+parent_global_sha256: 32f6a531c45eed98567589f845d02a0784bd455b0185dc3706299e7f93bd07ac
+representation_verification: docs/results/representation-screen-verification.json
+representation_verification_sha256: 6252f12733c1c64d04ebcb299d0d300495a68628749098308e3b1cea08a8941a
+gating_verification: docs/results/stage08d-gating-verification.json
+gating_verification_sha256: 02948e7df27829743949a03e6602dcf8b3de92634b7a18cb2fae36b32c83297f
+historical_reference: notebooks/archive/08e-5fold-dualview-fixed-ageaware-moe-wandb.ipynb
+historical_reference_sha256: 9773c82e879897878ea8e345f1e7bcdab71f4e4195ca9bdb7ee91ca3f6b99f74
+seed: 20260903
+prepared_dir: data/processed/legacy-v2
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+variants:
+- letterbox_320
+- dualview_320
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+new_training_folds:
+- 1
+- 2
+- 3
+- 4
+new_training_jobs: 8
+concurrent_training_processes: 1
+job_order: fold_then_variant
+training:
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  num_workers: 2
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  min_lr: 1.0e-06
+  huber_delta: 5.0
+  clip_grad_norm: 5.0
+  lds_sampling: false
+  selection: mae
+  amp: true
+  deterministic: true
+  device: cuda
+  cpu_threads: 4
+  gpu_memory_fraction: 0.2
+  backbone_learning_rate: 3.0e-05
+changed_factors:
+- second_view_and_fusion_architecture
+minimum_free_gpu_mib: 12288
+methods:
+- stretch_256
+- letterbox_320
+- dualview_320
+- global_convnext_50_50
+- fixed_stretch_dual_50_50
+- fixed_global_dual_50_50
+- historical_fixed_sigmoid
+primary_comparison:
+- dualview_320
+- letterbox_320
+planned_comparisons:
+- - dualview_320
+  - letterbox_320
+- - dualview_320
+  - stretch_256
+- - letterbox_320
+  - stretch_256
+- - fixed_stretch_dual_50_50
+  - stretch_256
+- - fixed_stretch_dual_50_50
+  - dualview_320
+- - fixed_global_dual_50_50
+  - global_convnext_50_50
+- - fixed_global_dual_50_50
+  - dualview_320
+- - historical_fixed_sigmoid
+  - global_convnext_50_50
+- - historical_fixed_sigmoid
+  - fixed_global_dual_50_50
+sigmoid_reference:
+  threshold: 45.0
+  temperature: 2.0
+  maximum_dual_weight: 1.0
+  logit_clip:
+  - -30.0
+  - 30.0
+fit_fusion_parameters: false
+holdout_evaluated: false
+bootstrap_draws: 1000
+bootstrap_scope: conditional_group_resampling_overall_mae_without_refitting
+fold0:
+  letterbox_320:
+    directory: runs/representation-screen-v1/jobs/letterbox_320
+    run_id: d692a52a
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-representation-letterbox_320-f0-d692a52a:v0
+    checksums_sha256: 32adb781ba0c37d6a1d4cef228f299446f42bc0d1b06b0e336eac6b964c67fb2
+  dualview_320:
+    directory: runs/representation-screen-v1/jobs/dualview_320
+    run_id: bb346444
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-representation-dualview_320-f0-bb346444:v0
+    checksums_sha256: e0a5e3f01c285ae5cb0133ad0dcff832d6e410414c5a9dccaaa1ca46ee51670e
+reuse_verification: null
+source_sha256:
+  src/dental_age/representation_cv.py: 029b1271307493ee4b20559e12d2d588d8344bd4ded409c43b4199ae74454a93
+  src/dental_age/representation_cv_training.py: 5823ee9d8c7fea51275349e3066c264d4ba6afd6730ce460978d9e04feccf38c
+  scripts/representation_cv_job.py: 45a43a3b62a5b676098bfc3d83a55816ba5d6f4546421401be6cdeb6fee90f7b
+  scripts/run_representation_cv.py: 6001476d2bcacabf021aa18379f5323fa0bd19e1bb5f7a8640cc82159c387ad6
+  scripts/launch_representation_cv.py: 2e0a3cde0a610b886100e03b429ae83f4a3723061d15fd7a931f0e22cf14b521
+  scripts/status_representation_cv.py: 19c18152bc17d32aa07d4b843f4b9d685f06526cc16311bd4955f6aa85fedf06
+  scripts/audit_representation_cv_reuse.py: 1c30859143e6ff66cc130c5ae204da30e4950592e7f8ac343736ed7d9c202df0
+  scripts/verify_representation_cv.py: 8f3cb100feedbe956c40bee8c8b185ebe3c4fecba81c4d398a8e387d8bcde364
+  scripts/verify_crossfitted_ensemble.py: 6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd
+  src/dental_age/cross_validation.py: 6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953
+  src/dental_age/fixed_ensemble.py: a166ef2c8a070d23f26521713e810f176b983617c65d8553b4eb45e6d9bbc921
+  src/dental_age/three_model_ensemble.py: aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a
+  src/dental_age/backbone_study.py: 77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f
+  src/dental_age/backbone_reporting.py: 85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88
+  src/dental_age/data.py: 95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32
+  src/dental_age/metrics.py: a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e
+  src/dental_age/provenance.py: 9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb
+  src/dental_age/tracking.py: 823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23
+  scripts/run_backbone_study.py: 03bc5df39e039c14a36eae3faba4aa6876ee7ef5e1c6ef8a035ff392d60886a3
+  scripts/restore_run.py: c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51

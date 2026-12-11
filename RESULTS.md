@@ -1,5 +1,18 @@
 # Experiment results
 
+## Stage 08C representation screening — running
+
+Four ConvNeXt-Tiny DINOv3 input/fusion variants use the same development
+fold 0 (1,382 train / 345 validation), training seed 20260903 and low-LR recipe.
+The stretch-256 control is reused after exact parity checks; letterbox-256,
+letterbox-320 and shared-backbone dualview-320 train sequentially in a detached
+queue. All 163 tests and batch-16 GPU preflight passed. Final scores are pending.
+
+This is single-fold screening; compare its variants on those same 345 rows.
+The earlier pooled five-fold OOF scores below are a separate evaluation.
+
+**[Launch record](docs/results/2026-12-11-representation-launch.md) · [Frozen protocol](docs/representation-screen-protocol.md) · [First run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/555249d6)**
+
 ## Stage 08B calibration, stacking and gating — completed
 
 Six fixed-budget methods were cross-fitted on the existing OOF inputs, with

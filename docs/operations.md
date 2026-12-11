@@ -309,6 +309,30 @@ The GitHub Actions definition is supplied as a template in `ci/`; it is not
 active because the current GitHub OAuth token lacks the `workflow` scope.
 Local checks do not depend on that permission.
 
+## Stage 08C detached screening
+
+The [frozen representation protocol](representation-screen-protocol.md) starts
+one reused control plus three sequential fold-0 jobs. Launch evidence is in the
+[2026-12-11 record](results/2026-12-11-representation-launch.md). Inspect the
+existing process rather than starting another controller:
+
+```bash
+.venv/bin/python scripts/status_representation_screen.py
+tail -n 20 artifacts/representation-screen-controller.log
+tail -n 20 runs/representation-screen-v1/logs/letterbox_256.log
+```
+
+Use the active variant from the status command for the last log path. The
+launch PID/session identity is recorded under ignored
+`artifacts/representation-screen-launch.json`; live queue state is
+`runs/representation-screen-v1/status.json`. The controller runs in an
+independent Linux session, records durable logs, verifies each completed
+model's cloud restore and stops on failure. It refuses to overwrite an
+existing queue; preserve and inspect partial outputs before any recovery.
+Commit documentation edits promptly: new jobs wait for a clean Git tree.
+After all three jobs finish, the controller uploads and restores the numeric
+fold-0 summary. Five-fold promotion and later stages are separate decisions.
+
 ## Documentation references
 
 - [W&B initialization](https://docs.wandb.ai/models/ref/python/functions/init)

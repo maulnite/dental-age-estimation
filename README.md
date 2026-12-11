@@ -24,7 +24,18 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest server result, 2026-12-10:** stage **08B** completed all six calibration/
+**Running, 2026-12-11:** stage **08C representation screening** compares
+stretch 256, letterbox 256, letterbox 320 and shared-backbone dual-view 320 on
+the same development fold 0, with training seed **20260903**. The verified
+stretch control is reused; three new jobs run sequentially in the background.
+All **163 tests**, input/model/RNG parity checks, private crop review and
+batch-16 GPU preflight passed; peak allocated memory was **7.98 GiB** for
+dual-view. See the [launch record](docs/results/2026-12-11-representation-launch.md),
+[frozen protocol](docs/representation-screen-protocol.md) and
+[first run in W&B](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/555249d6).
+Final screening scores are pending; this is a single-fold development study.
+
+**Latest completed result, 2026-12-10:** stage **08B** completed all six calibration/
 stacking/gating methods. The predeclared **logistic gate** reaches OOF MAE
 **2.7459 years**, versus fixed 50/50 **2.7593**; primary difference **−0.0133**,
 conditional 95% CI **[−0.0229, −0.0047]**. It improves MAE in all five folds,
@@ -101,8 +112,8 @@ exited normally at 09:01:48 UTC. Two complete OOF artifacts and the
 [final W&B comparison](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ibxdjuez)
 are backed up: **13 restored bundles / 126 payload hashes match**, including
 the reused models. The [frozen protocol](docs/convnext-lr-cv-protocol.md) preserves
-this separate tuned family. Stage 08A's fixed branch subsequently completed;
-learned weights and multi-seed work have not started.
+this separate tuned family. Stage 08A's fixed and learned-weight branches and
+08B subsequently completed; multi-seed work remains deferred.
 
 ## Research snapshot
 
@@ -158,9 +169,10 @@ Model artifacts provide a remote backup. Raw radiographs stay on the server.
 
 ## Start here
 
-The server implements verified data preparation and a checkpointed five-fold
-torchvision development baseline. The remaining historical experiment suite is
-mapped in the research plan and is not yet ported to the server CLI.
+The server implements verified data preparation, five-fold baseline/backbone
+studies, controlled low-LR follow-ups, cross-fitted ensembles and detached
+representation screening. Remaining historical branches are mapped in the
+research plan and require their own frozen comparison protocols.
 
 ```bash
 # Use the prepared project environment on this server.

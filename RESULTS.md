@@ -1,17 +1,28 @@
 # Experiment results
 
-## Stage 08C representation screening — running
+## Stage 08C representation screening — completed
 
 Four ConvNeXt-Tiny DINOv3 input/fusion variants use the same development
 fold 0 (1,382 train / 345 validation), training seed 20260903 and low-LR recipe.
 The stretch-256 control is reused after exact parity checks; letterbox-256,
 letterbox-320 and shared-backbone dualview-320 train sequentially in a detached
-queue. All 163 tests and batch-16 GPU preflight passed. Final scores are pending.
+queue. All three new jobs completed 20 epochs; all 48 restored payloads verify.
+
+| Variant | MAE | RMSE | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: |
+| Stretch 256 | 2.5871 | 3.7822 | 3.6212 | 7.1307 |
+| Letterbox 256 | 2.6369 | 3.8295 | 3.7016 | 7.2994 |
+| Letterbox 320 | 2.6428 | 3.7882 | 3.6443 | 7.1887 |
+| Dual-view 320 | **2.5247** | **3.6160** | **3.3303** | **6.3074** |
+
+Dual-view's best checkpoint is epoch 16. Its primary difference versus
+letterbox-320 is **−0.1181 years**, conditional grouped CI
+**[−0.2516,+0.0082]**, crossing zero. All five predeclared intervals cross zero.
 
 This is single-fold screening; compare its variants on those same 345 rows.
 The earlier pooled five-fold OOF scores below are a separate evaluation.
 
-**[Launch record](docs/results/2026-12-11-representation-launch.md) · [Frozen protocol](docs/representation-screen-protocol.md) · [First run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/555249d6)**
+**[Full report](docs/results/2026-12-11-representation-screen.md) · [Frozen protocol](docs/representation-screen-protocol.md) · [Summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/yo4nlvx4)**
 
 ## Stage 08B calibration, stacking and gating — completed
 

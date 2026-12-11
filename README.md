@@ -24,16 +24,19 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Running, 2026-12-11:** stage **08C representation screening** compares
-stretch 256, letterbox 256, letterbox 320 and shared-backbone dual-view 320 on
-the same development fold 0, with training seed **20260903**. The verified
-stretch control is reused; three new jobs run sequentially in the background.
-All **163 tests**, input/model/RNG parity checks, private crop review and
-batch-16 GPU preflight passed; peak allocated memory was **7.98 GiB** for
-dual-view. See the [launch record](docs/results/2026-12-11-representation-launch.md),
-[frozen protocol](docs/representation-screen-protocol.md) and
-[first run in W&B](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/555249d6).
-Final screening scores are pending; this is a single-fold development study.
+**Completed, 2026-12-11:** stage **08C representation screening** gives
+dual-view-320 fold-0 MAE **2.5247 years**, versus stretch **2.5871** and
+matched single-view letterbox-320 **2.6428**. Its primary conditional interval
+**[−0.2516,+0.0082]** crosses zero. All three new jobs finished 20 epochs,
+one verified control was reused, and **48 restored payloads / 148 historical
+source checks** pass. This is single-fold screening, separate from the pooled
+OOF results below. See the [full report](docs/results/2026-12-11-representation-screen.md)
+and [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/yo4nlvx4).
+
+**Next authorized experiment:** [08D grouped expert-gating screening](docs/stage08d-gating-protocol.md)
+tests saved stretch/dual-view predictions on CPU, with four fitted rules,
+five grouped meta folds and a learned constant-weight control. No additional
+image training or seed is part of this family.
 
 **Latest completed result, 2026-12-10:** stage **08B** completed all six calibration/
 stacking/gating methods. The predeclared **logistic gate** reaches OOF MAE

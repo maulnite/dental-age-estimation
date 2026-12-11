@@ -1,0 +1,285 @@
+name: stage08d-expert-gating-v1
+output: runs/stage08d-expert-gating-v1
+parent_representation: configs/representation-screen.yaml
+parent_representation_sha256: 215c5ffba18f0e5baad9708c8fa82d2768870339e663106ef5f6911fb6c568d3
+historical_reference: notebooks/archive/08d-crossfitted-ageaware-expert-gating.ipynb
+historical_reference_sha256: 689c87b9382d902597fcae0126fd43144559e1a688777dc6860213d0d8b9068c
+input_summary:
+  directory: runs/representation-screen-v1/aggregate
+  run_id: yo4nlvx4
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/representation-screen-v1:v0
+  checksums_sha256: 5a9da8c0a867fd11f64f24f6de25f9a89d0ec0db9222a98f81032a359f1a3f4a
+prepared_dir: data/processed/legacy-v2
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+seed: 20260903
+validation_fold: 0
+meta_folds: 5
+meta_splitter: StratifiedGroupKFold
+meta_shuffle: true
+meta_strata:
+- source
+- age_bin
+meta_group: group_id
+meta_assignment_sha256: 51d7e9b04e07f71686dace0ef759852ba2670eb253f3e092826a2236c3be903f
+methods:
+- cf_global_weight
+- cf_agebin_gate
+- cf_sigmoid_gate
+- cf_linear_gate
+controls:
+- stretch_256
+- dualview_320
+- fixed_50_50
+parameters:
+  global_dual_weights:
+  - 0.0
+  - 0.01
+  - 0.02
+  - 0.03
+  - 0.04
+  - 0.05
+  - 0.06
+  - 0.07
+  - 0.08
+  - 0.09
+  - 0.1
+  - 0.11
+  - 0.12
+  - 0.13
+  - 0.14
+  - 0.15
+  - 0.16
+  - 0.17
+  - 0.18
+  - 0.19
+  - 0.2
+  - 0.21
+  - 0.22
+  - 0.23
+  - 0.24
+  - 0.25
+  - 0.26
+  - 0.27
+  - 0.28
+  - 0.29
+  - 0.3
+  - 0.31
+  - 0.32
+  - 0.33
+  - 0.34
+  - 0.35000000000000003
+  - 0.36
+  - 0.37
+  - 0.38
+  - 0.39
+  - 0.4
+  - 0.41000000000000003
+  - 0.42
+  - 0.43
+  - 0.44
+  - 0.45
+  - 0.46
+  - 0.47000000000000003
+  - 0.48
+  - 0.49
+  - 0.5
+  - 0.51
+  - 0.52
+  - 0.53
+  - 0.54
+  - 0.55
+  - 0.56
+  - 0.5700000000000001
+  - 0.58
+  - 0.59
+  - 0.6
+  - 0.61
+  - 0.62
+  - 0.63
+  - 0.64
+  - 0.65
+  - 0.66
+  - 0.67
+  - 0.68
+  - 0.6900000000000001
+  - 0.7000000000000001
+  - 0.71
+  - 0.72
+  - 0.73
+  - 0.74
+  - 0.75
+  - 0.76
+  - 0.77
+  - 0.78
+  - 0.79
+  - 0.8
+  - 0.81
+  - 0.8200000000000001
+  - 0.8300000000000001
+  - 0.84
+  - 0.85
+  - 0.86
+  - 0.87
+  - 0.88
+  - 0.89
+  - 0.9
+  - 0.91
+  - 0.92
+  - 0.93
+  - 0.9400000000000001
+  - 0.9500000000000001
+  - 0.96
+  - 0.97
+  - 0.98
+  - 0.99
+  - 1.0
+  predicted_age_boundaries:
+  - 18.0
+  - 30.0
+  - 45.0
+  - 60.0
+  agebin_min_n: 10
+  agebin_shrink_n: 60.0
+  sigmoid_thresholds:
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  sigmoid_temperatures:
+  - 2.0
+  - 3.0
+  - 4.0
+  - 5.0
+  - 7.5
+  - 10.0
+  - 15.0
+  - 20.0
+  sigmoid_max_dual_weights:
+  - 0.5
+  - 0.75
+  - 1.0
+  sigmoid_clip:
+  - -30.0
+  - 30.0
+  linear_intercepts:
+  - -1.5
+  - -1.4
+  - -1.3
+  - -1.2
+  - -1.1
+  - -1.0
+  - -0.9
+  - -0.8
+  - -0.7
+  - -0.6
+  - -0.5
+  - -0.4
+  - -0.3
+  - -0.2
+  - -0.1
+  - 0.0
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.5
+  linear_slopes:
+  - 0.0
+  - 0.005
+  - 0.01
+  - 0.015
+  - 0.02
+  - 0.025
+  - 0.03
+  - 0.035
+  - 0.04
+  - 0.045
+  - 0.05
+  - 0.055
+  - 0.06
+  tie_rule: first_exact_minimum_in_declared_grid_order
+gate_feature: mean_of_stretch_and_dual_predictions
+objective: mae
+primary_comparison:
+- cf_sigmoid_gate
+- cf_global_weight
+planned_comparisons:
+- - cf_agebin_gate
+  - cf_global_weight
+- - cf_agebin_gate
+  - fixed_50_50
+- - cf_agebin_gate
+  - stretch_256
+- - cf_agebin_gate
+  - dualview_320
+- - cf_sigmoid_gate
+  - cf_global_weight
+- - cf_sigmoid_gate
+  - fixed_50_50
+- - cf_sigmoid_gate
+  - stretch_256
+- - cf_sigmoid_gate
+  - dualview_320
+- - cf_linear_gate
+  - cf_global_weight
+- - cf_linear_gate
+  - fixed_50_50
+- - cf_linear_gate
+  - stretch_256
+- - cf_linear_gate
+  - dualview_320
+- - cf_global_weight
+  - fixed_50_50
+- - cf_global_weight
+  - stretch_256
+- - cf_global_weight
+  - dualview_320
+meta_rule_fits: 20
+new_training_jobs: 0
+cpu_threads: 4
+bootstrap_draws: 1000
+holdout_evaluated: false
+full_data_refit: false
+prediction_clipping: false
+oracle_scope: diagnostic_hard_endpoint_selection_only
+bootstrap_scope: conditional_group_resampling_overall_mae_without_refitting
+source_sha256:
+  src/dental_age/expert_gating.py: 99d0c6fe096ec50201146cf5334eca5a82aa4eae1d8b3762807b6419cea52994
+  scripts/run_expert_gating.py: 06f575d5599a50c610947e6778284dadac9d249c5f8aa8f3509cb03392654d03
+  scripts/verify_expert_gating.py: 0d3901daf8570dc37d6cbbbaa751da7c3f98fdbaf83e08efae9afee216aff1e8
+  src/dental_age/metrics.py: a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e
+  src/dental_age/cross_validation.py: 6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953
+  src/dental_age/backbone_reporting.py: 85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88
+  src/dental_age/backbone_study.py: 77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f
+  src/dental_age/three_model_ensemble.py: aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a
+  src/dental_age/data.py: 95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32
+  src/dental_age/provenance.py: 9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb
+  src/dental_age/tracking.py: 823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23
+  scripts/verify_crossfitted_ensemble.py: 6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd

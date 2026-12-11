@@ -1,0 +1,176 @@
+name: stage08f-dual-fusion-v1
+output: runs/stage08f-dual-fusion-v1
+parent_representation: configs/representation-cv.yaml
+parent_representation_sha256: 7b61900fd5326cc60c656067379ea34b1d8bc2dee585f7e20f6d1bec9fa45115
+parent_verification: docs/results/representation-cv-verification.json
+parent_verification_sha256: 4593af3111c433127d14101e41db346ce9f8ebf112da305fe6af99c943da4a10
+historical_reference: notebooks/archive/o8f-crossfitted-dual-fusion-optimization.ipynb
+historical_reference_sha256: e62da043bc54ea94ffe5ea3fa208f0f8e9d51942470a7a906c4d34edb9123fd7
+prepared_dir: data/processed/legacy-v2
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+seed: 20260903
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4
+methods:
+- cf_constant_weight
+- cf_piecewise_gate
+- cf_capped_sigmoid
+- cf_logistic_gate
+controls:
+- global_convnext_50_50
+- dualview_320
+- fixed_global_dual_50_50
+- historical_fixed_sigmoid
+features:
+- global_prediction
+- dual_prediction
+- predicted_mean
+- dual_minus_global
+- absolute_disagreement
+parameters:
+  constant_grid_points: 1001
+  constant_grid_min: 0.0
+  constant_grid_max: 1.0
+  predicted_age_boundaries:
+  - 18.0
+  - 30.0
+  - 45.0
+  - 60.0
+  piecewise_min_n: 20
+  piecewise_shrink_n: 100.0
+  sigmoid_thresholds:
+  - 30
+  - 32
+  - 34
+  - 36
+  - 38
+  - 40
+  - 42
+  - 44
+  - 46
+  - 48
+  - 50
+  - 52
+  - 54
+  - 56
+  - 58
+  - 60
+  sigmoid_temperatures:
+  - 2.0
+  - 4.0
+  - 6.0
+  - 10.0
+  - 15.0
+  - 20.0
+  sigmoid_min_weights:
+  - 0.0
+  - 0.15
+  - 0.25
+  - 0.35
+  - 0.45
+  sigmoid_max_weights:
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0
+  sigmoid_clip:
+  - -30.0
+  - 30.0
+  sigmoid_candidates: 2880
+  grid_tie_rule: first_exact_minimum_in_declared_candidate_order
+  scaler:
+    copy: true
+    with_mean: true
+    with_std: true
+  classifier:
+    C: 0.2
+    class_weight: balanced
+    dual: false
+    fit_intercept: true
+    intercept_scaling: 1
+    l1_ratio: null
+    max_iter: 2000
+    multi_class: auto
+    n_jobs: 1
+    penalty: l2
+    random_state: 20260903
+    solver: lbfgs
+    tol: 0.0001
+    verbose: 0
+    warm_start: false
+  logistic_target: dual_has_strictly_smaller_absolute_error_global_wins_exact_ties
+  single_class_fallback: constant_meta_training_class_probability
+  oracle_denominator_epsilon: 1.0e-08
+meta_runtime:
+  scipy: 1.10.0
+  threadpoolctl: 3.1.0
+cpu_threads: 4
+meta_rule_fits: 20
+new_training_jobs: 0
+holdout_evaluated: false
+full_oof_refit: false
+prediction_clipping: false
+bootstrap_draws: 1000
+bootstrap_scope: conditional_group_resampling_overall_mae_without_refitting
+primary_comparison:
+- cf_logistic_gate
+- fixed_global_dual_50_50
+planned_comparisons:
+- - cf_constant_weight
+  - fixed_global_dual_50_50
+- - cf_piecewise_gate
+  - fixed_global_dual_50_50
+- - cf_capped_sigmoid
+  - fixed_global_dual_50_50
+- - cf_logistic_gate
+  - fixed_global_dual_50_50
+- - cf_piecewise_gate
+  - cf_constant_weight
+- - cf_capped_sigmoid
+  - cf_constant_weight
+- - cf_logistic_gate
+  - cf_constant_weight
+- - cf_constant_weight
+  - global_convnext_50_50
+- - cf_piecewise_gate
+  - global_convnext_50_50
+- - cf_capped_sigmoid
+  - global_convnext_50_50
+- - cf_logistic_gate
+  - global_convnext_50_50
+oracle_scope: label_informed_diagnostic_only_never_deployable
+input_summary:
+  directory: runs/stage08e-representation-fivefold-v1/aggregate
+  run_id: 1eu04w0t
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/stage08e-representation-fivefold-v1:v0
+  checksums_sha256: 89562dc1284a58461838b5a33cf91216f72255a8e1f01159406f89df45d68004
+input_dual_oof:
+  directory: runs/stage08e-representation-fivefold-v1/aggregates/dualview_320
+  run_id: prxl8ll8
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/stage08e-representation-fivefold-v1-dualview_320-oof:v0
+  checksums_sha256: a06dec8fb32d9fc0fe83a6e7dcdaa50d6438a3a251823d5df451b55a35079d01
+source_sha256:
+  src/dental_age/dual_fusion.py: 87fc0614d46116061537a62d43d7294e46496b6aaba4b1e162f997e38c084730
+  scripts/run_dual_fusion.py: 484ab27652bf93be47b5e6921bb680d6971fdea13ee02bb7557132eca579ff55
+  scripts/verify_dual_fusion.py: 66c63b0e365f5cd63d9e620dfdf57b578f3be3f15430e2ebdc09a301ae10cc46
+  scripts/launch_dual_fusion.py: 708209af44cbc4d205c045f164c0cf9775d97abe8f030dd8a347d20a972ca3d7
+  scripts/status_dual_fusion.py: ec86a0d7a2428a6097cc9f80508057ad4bc5c963b57c84a3c05e7b4dffcc5d1b
+  scripts/verify_crossfitted_ensemble.py: 6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd
+  scripts/restore_run.py: c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51
+  src/dental_age/representation_cv.py: 029b1271307493ee4b20559e12d2d588d8344bd4ded409c43b4199ae74454a93
+  src/dental_age/metrics.py: a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e
+  src/dental_age/data.py: 95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32
+  src/dental_age/provenance.py: 9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb
+  src/dental_age/tracking.py: 823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23
+  src/dental_age/cross_validation.py: 6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953
+  src/dental_age/backbone_reporting.py: 85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88
+  src/dental_age/backbone_study.py: 77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f
+  src/dental_age/fixed_ensemble.py: a166ef2c8a070d23f26521713e810f176b983617c65d8553b4eb45e6d9bbc921
+  src/dental_age/three_model_ensemble.py: aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a
+  src/dental_age/crossfitted_ensemble.py: 2e46f5fabb528b606551edebfc6182db22269a1d442ac64dcafe3017e8b9be90

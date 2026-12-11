@@ -378,6 +378,25 @@ summary, then runs independent verification to `verification.json` before
 declaring completion. Inspect status when asked; do not keep an interactive
 session waiting through training. No later experiment starts automatically.
 
+## Stage 08F CPU fusion
+
+The [08F frozen protocol](stage08f-fusion-protocol.md) uses completed 08E OOF
+vectors only: four methods, 20 meta-rule fits, four CPU threads, no GPU.
+Input validation is read-only; launch once from committed sources:
+
+```bash
+.venv/bin/python scripts/run_dual_fusion.py --validate-inputs
+.venv/bin/python scripts/launch_dual_fusion.py
+.venv/bin/python scripts/status_dual_fusion.py
+tail -n 20 artifacts/stage08f-controller.log
+```
+
+The launch receipt is `artifacts/stage08f-launch.json`; scientific output and
+status live in `runs/stage08f-dual-fusion-v1/`. The runner publishes/restores
+the numeric bundle, independently refits/replays all rules, then marks complete.
+It stops on failure without overwriting outputs. No full-OOF refit, extra
+training seed, image model or specialist starts automatically.
+
 ## Documentation references
 
 - [W&B initialization](https://docs.wandb.ai/models/ref/python/functions/init)

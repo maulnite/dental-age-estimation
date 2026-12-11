@@ -1,0 +1,164 @@
+{
+  "created_at": "2026-12-11T08:44:24.940800+00:00",
+  "git": {
+    "commit": "da5fa152aa742a12e4262e99b77d7a03702d720d",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/representation.py": "6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96",
+    "src/dental_age/representation_study.py": "505efbe546c8aa0496125e4d9135cdecca8bdb40bd670e626dc8f15c43a5821f",
+    "src/dental_age/representation_training.py": "f6690c3a3ebb683b7a525a466f49f219ade20b665c48dfcf5973ad4f5dc10b07",
+    "scripts/audit_representation_geometry.py": "360bf15485a34b45e2dca3a5768ab6b90935c1b3ad5b9547331929b587797e7c",
+    "scripts/preflight_representation.py": "95c63f4be8f58111883440c08f41db2adbfe79a8240759fc59302bac0442890c",
+    "scripts/representation_job.py": "20ab79d52617be348fb8d59f39f24daebc51d87b04cefeac35af9d2e29ca4701",
+    "scripts/run_representation_screen.py": "c5400814ea19193a1206e94e8bc9d835eb1db03c50ad69c866c0a24b904ee5a1",
+    "scripts/status_representation_screen.py": "d7a4cf17053b90e9b8337a5b8420a396727a761669250fcba0e9c1b499ece177"
+  },
+  "all_passed": true,
+  "stretch_initial_state_and_rng_bitwise_equal": true,
+  "batch_size": 16,
+  "seed": 20260903,
+  "no_validation_scoring": true,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "variants": [
+    {
+      "variant": "stretch_256",
+      "successful_updates": 4,
+      "amp_skips": 1,
+      "parameters": 27822433,
+      "batch_checks": [
+        {
+          "physical_batch": 2,
+          "successful_updates": 1,
+          "seconds": 2.870931507088244,
+          "peak_allocated_bytes": 544061952
+        },
+        {
+          "physical_batch": 8,
+          "successful_updates": 1,
+          "seconds": 0.07499140966683626,
+          "peak_allocated_bytes": 1743438848
+        },
+        {
+          "physical_batch": 16,
+          "successful_updates": 2,
+          "seconds": 0.18370994925498962,
+          "peak_allocated_bytes": 3040486400
+        }
+      ],
+      "both_parameter_groups_changed": true,
+      "checkpoint_replay_bitwise_equal": true
+    },
+    {
+      "variant": "letterbox_256",
+      "successful_updates": 4,
+      "amp_skips": 1,
+      "parameters": 27822433,
+      "batch_checks": [
+        {
+          "physical_batch": 2,
+          "successful_updates": 1,
+          "seconds": 0.09530132822692394,
+          "peak_allocated_bytes": 544061952
+        },
+        {
+          "physical_batch": 8,
+          "successful_updates": 1,
+          "seconds": 0.0742369294166565,
+          "peak_allocated_bytes": 1743438848
+        },
+        {
+          "physical_batch": 16,
+          "successful_updates": 2,
+          "seconds": 0.19053726084530354,
+          "peak_allocated_bytes": 3040486400
+        }
+      ],
+      "both_parameter_groups_changed": true,
+      "checkpoint_replay_bitwise_equal": true
+    },
+    {
+      "variant": "letterbox_320",
+      "successful_updates": 4,
+      "amp_skips": 1,
+      "parameters": 27822433,
+      "batch_checks": [
+        {
+          "physical_batch": 2,
+          "successful_updates": 1,
+          "seconds": 0.1207921365275979,
+          "peak_allocated_bytes": 729886208
+        },
+        {
+          "physical_batch": 8,
+          "successful_updates": 1,
+          "seconds": 0.09696744568645954,
+          "peak_allocated_bytes": 2480820224
+        },
+        {
+          "physical_batch": 16,
+          "successful_updates": 2,
+          "seconds": 0.23504900466650724,
+          "peak_allocated_bytes": 4529532928
+        }
+      ],
+      "both_parameter_groups_changed": true,
+      "checkpoint_replay_bitwise_equal": true
+    },
+    {
+      "variant": "dualview_320",
+      "successful_updates": 4,
+      "amp_skips": 2,
+      "parameters": 27827041,
+      "batch_checks": [
+        {
+          "physical_batch": 2,
+          "successful_updates": 1,
+          "seconds": 0.1471395082771778,
+          "peak_allocated_bytes": 1269224960
+        },
+        {
+          "physical_batch": 8,
+          "successful_updates": 1,
+          "seconds": 0.1623719735071063,
+          "peak_allocated_bytes": 4519581696
+        },
+        {
+          "physical_batch": 16,
+          "successful_updates": 2,
+          "seconds": 0.6293705562129617,
+          "peak_allocated_bytes": 8566200320
+        }
+      ],
+      "both_parameter_groups_changed": true,
+      "checkpoint_replay_bitwise_equal": true
+    }
+  ],
+  "remote_restore_sha256_match": true,
+  "run": {
+    "status": "complete",
+    "run_id": "hvhmqxd4",
+    "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/representation-preflight-v1:v0",
+    "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/hvhmqxd4",
+    "holdout_evaluated": false
+  }
+}

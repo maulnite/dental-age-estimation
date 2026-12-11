@@ -57,7 +57,9 @@ geometry_audit:
 visual_review:
   path: configs/representation-visual-review.json
   sha256: 4bcfb42e1d7fd4b08e3f824c8000eff05ca9168af37edb31987b690629fbfb2b
-preflight: null
+preflight:
+  path: configs/representation-preflight.json
+  sha256: 7b3ef0634805d30f1598046b772ea06eebf1633b053efd376038d0fd87e2fe70
 source_sha256:
   src/dental_age/representation.py: 6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96
   src/dental_age/representation_study.py: 505efbe546c8aa0496125e4d9135cdecca8bdb40bd670e626dc8f15c43a5821f

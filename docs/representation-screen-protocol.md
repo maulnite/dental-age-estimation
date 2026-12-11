@@ -120,3 +120,21 @@ durable logs, confirms one healthy epoch/checkpoint and leaves it running.
 Scientific outputs: `runs/representation-screen-v1/`; private geometry audit:
 `artifacts/representation-geometry-audit-v1/`. Monitor only project processes;
 never alter other users' GPU processes or replace shared packages.
+
+## Completed technical evidence
+
+Before scientific launch, **163 tests** passed. The geometry audit verified
+120 bitwise-equal augmented stretch/control pairs and 12 equal global-view/RNG
+pairs. Sixteen training examples from both institutions were reviewed privately.
+See the pinned [geometry audit](../configs/representation-geometry-audit.json)
+and [aggregate visual review](../configs/representation-visual-review.json).
+
+The [GPU preflight](../configs/representation-preflight.json), clean Git
+`da5fa15`, passed for all four variants at batches 2, 8 and 16: four real
+updates per variant, both parameter groups changed, finite parameters and
+bitwise checkpoint replay. Batch-16 peak allocated memory was **2.83 GiB**
+for stretch/letterbox-256, **4.22 GiB** for letterbox-320 and **7.98 GiB** for
+dualview-320. Stretch initial model state and CPU RNG matched the original
+control. [W&B hvhmqxd4](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/hvhmqxd4)
+finished; both numeric payloads were downloaded and checksum-verified. No
+validation ranking or scientific model selection occurred in these checks.

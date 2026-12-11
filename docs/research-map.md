@@ -101,8 +101,11 @@ source checks pass; see the [full report](results/2026-12-11-representation-scre
 sigmoid screening MAE **2.4935** versus learned constant **2.5127** and fixed
 50/50 **2.4970**, with a primary conditional interval crossing zero. All 20
 rules, 15 intervals and 62 new/parent payloads independently verify; no new
-image training occurred. Matched 08E five-fold continuation is next, subject
-to its own frozen protocol. Multi-seed work remains deferred; these are not exact
+image training occurred. [Matched 08E five-fold continuation](representation-cv-protocol.md)
+is now running in a detached session: two verified fold-0 reuses and eight
+new sequential single/dual-view jobs. The [launch record](results/2026-12-11-representation-cv-launch.md)
+documents 191 passing tests, the reuse audit and first committed checkpoint.
+Multi-seed work remains deferred; these are not exact
 historical-score replays or fully nested estimates.
 
 1. Freeze source data and audit actual file hashes.
@@ -124,8 +127,8 @@ historical-score replays or fully nested estimates.
    08C representation screening is complete as a separate single-fold family.
    08D age-dependent versus constant cross-fitted expert mixing is complete;
    its extra gain over fixed mixing is small and uncertain.
-   Later 08E needs a separately frozen, matched single/dual five-fold protocol;
-   no CPU screening runner starts that GPU training automatically.
+   08E is now running under its separately frozen, matched single/dual
+   five-fold protocol. No later fusion/specialist phase starts automatically.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

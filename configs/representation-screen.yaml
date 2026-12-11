@@ -1,0 +1,65 @@
+name: representation-screen-v1
+output: runs/representation-screen-v1
+parent_followup: configs/convnext-lr-followup.yaml
+parent_followup_sha256: 44de41e899c0612541c7d93560bf3404563a8b077b648843a7c4981d2eb2bf38
+historical_reference: notebooks/archive/08c-v2-stable-head-representation-screening.ipynb
+historical_reference_sha256: 343ef4e0a06c3b2f71804914899d3079643307424a7102cfa40020945222a261
+seed: 20260903
+validation_fold: 0
+model_id: convnext_tiny_dinov3
+variants:
+- stretch_256
+- letterbox_256
+- letterbox_320
+- dualview_320
+new_variants:
+- letterbox_256
+- letterbox_320
+- dualview_320
+crop:
+  threshold: 5
+  minimum_nonblack_pixels: 100
+  x_left: 0.04
+  x_right: 0.96
+  y_top: 0.18
+  y_bottom: 0.92
+synchronized_dual_augmentation: true
+training:
+  epochs: 20
+  patience: 5
+  batch_size: 16
+  num_workers: 2
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  min_lr: 1.0e-06
+  huber_delta: 5.0
+  clip_grad_norm: 5.0
+  lds_sampling: false
+  selection: mae
+  amp: true
+  deterministic: true
+  device: cuda
+  cpu_threads: 4
+  gpu_memory_fraction: 0.2
+  backbone_learning_rate: 3.0e-05
+holdout_evaluated: false
+concurrent_training_processes: 1
+bootstrap_draws: 1000
+manifest_sha256: 375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43
+control:
+  directory: runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_dinov3-f0
+  run_id: 9b44322d
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0
+  checksums_sha256: f3bc731aa6ab6f9b351c58733828fd5aca91067588d03a60f95ab801000f8234
+geometry_audit: null
+visual_review: null
+preflight: null
+source_sha256:
+  src/dental_age/representation.py: 6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96
+  src/dental_age/representation_study.py: 505efbe546c8aa0496125e4d9135cdecca8bdb40bd670e626dc8f15c43a5821f
+  src/dental_age/representation_training.py: f6690c3a3ebb683b7a525a466f49f219ade20b665c48dfcf5973ad4f5dc10b07
+  scripts/audit_representation_geometry.py: 360bf15485a34b45e2dca3a5768ab6b90935c1b3ad5b9547331929b587797e7c
+  scripts/preflight_representation.py: 95c63f4be8f58111883440c08f41db2adbfe79a8240759fc59302bac0442890c
+  scripts/representation_job.py: 20ab79d52617be348fb8d59f39f24daebc51d87b04cefeac35af9d2e29ca4701
+  scripts/run_representation_screen.py: c5400814ea19193a1206e94e8bc9d835eb1db03c50ad69c866c0a24b904ee5a1
+  scripts/status_representation_screen.py: d7a4cf17053b90e9b8337a5b8420a396727a761669250fcba0e9c1b499ece177

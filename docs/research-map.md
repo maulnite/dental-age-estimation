@@ -97,8 +97,12 @@ fold-0 jobs, training seed 20260903. Dual-view MAE **2.5247** versus matched
 letterbox-320 **2.6428**; the primary conditional interval crosses zero.
 All 48 restored payloads, independent metrics/intervals and 148 historical
 source checks pass; see the [full report](results/2026-12-11-representation-screen.md).
-[08D grouped expert gating](stage08d-gating-protocol.md) is the authorized
-next CPU-only screening on these saved predictions. Multi-seed work remains deferred; these are not exact
+[08D grouped expert gating](results/2026-12-11-stage08d-gating.md) also completed:
+sigmoid screening MAE **2.4935** versus learned constant **2.5127** and fixed
+50/50 **2.4970**, with a primary conditional interval crossing zero. All 20
+rules, 15 intervals and 62 new/parent payloads independently verify; no new
+image training occurred. Matched 08E five-fold continuation is next, subject
+to its own frozen protocol. Multi-seed work remains deferred; these are not exact
 historical-score replays or fully nested estimates.
 
 1. Freeze source data and audit actual file hashes.
@@ -118,7 +122,8 @@ historical-score replays or fully nested estimates.
 5. Fixed 50/50/complementarity, two-model scalar cross-fitting, the secondary
    three-model simplex and 08B calibration/stacking/gating are complete.
    08C representation screening is complete as a separate single-fold family.
-   08D tests age-dependent versus constant cross-fitted expert mixing.
+   08D age-dependent versus constant cross-fitted expert mixing is complete;
+   its extra gain over fixed mixing is small and uncertain.
    Later 08E needs a separately frozen, matched single/dual five-fold protocol;
    no CPU screening runner starts that GPU training automatically.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts

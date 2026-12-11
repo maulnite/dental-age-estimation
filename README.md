@@ -24,7 +24,20 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Completed, 2026-12-11:** stage **08C representation screening** gives
+**Latest completed result, 2026-12-11:** stage **08D expert-gating screening**
+reaches sigmoid MAE **2.4935 years**, versus learned constant mixing **2.5127**
+and fixed 50/50 **2.4970**. Its primary conditional difference **−0.0192**,
+CI **[−0.0549,+0.0179]**, crosses zero; the extra gain over fixed mixing is
+only **0.0035 years**. Age-bin gating worsens the mixing controls. All 20
+downloaded rules replay, independent scalar searches match, **62 new/parent
+payloads** verify, and all six cloud runs finished. CPU only, one training
+seed, 345 development fold-0 rows. See the
+[full report and limits](docs/results/2026-12-11-stage08d-gating.md) and
+[W&B ellzar2c](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ellzar2c).
+
+![Expert gating and conditional comparison intervals](docs/assets/expert-gating.svg)
+
+**Preceding result, 2026-12-11:** stage **08C representation screening** gives
 dual-view-320 fold-0 MAE **2.5247 years**, versus stretch **2.5871** and
 matched single-view letterbox-320 **2.6428**. Its primary conditional interval
 **[−0.2516,+0.0082]** crosses zero. All three new jobs finished 20 epochs,
@@ -33,12 +46,9 @@ source checks** pass. This is single-fold screening, separate from the pooled
 OOF results below. See the [full report](docs/results/2026-12-11-representation-screen.md)
 and [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/yo4nlvx4).
 
-**Next authorized experiment:** [08D grouped expert-gating screening](docs/stage08d-gating-protocol.md)
-tests saved stretch/dual-view predictions on CPU, with four fitted rules,
-five grouped meta folds and a learned constant-weight control. No additional
-image training or seed is part of this family.
+![Completed representation screening](docs/assets/representation-screen.svg)
 
-**Latest completed result, 2026-12-10:** stage **08B** completed all six calibration/
+**Earlier completed result, 2026-12-10:** stage **08B** completed all six calibration/
 stacking/gating methods. The predeclared **logistic gate** reaches OOF MAE
 **2.7459 years**, versus fixed 50/50 **2.7593**; primary difference **−0.0133**,
 conditional 95% CI **[−0.0229, −0.0047]**. It improves MAE in all five folds,

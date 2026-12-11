@@ -14,6 +14,8 @@ established five-fold or independently tested improvement.
 · [Frozen protocol](../representation-screen-protocol.md)
 · [Verification](representation-screen-verification.json)**
 
+![Completed representation screening](../assets/representation-screen.svg)
+
 ## Same population and training controls
 
 All four variants score the same **345 development fold-0 images** from

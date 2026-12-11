@@ -123,3 +123,8 @@ reuses the two 320-resolution fold-0 models and trains folds 1–4 for **both**
 single-view and dual-view, eight new jobs, while reusing existing stretch OOF.
 This 08D runner never starts that GPU work, later fusion, specialists or
 multi-seed robustness automatically.
+
+**Execution outcome:** this frozen family completed on 2026-12-11 from
+clean source `89911e5`. All 20 rules and 62 new/parent payloads independently
+verify; the primary interval crosses zero. See the
+[complete results and limits](results/2026-12-11-stage08d-gating.md).

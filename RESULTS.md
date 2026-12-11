@@ -1,5 +1,36 @@
 # Experiment results
 
+## Stage 08D grouped expert gating — completed
+
+Four rule families were cross-fitted on saved stretch/dual-view predictions,
+with five grouped meta folds inside the same 345-row development fold 0.
+Seed 20260903, CPU only, no new image training. The primary question was
+sigmoid routing versus a learned constant-weight control, frozen before fitting.
+
+| Method | MAE | RMSE | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: |
+| Stretch | 2.5871 | 3.7822 | 3.6212 | 7.1307 |
+| Dual-view | 2.5247 | 3.6160 | **3.3303** | **6.3074** |
+| Fixed 50/50 | 2.4970 | 3.6149 | 3.4254 | 6.6850 |
+| CF constant weight | 2.5127 | 3.6305 | 3.4351 | 6.6719 |
+| CF age-bin gate | 2.5499 | 3.6691 | 3.4830 | 6.7381 |
+| CF sigmoid gate | **2.4935** | 3.5853 | 3.3478 | 6.4077 |
+| CF linear gate | 2.4937 | **3.5818** | 3.3429 | 6.3942 |
+
+Primary sigmoid minus constant: **−0.0192 years**, conditional grouped CI
+**[−0.0549,+0.0179]**, crossing zero. The secondary gain over fixed 50/50 is
+only **−0.0035**, CI **[−0.0407,+0.0304]**. Age-bin routing worsens both mixing
+controls; all outcomes are retained. The extra value of age routing is uncertain.
+
+All **20 downloaded JSON rules** replay, independent scalar search curves and
+all 15 conditional comparisons match. All **14 new + 48 parent payloads**
+verify, six cloud runs finished, and 177 pre-analysis tests passed. These
+single-fold screening results are separate from pooled OOF comparisons below.
+
+**[Full report](docs/results/2026-12-11-stage08d-gating.md) · [Frozen protocol](docs/stage08d-gating-protocol.md) · [W&B ellzar2c](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ellzar2c)**
+
+![Expert-gating results and conditional intervals](docs/assets/expert-gating.svg)
+
 ## Stage 08C representation screening — completed
 
 Four ConvNeXt-Tiny DINOv3 input/fusion variants use the same development
@@ -23,6 +54,8 @@ This is single-fold screening; compare its variants on those same 345 rows.
 The earlier pooled five-fold OOF scores below are a separate evaluation.
 
 **[Full report](docs/results/2026-12-11-representation-screen.md) · [Frozen protocol](docs/representation-screen-protocol.md) · [Summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/yo4nlvx4)**
+
+![Representation screening results](docs/assets/representation-screen.svg)
 
 ## Stage 08B calibration, stacking and gating — completed
 

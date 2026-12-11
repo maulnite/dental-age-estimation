@@ -311,6 +311,10 @@ Local checks do not depend on that permission.
 
 ## Stage 08C detached screening
 
+This queue completed on 2026-12-11. See the
+[verified final report](results/2026-12-11-representation-screen.md); retain
+the following commands for inspection and recovery, without relaunching it.
+
 The [frozen representation protocol](representation-screen-protocol.md) starts
 one reused control plus three sequential fold-0 jobs. Launch evidence is in the
 [2026-12-11 record](results/2026-12-11-representation-launch.md). Inspect the
@@ -332,6 +336,26 @@ existing queue; preserve and inspect partial outputs before any recovery.
 Commit documentation edits promptly: new jobs wait for a clean Git tree.
 After all three jobs finish, the controller uploads and restores the numeric
 fold-0 summary. Five-fold promotion and later stages are separate decisions.
+
+## Stage 08D CPU expert gating
+
+The [frozen gating protocol](stage08d-gating-protocol.md) uses saved 08C
+predictions only. Inspect the existing run; scientific image training and
+08E are not started by this script:
+
+```bash
+cat runs/stage08d-expert-gating-v1/status.json
+tail -n 20 artifacts/stage08d-gating-controller.log
+.venv/bin/python scripts/run_expert_gating.py --validate-inputs
+```
+
+The output directory is created once and will not be overwritten. Its
+numeric bundle includes all 20 JSON rules, selected parameters and complete
+search curves. Cloud rules and original parent bundles are independently
+verified by `scripts/verify_expert_gating.py`; use a new `--output` path for
+an additional verification rather than replacing an existing proof. Numeric
+sample predictions stay in ignored `runs/` and private W&B; Git receives only
+aggregate reports, figures and verification summaries.
 
 ## Documentation references
 

@@ -1,0 +1,139 @@
+{
+  "verified_at": "2026-12-11T10:45:00.800584+00:00",
+  "all_passed": true,
+  "run_id": "ellzar2c",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ellzar2c",
+  "clean_source_commit": "89911e5e2a89d9d09d4e409ad6f2699015b5deac",
+  "source_sha256": {
+    "src/dental_age/expert_gating.py": "99d0c6fe096ec50201146cf5334eca5a82aa4eae1d8b3762807b6419cea52994",
+    "scripts/run_expert_gating.py": "06f575d5599a50c610947e6778284dadac9d249c5f8aa8f3509cb03392654d03",
+    "scripts/verify_expert_gating.py": "0d3901daf8570dc37d6cbbbaa751da7c3f98fdbaf83e08efae9afee216aff1e8",
+    "src/dental_age/metrics.py": "a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e",
+    "src/dental_age/cross_validation.py": "6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953",
+    "src/dental_age/backbone_reporting.py": "85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88",
+    "src/dental_age/backbone_study.py": "77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f",
+    "src/dental_age/three_model_ensemble.py": "aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a",
+    "src/dental_age/data.py": "95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32",
+    "src/dental_age/provenance.py": "9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb",
+    "src/dental_age/tracking.py": "823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23",
+    "scripts/verify_crossfitted_ensemble.py": "6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "meta_assignment_sha256": "51d7e9b04e07f71686dace0ef759852ba2670eb253f3e092826a2236c3be903f",
+  "images": 345,
+  "groups": 341,
+  "independent_refits": [
+    {
+      "method": "cf_global_weight",
+      "held_meta_fold": 0,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_agebin_gate",
+      "held_meta_fold": 0,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_sigmoid_gate",
+      "held_meta_fold": 0,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_linear_gate",
+      "held_meta_fold": 0,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_global_weight",
+      "held_meta_fold": 1,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_agebin_gate",
+      "held_meta_fold": 1,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_sigmoid_gate",
+      "held_meta_fold": 1,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_linear_gate",
+      "held_meta_fold": 1,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_global_weight",
+      "held_meta_fold": 2,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_agebin_gate",
+      "held_meta_fold": 2,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_sigmoid_gate",
+      "held_meta_fold": 2,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_linear_gate",
+      "held_meta_fold": 2,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_global_weight",
+      "held_meta_fold": 3,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_agebin_gate",
+      "held_meta_fold": 3,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_sigmoid_gate",
+      "held_meta_fold": 3,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_linear_gate",
+      "held_meta_fold": 3,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_global_weight",
+      "held_meta_fold": 4,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_agebin_gate",
+      "held_meta_fold": 4,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_sigmoid_gate",
+      "held_meta_fold": 4,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    },
+    {
+      "method": "cf_linear_gate",
+      "held_meta_fold": 4,
+      "independent_scalar_refit_and_cloud_rule_replay_match": true
+    }
+  ],
+  "new_bundle_payloads": 14,
+  "parent_payloads": 48,
+  "all_cloud_states": {
+    "ellzar2c": "finished",
+    "yo4nlvx4": "finished",
+    "9b44322d": "finished",
+    "555249d6": "finished",
+    "d692a52a": "finished",
+    "bb346444": "finished"
+  },
+  "all_metric_tables_and_15_conditional_comparisons_match": true,
+  "no_image_training_or_new_seed": true
+}

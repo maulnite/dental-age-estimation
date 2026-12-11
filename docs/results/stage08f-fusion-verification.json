@@ -1,0 +1,146 @@
+{
+  "verified_at": "2026-12-11T18:05:59.780903+00:00",
+  "all_passed": true,
+  "run_id": "9sr9nfbm",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9sr9nfbm",
+  "clean_source_commit": "0fffa1db236ad18f628b03a5a88d1bafc05d0335",
+  "source_sha256": {
+    "src/dental_age/dual_fusion.py": "87fc0614d46116061537a62d43d7294e46496b6aaba4b1e162f997e38c084730",
+    "scripts/run_dual_fusion.py": "484ab27652bf93be47b5e6921bb680d6971fdea13ee02bb7557132eca579ff55",
+    "scripts/verify_dual_fusion.py": "66c63b0e365f5cd63d9e620dfdf57b578f3be3f15430e2ebdc09a301ae10cc46",
+    "scripts/launch_dual_fusion.py": "708209af44cbc4d205c045f164c0cf9775d97abe8f030dd8a347d20a972ca3d7",
+    "scripts/status_dual_fusion.py": "ec86a0d7a2428a6097cc9f80508057ad4bc5c963b57c84a3c05e7b4dffcc5d1b",
+    "scripts/verify_crossfitted_ensemble.py": "6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd",
+    "scripts/restore_run.py": "c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51",
+    "src/dental_age/representation_cv.py": "029b1271307493ee4b20559e12d2d588d8344bd4ded409c43b4199ae74454a93",
+    "src/dental_age/metrics.py": "a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e",
+    "src/dental_age/data.py": "95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32",
+    "src/dental_age/provenance.py": "9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb",
+    "src/dental_age/tracking.py": "823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23",
+    "src/dental_age/cross_validation.py": "6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953",
+    "src/dental_age/backbone_reporting.py": "85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88",
+    "src/dental_age/backbone_study.py": "77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f",
+    "src/dental_age/fixed_ensemble.py": "a166ef2c8a070d23f26521713e810f176b983617c65d8553b4eb45e6d9bbc921",
+    "src/dental_age/three_model_ensemble.py": "aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a",
+    "src/dental_age/crossfitted_ensemble.py": "2e46f5fabb528b606551edebfc6182db22269a1d442ac64dcafe3017e8b9be90"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "development_images": 1727,
+  "groups": 1708,
+  "seed": 20260903,
+  "independent_meta_refits": [
+    {
+      "method": "cf_constant_weight",
+      "held_fold": 0,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_piecewise_gate",
+      "held_fold": 0,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_capped_sigmoid",
+      "held_fold": 0,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_logistic_gate",
+      "held_fold": 0,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_constant_weight",
+      "held_fold": 1,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_piecewise_gate",
+      "held_fold": 1,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_capped_sigmoid",
+      "held_fold": 1,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_logistic_gate",
+      "held_fold": 1,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_constant_weight",
+      "held_fold": 2,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_piecewise_gate",
+      "held_fold": 2,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_capped_sigmoid",
+      "held_fold": 2,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_logistic_gate",
+      "held_fold": 2,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_constant_weight",
+      "held_fold": 3,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_piecewise_gate",
+      "held_fold": 3,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_capped_sigmoid",
+      "held_fold": 3,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_logistic_gate",
+      "held_fold": 3,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_constant_weight",
+      "held_fold": 4,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_piecewise_gate",
+      "held_fold": 4,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_capped_sigmoid",
+      "held_fold": 4,
+      "independent_refit_and_downloaded_json_replay_match": true
+    },
+    {
+      "method": "cf_logistic_gate",
+      "held_fold": 4,
+      "independent_refit_and_downloaded_json_replay_match": true
+    }
+  ],
+  "new_bundle_payloads": 16,
+  "parent_payloads": 34,
+  "cloud_states": {
+    "9sr9nfbm": "finished",
+    "2vgl5vg8": "finished",
+    "ilwsxgzq": "finished",
+    "1eu04w0t": "finished",
+    "prxl8ll8": "finished"
+  },
+  "all_tables_oracles_and_eleven_conditional_comparisons_match": true,
+  "full_oof_refit": false,
+  "new_training_jobs": 0,
+  "holdout_evaluated": false
+}

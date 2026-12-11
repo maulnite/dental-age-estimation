@@ -24,7 +24,22 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest completed result, 2026-12-11:** stage **08E matched five-fold
+**Latest completed result, 2026-12-11:** stage **08F cross-fitted global/dual
+fusion** finds small, uncertain gains over fixed 50/50. Logistic MAE is
+**2.6788** versus fixed **2.6805**; the primary difference **−0.0017 years**,
+conditional grouped CI **[−0.0072,+0.0021]**, crosses zero. Piecewise routing
+has the lowest point estimate, **2.6703**, but its interval versus fixed also
+crosses zero. All four methods are retained; the simple fixed blend remains
+the reference. **20 downloaded JSON rules** replay, independent refits match,
+and **50 new/parent payloads / five finished cloud runs** verify. CPU only,
+one seed, no image retraining or full-OOF refit.
+See the [full report and limits](docs/results/2026-12-11-stage08f-fusion.md),
+[frozen protocol](docs/stage08f-fusion-protocol.md) and
+[W&B 9sr9nfbm](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9sr9nfbm).
+
+![Cross-fitted global/dual fusion and conditional intervals](docs/assets/dual-fusion.svg)
+
+**Preceding result, 2026-12-11:** stage **08E matched five-fold
 representation CV** reaches OOF MAE **2.6805 years** with fixed 50/50
 global ConvNeXt + dual-view fusion. Dual-view alone reaches **2.7528** versus
 matched letterbox **2.8728**; the primary difference is **−0.1200 years**,

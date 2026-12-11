@@ -1,5 +1,38 @@
 # Experiment results
 
+## Stage 08F cross-fitted global/dual fusion — completed
+
+Four methods use saved 08E predictions, with 20 rule fits over the five
+existing grouped folds, seed 20260903. CPU only; no image retraining or
+full-OOF refit. The single primary comparison is logistic minus fixed 50/50.
+
+| Method | OOF MAE | RMSE | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: |
+| Global ConvNeXt | 2.7593 | 4.1171 | 3.5520 | 6.6129 |
+| Dual-view | 2.7528 | 4.0429 | 3.4911 | 6.5093 |
+| Fixed global+dual 50/50 | 2.6805 | 3.9696 | 3.4501 | 6.4879 |
+| Historical fixed sigmoid | 2.7602 | 4.1056 | 3.4972 | 6.4513 |
+| CF constant weight | 2.6836 | 3.9675 | 3.4509 | 6.4908 |
+| CF piecewise gate | **2.6703** | 3.9688 | **3.4262** | 6.4200 |
+| CF capped sigmoid | 2.6792 | 3.9711 | 3.4279 | **6.4146** |
+| CF logistic gate | 2.6788 | **3.9594** | 3.4551 | 6.5186 |
+
+Primary logistic minus fixed: **−0.0017 years**, conditional grouped CI
+**[−0.0072,+0.0021]**, crossing zero. Piecewise minus fixed is **−0.0102**,
+secondary CI **[−0.0234,+0.0034]**, also crossing zero. All four intervals
+against fixed cross zero; their secondary comparisons are unadjusted.
+The fixed blend remains the simple reference; piecewise is exploratory.
+
+All 20 downloaded portable rules replay, independent scalar searches/logistic
+refits and all tables/11 intervals match. **16 new + 34 parent payloads**
+verify; all five cloud runs finished; 223 pre-execution tests passed. Runtime
+was approximately 36 seconds including cloud restore and verification.
+These remain development estimates with inherited base-OOF dependencies.
+
+**[Full report](docs/results/2026-12-11-stage08f-fusion.md) · [Frozen protocol](docs/stage08f-fusion-protocol.md) · [W&B 9sr9nfbm](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9sr9nfbm)**
+
+![Cross-fitted global/dual fusion and conditional intervals](docs/assets/dual-fusion.svg)
+
 ## Stage 08E matched representation five-fold CV — completed
 
 Eight new sequential jobs and two verified 08C fold-0 reuses cover all

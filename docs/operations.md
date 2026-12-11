@@ -380,13 +380,13 @@ session waiting through training. No later experiment starts automatically.
 
 ## Stage 08F CPU fusion
 
-The [08F frozen protocol](stage08f-fusion-protocol.md) uses completed 08E OOF
-vectors only: four methods, 20 meta-rule fits, four CPU threads, no GPU.
-Input validation is read-only; launch once from committed sources:
+The [08F study](results/2026-12-11-stage08f-fusion.md) completed and verified
+on 2026-12-11 at 18:06:00 UTC: four methods, 20 meta-rule fits, CPU only.
+Keep the [frozen protocol](stage08f-fusion-protocol.md) and inspect the existing
+run; input validation below is read-only:
 
 ```bash
 .venv/bin/python scripts/run_dual_fusion.py --validate-inputs
-.venv/bin/python scripts/launch_dual_fusion.py
 .venv/bin/python scripts/status_dual_fusion.py
 tail -n 20 artifacts/stage08f-controller.log
 ```

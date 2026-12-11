@@ -1,0 +1,214 @@
+{
+  "created_at": "2026-12-11T11:12:49.530289+00:00",
+  "git": {
+    "commit": "fd1ea919d8aa3ae36944255bdd58445c8901cb51",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "all_passed": true,
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/representation_cv.py": "029b1271307493ee4b20559e12d2d588d8344bd4ded409c43b4199ae74454a93",
+    "src/dental_age/representation_cv_training.py": "5823ee9d8c7fea51275349e3066c264d4ba6afd6730ce460978d9e04feccf38c",
+    "scripts/representation_cv_job.py": "45a43a3b62a5b676098bfc3d83a55816ba5d6f4546421401be6cdeb6fee90f7b",
+    "scripts/run_representation_cv.py": "6001476d2bcacabf021aa18379f5323fa0bd19e1bb5f7a8640cc82159c387ad6",
+    "scripts/launch_representation_cv.py": "2e0a3cde0a610b886100e03b429ae83f4a3723061d15fd7a931f0e22cf14b521",
+    "scripts/status_representation_cv.py": "19c18152bc17d32aa07d4b843f4b9d685f06526cc16311bd4955f6aa85fedf06",
+    "scripts/audit_representation_cv_reuse.py": "1c30859143e6ff66cc130c5ae204da30e4950592e7f8ac343736ed7d9c202df0",
+    "scripts/verify_representation_cv.py": "8f3cb100feedbe956c40bee8c8b185ebe3c4fecba81c4d398a8e387d8bcde364",
+    "scripts/verify_crossfitted_ensemble.py": "6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd",
+    "src/dental_age/cross_validation.py": "6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953",
+    "src/dental_age/fixed_ensemble.py": "a166ef2c8a070d23f26521713e810f176b983617c65d8553b4eb45e6d9bbc921",
+    "src/dental_age/three_model_ensemble.py": "aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a",
+    "src/dental_age/backbone_study.py": "77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f",
+    "src/dental_age/backbone_reporting.py": "85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88",
+    "src/dental_age/data.py": "95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32",
+    "src/dental_age/metrics.py": "a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e",
+    "src/dental_age/provenance.py": "9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb",
+    "src/dental_age/tracking.py": "823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23",
+    "scripts/run_backbone_study.py": "03bc5df39e039c14a36eae3faba4aa6876ee7ef5e1c6ef8a035ff392d60886a3",
+    "scripts/restore_run.py": "c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51"
+  },
+  "parent_representation_sha256": "215c5ffba18f0e5baad9708c8fa82d2768870339e663106ef5f6911fb6c568d3",
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "development_images": 1727,
+  "seed": 20260903,
+  "new_training_jobs": 8,
+  "computation": {
+    "entire_train_model_ast_equal": true,
+    "identical_global_bindings_except_scope": [
+      "DataLoader",
+      "Path",
+      "RepresentationDataset",
+      "StandardizedHuber",
+      "WeightedRandomSampler",
+      "atomic_save",
+      "build_representation",
+      "copy",
+      "datetime",
+      "environment",
+      "file_hash",
+      "git_state",
+      "grouped_optimizer",
+      "json",
+      "lds_weights",
+      "load_development",
+      "log_files",
+      "nn",
+      "np",
+      "optimizer_specification",
+      "pd",
+      "predict",
+      "random",
+      "regression_metrics",
+      "seed_everything",
+      "seed_worker",
+      "start_run",
+      "subgroup_metrics",
+      "time",
+      "timezone",
+      "torch",
+      "utc_now",
+      "uuid",
+      "weight_record",
+      "write_json"
+    ]
+  },
+  "resolved_recipes": [
+    {
+      "variant": "letterbox_320",
+      "fold": 0,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1382,
+      "validation_n": 345
+    },
+    {
+      "variant": "letterbox_320",
+      "fold": 1,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1379,
+      "validation_n": 348
+    },
+    {
+      "variant": "letterbox_320",
+      "fold": 2,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1384,
+      "validation_n": 343
+    },
+    {
+      "variant": "letterbox_320",
+      "fold": 3,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1381,
+      "validation_n": 346
+    },
+    {
+      "variant": "letterbox_320",
+      "fold": 4,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1382,
+      "validation_n": 345
+    },
+    {
+      "variant": "dualview_320",
+      "fold": 0,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1382,
+      "validation_n": 345
+    },
+    {
+      "variant": "dualview_320",
+      "fold": 1,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1379,
+      "validation_n": 348
+    },
+    {
+      "variant": "dualview_320",
+      "fold": 2,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1384,
+      "validation_n": 343
+    },
+    {
+      "variant": "dualview_320",
+      "fold": 3,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1381,
+      "validation_n": 346
+    },
+    {
+      "variant": "dualview_320",
+      "fold": 4,
+      "scientific_recipe_equal_to_08c": true,
+      "training_n": 1382,
+      "validation_n": 345
+    }
+  ],
+  "reused_fold0": [
+    {
+      "variant": "letterbox_320",
+      "run_id": "d692a52a",
+      "restored_payloads": 10,
+      "metrics": {
+        "mae": 2.64280989660733,
+        "rmse": 3.788211818009576,
+        "r2": 0.9229664900806751,
+        "bias": -0.293356337063554,
+        "macro_mae": 3.6442848459818222,
+        "prediction_std": 12.865060541571303,
+        "n": 345,
+        "within_1y": 0.2898550724637681,
+        "within_2y": 0.5391304347826087,
+        "within_5y": 0.8434782608695652,
+        "tail_45plus_macro_mae": 7.1886687858684635,
+        "historical_tail_30plus_macro_mae": 5.89910475923731
+      },
+      "unchanged_config_and_predictions": true,
+      "preflight_batch16_peak_allocated_bytes": 4529532928
+    },
+    {
+      "variant": "dualview_320",
+      "run_id": "bb346444",
+      "restored_payloads": 10,
+      "metrics": {
+        "mae": 2.5247440293906394,
+        "rmse": 3.6160395932869913,
+        "r2": 0.9298096300815717,
+        "bias": -0.27795182932978074,
+        "macro_mae": 3.3302529244976733,
+        "prediction_std": 13.081927225744273,
+        "n": 345,
+        "within_1y": 0.34202898550724636,
+        "within_2y": 0.5594202898550724,
+        "within_5y": 0.8492753623188406,
+        "tail_45plus_macro_mae": 6.307425437102446,
+        "historical_tail_30plus_macro_mae": 5.384126572518258
+      },
+      "unchanged_config_and_predictions": true,
+      "preflight_batch16_peak_allocated_bytes": 8566200320
+    }
+  ],
+  "global_oof_payloads": 16,
+  "preflight_reused_without_scientific_change": true,
+  "holdout_evaluated": false,
+  "new_training_performed": false
+}

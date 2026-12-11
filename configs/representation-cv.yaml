@@ -103,7 +103,9 @@ fold0:
     run_id: bb346444
     artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-representation-dualview_320-f0-bb346444:v0
     checksums_sha256: e0a5e3f01c285ae5cb0133ad0dcff832d6e410414c5a9dccaaa1ca46ee51670e
-reuse_verification: null
+reuse_verification:
+  path: configs/representation-cv-reuse.json
+  sha256: 978852f0acce68c5a17183b484fb1c8d7cc35a90b9d03a138fe55968de7d2e8e
 source_sha256:
   src/dental_age/representation_cv.py: 029b1271307493ee4b20559e12d2d588d8344bd4ded409c43b4199ae74454a93
   src/dental_age/representation_cv_training.py: 5823ee9d8c7fea51275349e3066c264d4ba6afd6730ce460978d9e04feccf38c

@@ -51,8 +51,12 @@ control:
   run_id: 9b44322d
   artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0
   checksums_sha256: f3bc731aa6ab6f9b351c58733828fd5aca91067588d03a60f95ab801000f8234
-geometry_audit: null
-visual_review: null
+geometry_audit:
+  path: configs/representation-geometry-audit.json
+  sha256: 2e21a0552e85e4dad809cf37adaa514f994763a43901c41cb18e727dc97798cf
+visual_review:
+  path: configs/representation-visual-review.json
+  sha256: 4bcfb42e1d7fd4b08e3f824c8000eff05ca9168af37edb31987b690629fbfb2b
 preflight: null
 source_sha256:
   src/dental_age/representation.py: 6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96

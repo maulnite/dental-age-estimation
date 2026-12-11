@@ -1,0 +1,74 @@
+{
+  "created_at": "2026-12-11T08:40:57.510390+00:00",
+  "git": {
+    "commit": "df94db0be1c0f3b3b41d2523c481bf7fc3d8e59d",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/representation.py": "6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96",
+    "src/dental_age/representation_study.py": "505efbe546c8aa0496125e4d9135cdecca8bdb40bd670e626dc8f15c43a5821f",
+    "src/dental_age/representation_training.py": "f6690c3a3ebb683b7a525a466f49f219ade20b665c48dfcf5973ad4f5dc10b07",
+    "scripts/audit_representation_geometry.py": "360bf15485a34b45e2dca3a5768ab6b90935c1b3ad5b9547331929b587797e7c",
+    "scripts/preflight_representation.py": "95c63f4be8f58111883440c08f41db2adbfe79a8240759fc59302bac0442890c",
+    "scripts/representation_job.py": "20ab79d52617be348fb8d59f39f24daebc51d87b04cefeac35af9d2e29ca4701",
+    "scripts/run_representation_screen.py": "c5400814ea19193a1206e94e8bc9d835eb1db03c50ad69c866c0a24b904ee5a1",
+    "scripts/status_representation_screen.py": "d7a4cf17053b90e9b8337a5b8420a396727a761669250fcba0e9c1b499ece177"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "train_n": 1382,
+  "validation_n": 345,
+  "private_training_examples_per_site": 8,
+  "control": {
+    "model_id": "convnext_tiny_dinov3",
+    "run_id": "9b44322d",
+    "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/server-convnext-lr-convnext_tiny_dinov3-f0-9b44322d:v0",
+    "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/9b44322d",
+    "directory": "runs/convnext-lr-followup-v1/jobs/lower-lr-convnext_tiny_dinov3-f0",
+    "best_epoch": 18,
+    "completed_epochs": 20,
+    "prediction_std": 12.78776472906364,
+    "prediction_unique": 336,
+    "optimizer_updates": 1735,
+    "amp_skips": 5,
+    "metrics": {
+      "mae": 2.587134222500566,
+      "rmse": 3.7822368079802096,
+      "r2": 0.9232093027997562,
+      "bias": -0.2423701687135556,
+      "macro_mae": 3.621226585404757,
+      "prediction_std": 12.78776472906364,
+      "n": 345,
+      "within_1y": 0.3188405797101449,
+      "within_2y": 0.5449275362318841,
+      "within_5y": 0.855072463768116,
+      "tail_45plus_macro_mae": 7.130680338112084,
+      "historical_tail_30plus_macro_mae": 5.9062515379549625
+    },
+    "variant": "stretch_256",
+    "restored_payloads": 10
+  },
+  "control_augmented_tensor_pairs_bitwise_equal": 120,
+  "dual_global_tensor_and_rng_pairs_bitwise_equal": 12,
+  "radiographs_uploaded": false,
+  "visual_review_required_before_launch": true,
+  "all_passed": true
+}

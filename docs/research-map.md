@@ -101,10 +101,14 @@ source checks pass; see the [full report](results/2026-12-11-representation-scre
 sigmoid screening MAE **2.4935** versus learned constant **2.5127** and fixed
 50/50 **2.4970**, with a primary conditional interval crossing zero. All 20
 rules, 15 intervals and 62 new/parent payloads independently verify; no new
-image training occurred. [Matched 08E five-fold continuation](representation-cv-protocol.md)
-is now running in a detached session: two verified fold-0 reuses and eight
-new sequential single/dual-view jobs. The [launch record](results/2026-12-11-representation-cv-launch.md)
-documents 191 passing tests, the reuse audit and first committed checkpoint.
+image training occurred. [Matched 08E five-fold continuation](results/2026-12-11-representation-fivefold.md)
+also completed: dual-view OOF MAE **2.7528** versus matched letterbox **2.8728**,
+with the primary conditional interval below zero. Fixed global+dual 50/50
+reaches **2.6805**, improves the global control in every fold, and beats the
+historical fixed gate in overall MAE. All eight new jobs, two fold-0 reuses,
+141 restored payloads and 15 finished cloud runs verify. The 191 pre-training
+tests and reuse audit passed. A separately frozen 08F fusion study is next;
+it has not started.
 Multi-seed work remains deferred; these are not exact
 historical-score replays or fully nested estimates.
 
@@ -127,8 +131,10 @@ historical-score replays or fully nested estimates.
    08C representation screening is complete as a separate single-fold family.
    08D age-dependent versus constant cross-fitted expert mixing is complete;
    its extra gain over fixed mixing is small and uncertain.
-   08E is now running under its separately frozen, matched single/dual
-   five-fold protocol. No later fusion/specialist phase starts automatically.
+   08E is complete under its matched single/dual five-fold protocol, including
+   fixed fusion and the historical fixed gate. Next is a separately specified
+   08F cross-fitted fusion study with fixed global+dual as its control.
+   No later fusion/specialist phase starts automatically.
 6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
    are verified. Do not run all historical training by default.
 

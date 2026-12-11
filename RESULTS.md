@@ -1,5 +1,38 @@
 # Experiment results
 
+## Stage 08E matched representation five-fold CV — completed
+
+Eight new sequential jobs and two verified 08C fold-0 reuses cover all
+1,727 development images, with training seed 20260903. Both representations
+use the frozen 320 × 640/low-LR recipe; all fusion parameters are fixed.
+
+| Method | OOF MAE | RMSE | Macro MAE | 45+ macro MAE |
+| :-- | --: | --: | --: | --: |
+| DINOv3 stretch 256 | 2.8154 | 4.2761 | 3.7107 | 7.0195 |
+| DINOv3 letterbox 320 | 2.8728 | 4.4030 | 3.7456 | 7.1243 |
+| DINOv3 dual-view 320 | 2.7528 | 4.0429 | 3.4911 | 6.5093 |
+| Global ConvNeXt 50/50 | 2.7593 | 4.1171 | 3.5520 | 6.6129 |
+| Stretch + dual 50/50 | 2.7092 | 4.0352 | 3.5317 | 6.7050 |
+| Global + dual 50/50 | **2.6805** | **3.9696** | **3.4501** | 6.4879 |
+| Historical fixed sigmoid | 2.7602 | 4.1056 | 3.4972 | **6.4513** |
+
+Primary dual minus letterbox: **−0.1200 years**, conditional grouped CI
+**[−0.2094, −0.0372]**. Dual improves four of five folds. Fixed global+dual
+improves the global control in every fold: pooled delta **−0.0787**,
+secondary conditional CI **[−0.1203, −0.0363]**. Its interval versus dual is
+also below zero. The historical gate has higher MAE than the fixed blend.
+All secondary intervals are unadjusted and omit fitting/selection uncertainty.
+
+The new blend's point estimate is 0.0382 below the earlier simplex's 2.7188;
+that cross-family comparison is contextual, not a predeclared paired test.
+All **141 restored payloads**, seven formulas, metric tables and nine
+intervals verify; all 15 cloud runs finished. The eight new jobs completed
+20 epochs each. These remain development estimates after fold-0 screening.
+
+**[Full report](docs/results/2026-12-11-representation-fivefold.md) · [Frozen protocol](docs/representation-cv-protocol.md) · [W&B 1eu04w0t](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/1eu04w0t)**
+
+![Five-fold representation and fixed fusion results](docs/assets/representation-fivefold.svg)
+
 ## Stage 08D grouped expert gating — completed
 
 Four rule families were cross-fitted on saved stretch/dual-view predictions,

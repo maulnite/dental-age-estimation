@@ -359,12 +359,11 @@ aggregate reports, figures and verification summaries.
 
 ## Stage 08E detached five-fold continuation
 
-The [08E protocol](representation-cv-protocol.md) reuses both 08C fold-0
-representations and trains eight sequential jobs on folds 1–4. Run the
-launcher once, from clean Git, after its reuse audit has been pinned:
+The [08E queue](results/2026-12-11-representation-fivefold.md) completed and
+independently verified on 2026-12-11 at 15:38:04 UTC. Eight new jobs and two
+reused fold-0 models cover all development folds. Inspect this existing queue:
 
 ```bash
-.venv/bin/python scripts/launch_representation_cv.py
 .venv/bin/python scripts/status_representation_cv.py
 tail -n 20 runs/stage08e-representation-fivefold-v1/controller.log
 tail -n 20 runs/stage08e-representation-fivefold-v1/logs/letterbox_320-f1.log

@@ -24,17 +24,22 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Now running, 2026-12-11:** stage **08E matched five-fold representation CV**
-continues letterbox-320 and dual-view-320 with seed **20260903**. Two verified
-fold-0 models are reused; **eight new training jobs** run sequentially in a
-detached session. All **191 tests** and the 36-payload reuse audit pass; the
-first new run has real optimizer updates and a committed cloud checkpoint.
-Fixed blends and the historical fixed sigmoid are evaluated after all folds;
-learned fusion remains a later stage. See the [frozen protocol](docs/representation-cv-protocol.md),
-[launch verification](docs/results/2026-12-11-representation-cv-launch.md) and
-[first live W&B run](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/60955e11).
+**Latest completed result, 2026-12-11:** stage **08E matched five-fold
+representation CV** reaches OOF MAE **2.6805 years** with fixed 50/50
+global ConvNeXt + dual-view fusion. Dual-view alone reaches **2.7528** versus
+matched letterbox **2.8728**; the primary difference is **−0.1200 years**,
+conditional grouped CI **[−0.2094, −0.0372]**. The fixed blend improves the
+global control in every fold; the historical fixed gate does not improve its
+overall MAE. All eight new jobs completed, two fold-0 models were reused,
+and **141 restored payloads / 15 finished cloud runs** verify. One seed,
+**1,727 development images**, no new holdout claim or learned fusion.
+See the [full report and limits](docs/results/2026-12-11-representation-fivefold.md),
+[frozen protocol](docs/representation-cv-protocol.md) and
+[W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/1eu04w0t).
 
-**Latest completed result, 2026-12-11:** stage **08D expert-gating screening**
+![Five-fold representation and fixed fusion results](docs/assets/representation-fivefold.svg)
+
+**Preceding result, 2026-12-11:** stage **08D expert-gating screening**
 reaches sigmoid MAE **2.4935 years**, versus learned constant mixing **2.5127**
 and fixed 50/50 **2.4970**. Its primary conditional difference **−0.0192**,
 CI **[−0.0549,+0.0179]**, crosses zero; the extra gain over fixed mixing is

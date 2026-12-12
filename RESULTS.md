@@ -1,5 +1,18 @@
 # Experiment results
 
+## In progress — IIUM source-only LR intervention
+
+One detached job changes backbone LR **3e-5 → 3e-6**, with the failed IIUM
+run retained as its control. Original trainer, head LR 2e-4, seed 20260903,
+data, initialization and selection remain matched. All 296 tests and the
+training-only A100 preflight pass. Source-validation MAE is primary; epoch 1
+has MAE **4.8954**, prediction SD **10.7090**, 62 successful updates/six AMP
+skips and a verified cloud checkpoint. Final scores and recovery status are
+pending. No additional seed, FKG training,
+full CV or historical-holdout evaluation.
+
+**[Launch and monitor](docs/results/2026-12-12-iium-lr-repair-launch.md) · [Protocol](docs/iium-lr-repair-protocol.md) · [W&B vvse0sii](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vvse0sii)**
+
 ## Saved cross-site checkpoint audit — completed
 
 FP32 inference preserves IIUM's near-collapse. These are **the same 270 IIUM

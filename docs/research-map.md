@@ -172,6 +172,11 @@ buffers/AdamW counters match; bounded gradients remain connected. All 282
 pre-audit tests, 1,620 predictions, 192 matrices and ten new restored numeric
 payloads verify. No model-state change or optimizer update occurred. A
 separately frozen source-only IIUM optimization intervention is the next
-question; no rescue, additional seed or later suite has been launched.
+question. Following authorization, the
+[single-factor IIUM intervention](results/2026-12-12-iium-lr-repair-launch.md)
+is now running in the background: backbone LR 3e-5 → 3e-6, original pretrained
+restart, saved failed control, same trainer/seed/source-only data and
+selection. All 296 tests and A100 preflight pass. Final recovery and scores
+are pending; no additional seed, full CV or later suite is launched.
 
 See `experiment-ledger.md` for what actually ran on this server.

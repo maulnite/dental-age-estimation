@@ -1,0 +1,304 @@
+{
+  "all_passed": true,
+  "created_at": "2026-12-12T12:20:49.073808+00:00",
+  "git": {
+    "commit": "111cc7037cb6ec4493446dd9dd4a755ba3ae8000",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "scripts/audit_representation_geometry.py": "360bf15485a34b45e2dca3a5768ab6b90935c1b3ad5b9547331929b587797e7c",
+    "scripts/backbone_job.py": "4e7c8de4bc941b5eae004cc59a5bf874bac834b8f087aabcfe097781fd0e6ceb",
+    "scripts/convnext_lr_job.py": "057ab1eb8d24c5670238b51a130e4ac66644abd0ef4e4671ee745fe47ffd6895",
+    "scripts/cross_site_job.py": "6cfa25404b09fa955590f0d6e683fb2783c5874124334df0dec1421a4e8bdfc9",
+    "scripts/launch_backbone_study.py": "898a80e7cf3ca57fa5dcf523c1922595fb7e6d3d90fb01ab2b46d65f67c07fad",
+    "scripts/launch_convnext_lr.py": "5dd37742b3a81d4a6829f936d906f5605ce5da6f27d63db677faecff15150a60",
+    "scripts/launch_cross_site.py": "93b6b0a4e4627aac5849d011d9f726cd8dae46db535d170948ccbbe84942420d",
+    "scripts/preflight_backbones.py": "b661a25a5a9505069256993c72c76cd3e776bd5e8ef6561fa56b5f524b5de727",
+    "scripts/preflight_convnext_lr.py": "ce5e5050e19279ef3c6fdcf195313b204e01b266e60fa8948d8b3342f290753c",
+    "scripts/preflight_cross_site.py": "e625c33a0b6d5fe9b791d685ce20b8742c3ed57c68ed1d3cd080cb5617d22dbe",
+    "scripts/preflight_representation.py": "95c63f4be8f58111883440c08f41db2adbfe79a8240759fc59302bac0442890c",
+    "scripts/prepare_backbone_weights.py": "e25b5cd2a728870216b8c4c9c3e37026a1066f78812d731d129f8c9f6fb7000e",
+    "scripts/representation_job.py": "20ab79d52617be348fb8d59f39f24daebc51d87b04cefeac35af9d2e29ca4701",
+    "scripts/restore_run.py": "c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51",
+    "scripts/run_backbone_study.py": "03bc5df39e039c14a36eae3faba4aa6876ee7ef5e1c6ef8a035ff392d60886a3",
+    "scripts/run_convnext_lr.py": "f54998edd03a27217e75a9daf1cc8e73f11ad716904225a0834be2bd5403c73d",
+    "scripts/run_cross_site.py": "e542586b5176e390163256939d298aec13f43e68be9677de53e27f69d370c977",
+    "scripts/run_representation_screen.py": "c5400814ea19193a1206e94e8bc9d835eb1db03c50ad69c866c0a24b904ee5a1",
+    "scripts/status_backbone_study.py": "dc7be539cddf1d82318e76a4b53f90f871407df0d7b87cddedd75e6632bd98b5",
+    "scripts/status_convnext_lr.py": "76cf34bafddc89ed7403e8bd4e07d0dd97a02788507a119eef1e6e3da85da16a",
+    "scripts/status_cross_site.py": "92c8089be574ca58533ca924f9404e808ccc8261d776632976a5a214990c0dd6",
+    "scripts/status_representation_screen.py": "d7a4cf17053b90e9b8337a5b8420a396727a761669250fcba0e9c1b499ece177",
+    "scripts/verify_cross_site.py": "cb0daa4e2d1a72e80f19cc3e36d957b592400bda4bfc5c420e2162d221b0684e",
+    "scripts/verify_crossfitted_ensemble.py": "6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd",
+    "src/dental_age/__init__.py": "29eee518b68756b5f51113c0c875d87191c9611f77821a9f47c429cb8445eb59",
+    "src/dental_age/backbone_probes.py": "85b74fb19fd87b8e50dcd652d91e02f21a1b560449d7f3f9f4eb99aaecf52730",
+    "src/dental_age/backbone_reporting.py": "85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88",
+    "src/dental_age/backbone_study.py": "77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f",
+    "src/dental_age/backbone_training.py": "3718227250300f3d5cc81487f89ce14b180e471b07312c52915de5d300ee6e4a",
+    "src/dental_age/backbones.py": "8de76e3cb822b0a5a38c77f8598f379cc77b7cb1c290b71cb24a6d1850994308",
+    "src/dental_age/cli.py": "112018a63d6dc185505dfae83a123b0a6cc076b3bd8c304f2ffb4f05e9d9ac2f",
+    "src/dental_age/convnext_lr.py": "f0cb0b52a46a0892ca58fd900cd64d87a5f065e83d3b3dee53942618361732af",
+    "src/dental_age/convnext_lr_training.py": "99750a4f3ae6d865c4fb0fb099ba9e9a13e53c714052889b5acdfdf298f2cf0a",
+    "src/dental_age/cross_site.py": "ea2960c1ff8f975388696ee54ada69b9269f96624879e1a29bb05a5ab09235ab",
+    "src/dental_age/cross_site_training.py": "7813c97646bc682af6735ef490898765e9dc49c996743944785237ed11f411d9",
+    "src/dental_age/cross_validation.py": "6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953",
+    "src/dental_age/data.py": "95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32",
+    "src/dental_age/metrics.py": "a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e",
+    "src/dental_age/pixel_cache.py": "467abb8fc3ed3cc9005de97e66ae10026951578020ec6c5ffd5cbdda24dd3717",
+    "src/dental_age/provenance.py": "9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb",
+    "src/dental_age/representation.py": "6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96",
+    "src/dental_age/representation_study.py": "505efbe546c8aa0496125e4d9135cdecca8bdb40bd670e626dc8f15c43a5821f",
+    "src/dental_age/representation_training.py": "f6690c3a3ebb683b7a525a466f49f219ade20b665c48dfcf5973ad4f5dc10b07",
+    "src/dental_age/stable_attention.py": "ac6411a008a9f8ec5e0f8e3ed45b0d5b006b11fd5c79b9104ff59b1173d619f3",
+    "src/dental_age/three_model_ensemble.py": "aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a",
+    "src/dental_age/tracking.py": "823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23",
+    "src/dental_age/training.py": "3d7e524c71ef60aaa4ea7dd39f88bbf2cf59fddc9613df7ead06c8f71f84b9f6"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "seed": 20260903,
+  "split_audit": {
+    "fkg_to_iium": {
+      "source": "fkg_ub",
+      "target": "iium",
+      "source_training_standardization": {
+        "mean": 23.962987012987014,
+        "std": 14.338217768208168
+      },
+      "source_training_median": 22.5,
+      "common_observed_age_bins": [
+        "0–10",
+        "10–18",
+        "18–30",
+        "30–45",
+        "45–60"
+      ],
+      "partitions": {
+        "train": {
+          "n": 308,
+          "groups": 307,
+          "membership_sha256": "001ab9d50aa4f4ccef68720dd0b8aa4f2677e58242861ca583a2b50953d3518c",
+          "minimum_age": 3.4,
+          "maximum_age": 72.1,
+          "age_bins": {
+            "0–10": 63,
+            "10–18": 26,
+            "18–30": 150,
+            "30–45": 36,
+            "45–60": 26,
+            "60+": 7
+          },
+          "outside_source_training_age_range": 0
+        },
+        "source_validation": {
+          "n": 75,
+          "groups": 75,
+          "membership_sha256": "ac924f0134a8adbd1b89ceecf32788c4a95e9d6af67db49861f93170679ba6f8",
+          "minimum_age": 4.9,
+          "maximum_age": 58.6,
+          "age_bins": {
+            "0–10": 15,
+            "10–18": 6,
+            "18–30": 36,
+            "30–45": 9,
+            "45–60": 9,
+            "60+": 0
+          },
+          "outside_source_training_age_range": 0
+        },
+        "target": {
+          "n": 270,
+          "groups": 266,
+          "membership_sha256": "092e4e688b3c24aa1caff82320278e860b684daceab5805c2c472af8cf5cdcf6",
+          "minimum_age": 5.0,
+          "maximum_age": 75.3,
+          "age_bins": {
+            "0–10": 9,
+            "10–18": 26,
+            "18–30": 136,
+            "30–45": 63,
+            "45–60": 28,
+            "60+": 8
+          },
+          "outside_source_training_age_range": 1
+        }
+      }
+    },
+    "iium_to_fkg": {
+      "source": "iium",
+      "target": "fkg_ub",
+      "source_training_standardization": {
+        "mean": 29.41024208566108,
+        "std": 14.02973235226183
+      },
+      "source_training_median": 25.799999999999997,
+      "common_observed_age_bins": [
+        "0–10",
+        "10–18",
+        "18–30",
+        "30–45",
+        "45–60"
+      ],
+      "partitions": {
+        "train": {
+          "n": 1074,
+          "groups": 1060,
+          "membership_sha256": "a10627fc9a0bbb97b72a2162a8cf53d6769b8473ecbf547a4d55dac35a5b9f97",
+          "minimum_age": 4.0,
+          "maximum_age": 78.3,
+          "age_bins": {
+            "0–10": 58,
+            "10–18": 106,
+            "18–30": 472,
+            "30–45": 292,
+            "45–60": 103,
+            "60+": 43
+          },
+          "outside_source_training_age_range": 0
+        },
+        "source_validation": {
+          "n": 270,
+          "groups": 266,
+          "membership_sha256": "092e4e688b3c24aa1caff82320278e860b684daceab5805c2c472af8cf5cdcf6",
+          "minimum_age": 5.0,
+          "maximum_age": 75.3,
+          "age_bins": {
+            "0–10": 9,
+            "10–18": 26,
+            "18–30": 136,
+            "30–45": 63,
+            "45–60": 28,
+            "60+": 8
+          },
+          "outside_source_training_age_range": 0
+        },
+        "target": {
+          "n": 75,
+          "groups": 75,
+          "membership_sha256": "ac924f0134a8adbd1b89ceecf32788c4a95e9d6af67db49861f93170679ba6f8",
+          "minimum_age": 4.9,
+          "maximum_age": 58.6,
+          "age_bins": {
+            "0–10": 15,
+            "10–18": 6,
+            "18–30": 36,
+            "30–45": 9,
+            "45–60": 9,
+            "60+": 0
+          },
+          "outside_source_training_age_range": 0
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "direction": "fkg_to_iium",
+      "batch_size": 2,
+      "source_training_standardization": {
+        "mean": 23.962987012987014,
+        "std": 14.338217768208168
+      },
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_training_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 1551025664
+    },
+    {
+      "direction": "fkg_to_iium",
+      "batch_size": 8,
+      "source_training_standardization": {
+        "mean": 23.962987012987014,
+        "std": 14.338217768208168
+      },
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_training_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 4589578240
+    },
+    {
+      "direction": "fkg_to_iium",
+      "batch_size": 16,
+      "source_training_standardization": {
+        "mean": 23.962987012987014,
+        "std": 14.338217768208168
+      },
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_training_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 8675584000
+    },
+    {
+      "direction": "iium_to_fkg",
+      "batch_size": 2,
+      "source_training_standardization": {
+        "mean": 29.41024208566108,
+        "std": 14.02973235226183
+      },
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_training_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 1551025664
+    },
+    {
+      "direction": "iium_to_fkg",
+      "batch_size": 8,
+      "source_training_standardization": {
+        "mean": 29.41024208566108,
+        "std": 14.02973235226183
+      },
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_training_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 4589578240
+    },
+    {
+      "direction": "iium_to_fkg",
+      "batch_size": 16,
+      "source_training_standardization": {
+        "mean": 29.41024208566108,
+        "std": 14.02973235226183
+      },
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_training_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 8675584000
+    }
+  ],
+  "initialization_backbone_sha256": {
+    "fkg_to_iium": "9fa205243f9d6d46437605008000aace63d6387df308ed620609417bbd6100fa",
+    "iium_to_fkg": "9fa205243f9d6d46437605008000aace63d6387df308ed620609417bbd6100fa"
+  },
+  "no_target_inference_or_candidate_selection": true,
+  "holdout_evaluated": false
+}

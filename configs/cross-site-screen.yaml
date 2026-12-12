@@ -51,7 +51,13 @@ environment_packages:
   wandb: 0.23.1
   huggingface-hub: 0.36.2
   pytest: 8.4.2
-preflight: null
+preflight:
+  path: configs/cross-site-preflight.json
+  sha256: e43403c81342f129f122b7338d2f669dc6e4ca87ff26b27c8b971a95c26f7659
+  directory: runs/cross-site-preflight-v1
+  run_id: hkteq6a2
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/cross-site-preflight-v1:v0
+  checksums_sha256: dce9442048615fde47f6854a0a84f6c532fb9b37c55faec5ca4fdc884ccd3387
 template_sha256: 9da6016e33df29b2643c3d2acedb82153d64ad44742dc729f4d643ea2cd2b2b8
 weights_manifest_sha256: d050016887d811767917b3c57103c1d1af7a9af4afe104cf9d6fbe909cfb7dc3
 historical_reference_sha256: eb4f0eeeda369c0c3e6bef6dd52d9f193563524119534de082ff58350491e978

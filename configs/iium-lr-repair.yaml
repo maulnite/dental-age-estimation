@@ -43,4 +43,8 @@ source_sha256:
   tests/test_iium_lr_repair.py: efbc9a61704fba3e7e723ba9570240e5f00161a848bac34d11d4b20af57cb5d6
 preflight:
   path: configs/iium-lr-repair-preflight.json
-  sha256: null
+  sha256: f80e0c44720334f1913096b8227a70213f06f7c64173de971de7387ea5fd737d
+  directory: runs/iium-lr-repair-preflight-v1
+  run_id: ilsw2nuc
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/iium-lr-repair-preflight-v1:v0
+  checksums_sha256: d5142de8e11d4505174a24fb4cf29800070d28afbc961d4f94a9574526ff8de6

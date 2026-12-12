@@ -64,5 +64,14 @@ experiment, preserving the original failed run and seed.
 ```bash
 .venv/bin/python scripts/audit_cross_site_collapse.py
 .venv/bin/python scripts/restore_run.py RUN_ID --config configs/cross-site-collapse-audit.yaml
-.venv/bin/python scripts/verify_cross_site_audit.py
+.venv/bin/python scripts/verify_cross_site_audit_v2.py
 ```
+
+**Verification-only amendment:** the frozen v1 verifier called a legacy
+training-result helper that requires `holdout_evaluated` in `result.json`.
+This audit records the flag in its immutable `summary.json`. The additive
+v2 verifier checks both local/downloaded checksum manifests and those summary
+scope flags directly, then performs the same CPU numeric reconstruction.
+Original sources, configuration, result files and W&B bundle remain intact;
+no inference or training is repeated for this schema correction. The proof
+records both the original computation commit and the v2 verifier identity.

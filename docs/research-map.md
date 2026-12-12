@@ -182,16 +182,20 @@ pass; target underestimation and older-age errors persist. All 296 pre-run
 tests, A100 preflight, 20 independent epoch reconstructions and 37 restored
 payloads/four finished runs verify.
 
-**Active family, 2026-12-12:** the separately frozen
-[Stage 04 photometric style screen](style-screen-protocol.md) reuses this
+**Completed family, 2026-12-12:** the separately frozen
+[Stage 04 photometric style screen](results/2026-12-12-style-screen.md) reuses this
 viable IIUM control and trains exactly one new IIUM → FKG arm, seed 20260903.
 Only the brightness/contrast/gamma package changes; dual-view geometry,
 low LR, source-only fitting and source-MAE checkpoint selection stay fixed.
-The single primary exploratory contrast is target macro MAE, after source
-selection, against the control's 6.3763. All 311 tests and the cloud-restored
-four-payload A100 preflight pass. The [detached run 8hxdeato](results/2026-12-12-style-screen-launch.md)
-is running, with automatic final backup and independent verification.
-Final scores pending. No additional seed, full CV, historical holdout,
-CORAL/DANN or subsequent training suite is launched.
+Selected epoch 14 after 19 completed epochs: source MAE **3.0714**; primary
+FKG target macro MAE **6.3763 → 5.6879**, difference −0.6883, conditional
+group interval [−1.0880,−0.2414]. Target overall MAE improves **5.2965 →
+4.6316**, with residual older-age errors and underestimation. All 311 tests,
+A100 preflight, 19 independent epoch reconstructions and **38 restored
+payloads / four finished runs** verify. Both source-difference intervals
+cross zero. This remains a single-seed exploratory result on previously
+evaluated development data; training/selection uncertainty is excluded.
+No additional seed, full CV, historical holdout, CORAL/DANN, normalization
+method or subsequent training suite is launched.
 
 See `experiment-ledger.md` for what actually ran on this server.

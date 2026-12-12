@@ -1,5 +1,12 @@
 # Stage 04 photometric style screen — running
 
+**Completed update:** the [verified final report](2026-12-12-style-screen.md)
+records completion at **18:35:58 UTC, 2026-12-12**, selected epoch 14 after
+19 epochs, source MAE 3.0714 and target MAE 4.6316. Primary target macro MAE
+improves 6.3763 → 5.6879, conditional group interval for the difference
+[−1.0880,−0.2414]. All 38 restored payloads/four finished cloud runs verify.
+The record below preserves the launch witness and information available then.
+
 **One new training job is running in the background; final scores are pending.**
 This Notebook-04-inspired comparison asks whether training brightness,
 contrast and gamma variation improves transfer from IIUM to FKG UB.

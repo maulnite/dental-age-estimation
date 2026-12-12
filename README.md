@@ -24,16 +24,21 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Running, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen-launch.md)
-trains one IIUM → FKG arm against the recovered low-LR control. Only training
-brightness/contrast/gamma changes; geometry, source-only selection, seed
-20260903 and all other scientific controls stay fixed. All **311 tests** and
-the restored A100 batch-2/16 preflight pass. Training runs in a detached
-background session with checkpoint backup and automatic final verification.
-Primary exploratory comparison: FKG target macro MAE against control **6.3763**;
-final results are pending. [Live W&B 8hxdeato](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/8hxdeato).
+**Latest result, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen.md)
+improves the primary FKG target macro MAE **6.3763 → 5.6879**; difference
+**−0.6883 years**, conditional group interval **[−1.0880, −0.2414]**.
+Target overall MAE improves **5.2965 → 4.6316**; source MAE is **3.0714**.
+Only training brightness/contrast/gamma changes against the saved viable
+IIUM control, with seed 20260903 and source-only checkpoint selection fixed.
+Nineteen epochs, selected epoch 14, **33 min 38 s** end to end. All **311
+pre-execution tests**, A100 preflight, **38 restored payloads / four finished
+runs** and independent verification pass. Older-age errors remain large;
+this is an exploratory development result with one seed. No subsequent
+training is launched. [W&B summary 5293j7yo](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/5293j7yo).
 
-**Latest completed result, 2026-12-12:** the [IIUM source-only LR intervention](docs/results/2026-12-12-iium-lr-repair.md)
+![Source learning and target age-bin errors](docs/assets/style-screen.svg)
+
+**Preceding result, 2026-12-12:** the [IIUM source-only LR intervention](docs/results/2026-12-12-iium-lr-repair.md)
 meets both registered recovery criteria. Lowering backbone LR **3e-5 → 3e-6**
 with matched controls gives source-validation MAE **3.1835** versus **10.2570**;
 prediction SD is **12.4755 years**, with substantial spread at every epoch.

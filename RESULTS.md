@@ -1,23 +1,35 @@
 # Experiment results
 
-## Stage 04 photometric style screen — running, final comparison pending
+## Stage 04 photometric style screen — completed
 
-One new source-only IIUM → FKG job changes only training brightness/contrast/
-gamma. Recovered run vvse0sii is the saved matched control: source MAE 3.1835,
-target MAE 5.2965, target macro MAE **6.3763**. Backbone LR 3e-6/head 2e-4,
-original pretrained restart, source-only age statistics, seed 20260903,
-dual-view geometry, split and source-MAE checkpoint selection remain fixed.
-The single primary exploratory contrast is target macro MAE, style minus
-control; target overall MAE and two source metrics are secondary.
+Only training brightness/contrast/gamma changes against recovered control
+vvse0sii. Original pretrained restart, backbone LR 3e-6/head 2e-4, seed
+20260903, dual-view geometry, split and source-only selection stay fixed.
 
-All **311 tests** pass; the independent model verifier was rehearsed on
-all 20 saved control epochs. A100 batches 2/16 pass, and all **four numeric
-preflight payloads** were cloud-restored and rehashed. The detached job
-backs up improved checkpoints and automatically restores/reconstructs its
-final model and comparison. Budget: 20 epochs/patience 5, one seed/job.
-Previously evaluated development target; historical holdout excluded.
+| Measure | Control | Style | Role |
+| :-- | --: | --: | :-- |
+| FKG target macro MAE | 6.3763 | **5.6879** | Primary |
+| FKG target overall MAE | 5.2965 | **4.6316** | Secondary |
+| IIUM source MAE | 3.1835 | **3.0714** | Secondary |
+| IIUM source macro MAE | 3.9845 | **3.7586** | Secondary |
 
-**[Launch record](docs/results/2026-12-12-style-screen-launch.md) · [Protocol](docs/style-screen-protocol.md) · [A100 proof](configs/style-screen-preflight.json) · [Live W&B 8hxdeato](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/8hxdeato)**
+The primary difference is **−0.6883 years**, conditional paired-group 95%
+interval **[−1.0880, −0.2414]**; 998/1,000 valid macro draws. Target MAE
+difference is −0.6649, interval [−0.9599,−0.3845]. Both source intervals
+cross zero. Checkpoints are selected by IIUM source MAE alone: style epoch
+14, early stopping at 19 epochs. FKG target is scored afterwards, on the
+same previously evaluated 75 development images. Target bias **−3.4382**
+and 45+ macro MAE **12.5822** show residual limitations.
+
+**33 min 38 s** end to end, 1,286 real updates/six AMP skips; all **311
+pre-execution tests**, A100 preflight, independent 19-epoch reconstruction
+and **38 restored payloads / four finished cloud runs** verify. Intervals
+condition on selected checkpoints and omit seed/selection/adaptive-history
+uncertainty. One seed, no historical holdout or automatic further training.
+
+**[Full report](docs/results/2026-12-12-style-screen.md) · [Protocol](docs/style-screen-protocol.md) · [Proof](docs/results/style-screen-verification.json) · [W&B 5293j7yo](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/5293j7yo)**
+
+![Source learning and target age-bin errors](docs/assets/style-screen.svg)
 
 ## IIUM source-only LR intervention — completed, recovery criteria pass
 

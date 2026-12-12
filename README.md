@@ -24,12 +24,26 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest result, 2026-12-12:** [source-only cross-site screening](docs/results/2026-12-12-cross-site-screen.md)
+**Latest result, 2026-12-12:** the [saved-checkpoint cross-site audit](docs/results/2026-12-12-cross-site-collapse-audit.md)
+finds that **FP32 inference preserves IIUM's near-constant predictions**.
+On a fixed 12-image training panel, feature variation already shrinks in the
+late backbone: IIUM-best global pooled SD is **0.754% of pretrained**;
+IIUM-last is **0.0475%**. Age buffers/optimizer counters match, gradients
+remain connected, and all model states are unchanged by the audit. The
+training cause still needs a controlled intervention. All **282 pre-execution
+tests**, **1,620 prediction replays**, **192 feature matrices** and **ten
+downloaded numeric payloads** verify. Zero new optimizer updates; no rescue,
+additional seed or holdout evaluation. [W&B bo6zqusa](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bo6zqusa).
+
+![Cross-site feature variation audit](docs/assets/cross-site-collapse-audit.svg)
+
+**Preceding result, 2026-12-12:** [source-only cross-site screening](docs/results/2026-12-12-cross-site-screen.md)
 completed in **29 min 40 s**. FKG UB → IIUM has source MAE **2.2762** and
 target MAE **4.8875**. The reverse model has **near-constant predictions
 already on IIUM source validation** (SD 0.00218 years), so its target MAE
 9.7021 does not establish a learned model's transfer performance. Both valid
-outcomes are retained; the cause of near-collapse requires a technical audit.
+outcomes are retained; the subsequent technical audit above localizes the
+representation failure while its training cause remains open.
 All **277 pre-launch tests**, preflight and independent reconstruction pass;
 **41 restored payloads / four finished cloud runs** verify. Checkpoints were
 selected using source validation only. Historical holdout remains excluded;

@@ -164,7 +164,14 @@ source MAE 2.2762 / IIUM target MAE 4.8875. The IIUM-only model is nearly
 constant already on source validation (prediction SD 0.00218); its FKG target
 MAE 9.7021 does not establish learned transfer performance. All 26 epoch
 reconstructions, 41 restored payloads and four finished runs verify; 277
-pre-launch tests passed. Audit the saved IIUM model before domain-adaptation
-claims; no rescue, additional seed or later suite has been launched.
+pre-launch tests passed. The subsequent
+[saved-checkpoint audit](results/2026-12-12-cross-site-collapse-audit.md)
+also completed: FP32 preserves near-collapse, with variation already shrinking
+in the late backbone on 12 hash-selected IIUM training images. Source-age
+buffers/AdamW counters match; bounded gradients remain connected. All 282
+pre-audit tests, 1,620 predictions, 192 matrices and ten new restored numeric
+payloads verify. No model-state change or optimizer update occurred. A
+separately frozen source-only IIUM optimization intervention is the next
+question; no rescue, additional seed or later suite has been launched.
 
 See `experiment-ledger.md` for what actually ran on this server.

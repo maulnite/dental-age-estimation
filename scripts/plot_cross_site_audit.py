@@ -57,6 +57,7 @@ def main():
     destination = Path("docs/assets/cross-site-collapse-audit.svg")
     fig.savefig(destination, metadata={"Date": None}, bbox_inches="tight")
     destination.write_text("\n".join(line.rstrip() for line in destination.read_text().splitlines())+"\n")
+    fig.savefig("artifacts/cross-site-collapse-audit-preview.png", dpi=120, bbox_inches="tight")
     plt.close(fig)
 
 

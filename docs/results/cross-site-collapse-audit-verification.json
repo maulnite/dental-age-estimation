@@ -1,0 +1,2124 @@
+{
+  "all_passed": true,
+  "verified_at": "2026-12-12T16:05:00.718061+00:00",
+  "scope": "cross-site-saved-checkpoint-technical-audit",
+  "run_id": "bo6zqusa",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bo6zqusa",
+  "artifact": "orieabyanm-brawijaya-university/orie-dental-age-estimation/cross-site-collapse-audit-v1:v0",
+  "clean_source_commit": "dcafce61c8446c4a0d32fba0054d61dc9eafb38c",
+  "seed": 20260903,
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "restored_payloads": 10,
+  "cloud_state": "finished",
+  "scores": {
+    "iium_best/amp": {
+      "n": 270,
+      "mae": 10.25700803544786,
+      "prediction_std": 0.0021755989644361884,
+      "min": 22.51183319091797,
+      "max": 22.52553367614746
+    },
+    "iium_best/fp32": {
+      "n": 270,
+      "mae": 10.256900884840222,
+      "prediction_std": 0.002001400399246261,
+      "min": 22.51349830627441,
+      "max": 22.523906707763672
+    },
+    "iium_last/amp": {
+      "n": 270,
+      "mae": 10.448387439869068,
+      "prediction_std": 0.0,
+      "min": 26.75911521911621,
+      "max": 26.75911521911621
+    },
+    "iium_last/fp32": {
+      "n": 270,
+      "mae": 10.448336033291286,
+      "prediction_std": 9.550843169803288e-05,
+      "min": 26.758695602416992,
+      "max": 26.759340286254883
+    },
+    "fkg_best/amp": {
+      "n": 270,
+      "mae": 4.887528667449951,
+      "prediction_std": 12.09413634999555,
+      "min": 8.742633819580078,
+      "max": 60.95671081542969
+    },
+    "fkg_best/fp32": {
+      "n": 270,
+      "mae": 4.887764027206986,
+      "prediction_std": 12.09464079050394,
+      "min": 8.738685607910156,
+      "max": 60.96847534179688
+    }
+  },
+  "precision_differences": {
+    "iium_best": {
+      "max_abs_amp_vs_fp32": 0.0019054412841761348,
+      "mean_abs_amp_vs_fp32": 0.0008444185610167559
+    },
+    "iium_last": {
+      "max_abs_amp_vs_fp32": 0.00041961669921875,
+      "mean_abs_amp_vs_fp32": 9.906203658463529e-05
+    },
+    "fkg_best": {
+      "max_abs_amp_vs_fp32": 0.01805877685546875,
+      "mean_abs_amp_vs_fp32": 0.003296583670156888
+    }
+  },
+  "checkpoint_counters": {
+    "iium_best": {
+      "epoch": 1,
+      "optimizer_updates": 66,
+      "amp_skips": 2,
+      "checkpoint_sha256": "15ed921cd090c0321bc08832bf96411f0b8a89fa8a64372f71d20c1c9a307a76"
+    },
+    "iium_last": {
+      "epoch": 6,
+      "optimizer_updates": 406,
+      "amp_skips": 2,
+      "checkpoint_sha256": "792d9d1d91a5eafb424b42cfdb833d15e55d327fc33877e738c538324e73e38a"
+    },
+    "fkg_best": {
+      "epoch": 15,
+      "optimizer_updates": 296,
+      "amp_skips": 4,
+      "checkpoint_sha256": "5f10d74d5384159911c9040a7f5a38c956a584042294b04410b1755d2f1b8707"
+    }
+  },
+  "feature_statistics": {
+    "initial_iium/amp/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0008565437252862082,
+      "max_coordinate_std": 0.012052928402309595,
+      "varying_coordinates_above_1e_minus6": 90,
+      "rms": 0.02715390258792255
+    },
+    "initial_iium/amp/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.004590160214149275,
+      "max_coordinate_std": 0.025397741313532143,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.13558054183651225
+    },
+    "initial_iium/amp/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002706261789961447,
+      "max_coordinate_std": 0.02188405360213723,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.12937876872092843
+    },
+    "initial_iium/amp/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.05012098418783259,
+      "max_coordinate_std": 1.0672031836018556,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.718957355433664
+    },
+    "initial_iium/amp/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12049681124025913,
+      "max_coordinate_std": 0.3874071461886506,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7970590696120412
+    },
+    "initial_iium/amp/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12049681124025913,
+      "max_coordinate_std": 0.3874071461886506,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7970590696120412
+    },
+    "initial_iium/amp/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12049681124025913,
+      "max_coordinate_std": 0.3874071461886506,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7970590696120412
+    },
+    "initial_iium/amp/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.27180932026481636,
+      "max_coordinate_std": 0.87077962598405,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0758340444430514
+    },
+    "initial_iium/amp/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.27180932026481636,
+      "max_coordinate_std": 0.87077962598405,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0758340444430514
+    },
+    "initial_iium/amp/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.27180932026481636,
+      "max_coordinate_std": 0.87077962598405,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0758340444430514
+    },
+    "initial_iium/amp/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0006281558121662207,
+      "max_coordinate_std": 0.010131119656930762,
+      "varying_coordinates_above_1e_minus6": 95,
+      "rms": 0.030322513923609754
+    },
+    "initial_iium/amp/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.004179503826669846,
+      "max_coordinate_std": 0.0183482620022871,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.13651787724346343
+    },
+    "initial_iium/amp/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002658540201216144,
+      "max_coordinate_std": 0.03231025269639551,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.14105490895458503
+    },
+    "initial_iium/amp/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.05214737064630468,
+      "max_coordinate_std": 1.099950401313498,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.7188878838147543
+    },
+    "initial_iium/amp/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.1253047334303766,
+      "max_coordinate_std": 0.3843078857920418,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.775188109676129
+    },
+    "initial_iium/amp/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.1253047334303766,
+      "max_coordinate_std": 0.3843078857920418,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.775188109676129
+    },
+    "initial_iium/amp/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.1253047334303766,
+      "max_coordinate_std": 0.3843078857920418,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.775188109676129
+    },
+    "initial_iium/amp/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.2995670515829024,
+      "max_coordinate_std": 0.9412632739557503,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0792518379646303
+    },
+    "initial_iium/amp/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.2995670515829024,
+      "max_coordinate_std": 0.9412632739557503,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0792518379646303
+    },
+    "initial_iium/amp/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.2995670515829024,
+      "max_coordinate_std": 0.9412632739557503,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0792518379646303
+    },
+    "initial_iium/amp/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.22621873359014344,
+      "max_coordinate_std": 0.9412632739557503,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 1.7008034121328617
+    },
+    "initial_iium/amp/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.1325952441955801,
+      "max_coordinate_std": 0.5508387812712636,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9999982527009814
+    },
+    "initial_iium/amp/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0,
+      "max_coordinate_std": 0.0,
+      "varying_coordinates_above_1e_minus6": 0,
+      "rms": 0.0
+    },
+    "initial_iium/amp/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0,
+      "max_coordinate_std": 0.0,
+      "varying_coordinates_above_1e_minus6": 0,
+      "rms": 29.410242080688477
+    },
+    "initial_iium/fp32/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0008565773728313198,
+      "max_coordinate_std": 0.012053938945502135,
+      "varying_coordinates_above_1e_minus6": 90,
+      "rms": 0.02715386704994818
+    },
+    "initial_iium/fp32/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.004590213348907271,
+      "max_coordinate_std": 0.02539902632537737,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.13560007292573123
+    },
+    "initial_iium/fp32/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002706378653919946,
+      "max_coordinate_std": 0.021853419558337483,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.12931823636255532
+    },
+    "initial_iium/fp32/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.050113265233928304,
+      "max_coordinate_std": 1.0668312085190446,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.7201076781286755
+    },
+    "initial_iium/fp32/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12051749910164826,
+      "max_coordinate_std": 0.3873068486362798,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7964639906526134
+    },
+    "initial_iium/fp32/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12051749910164826,
+      "max_coordinate_std": 0.3873068486362798,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7964639906526134
+    },
+    "initial_iium/fp32/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12051749910164826,
+      "max_coordinate_std": 0.3873068486362798,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7964639906526134
+    },
+    "initial_iium/fp32/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.27200493647830165,
+      "max_coordinate_std": 0.8711338101414764,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0757697623956433
+    },
+    "initial_iium/fp32/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.27200493647830165,
+      "max_coordinate_std": 0.8711338101414764,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0757697623956433
+    },
+    "initial_iium/fp32/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.27200493647830165,
+      "max_coordinate_std": 0.8711338101414764,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.0757697623956433
+    },
+    "initial_iium/fp32/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0006281943160800574,
+      "max_coordinate_std": 0.010131988045531705,
+      "varying_coordinates_above_1e_minus6": 95,
+      "rms": 0.030324427508306627
+    },
+    "initial_iium/fp32/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.004181347180275925,
+      "max_coordinate_std": 0.0183495523288401,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.13656900428565769
+    },
+    "initial_iium/fp32/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.0026590198102104897,
+      "max_coordinate_std": 0.03228731567761345,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.14102884086612694
+    },
+    "initial_iium/fp32/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.052140505590567536,
+      "max_coordinate_std": 1.098811540587655,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.7196913071437123
+    },
+    "initial_iium/fp32/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12526280721256103,
+      "max_coordinate_std": 0.38387598246259363,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7746303736053941
+    },
+    "initial_iium/fp32/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12526280721256103,
+      "max_coordinate_std": 0.38387598246259363,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7746303736053941
+    },
+    "initial_iium/fp32/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.12526280721256103,
+      "max_coordinate_std": 0.38387598246259363,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.7746303736053941
+    },
+    "initial_iium/fp32/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.2997469082060386,
+      "max_coordinate_std": 0.9427394966217422,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.07920470134973
+    },
+    "initial_iium/fp32/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.2997469082060386,
+      "max_coordinate_std": 0.9427394966217422,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.07920470134973
+    },
+    "initial_iium/fp32/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.2997469082060386,
+      "max_coordinate_std": 0.9427394966217422,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.07920470134973
+    },
+    "initial_iium/fp32/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.22635041520463758,
+      "max_coordinate_std": 0.9427394966217422,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 1.7007636115881872
+    },
+    "initial_iium/fp32/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.1326725658466129,
+      "max_coordinate_std": 0.5517075383421381,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9999982561105775
+    },
+    "initial_iium/fp32/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0,
+      "max_coordinate_std": 0.0,
+      "varying_coordinates_above_1e_minus6": 0,
+      "rms": 0.0
+    },
+    "initial_iium/fp32/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0,
+      "max_coordinate_std": 0.0,
+      "varying_coordinates_above_1e_minus6": 0,
+      "rms": 29.410242080688477
+    },
+    "iium_best/amp/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0009533105719729168,
+      "max_coordinate_std": 0.0119743085393017,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.02711084335973351
+    },
+    "iium_best/amp/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005123576624844228,
+      "max_coordinate_std": 0.020399349305104772,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.16441143510079076
+    },
+    "iium_best/amp/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.0027762760417308304,
+      "max_coordinate_std": 0.029560077660921023,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.18168039467607502
+    },
+    "iium_best/amp/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.005403760502611608,
+      "max_coordinate_std": 0.06063047359395531,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 1.9393301368048597
+    },
+    "iium_best/amp/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0021780457421941685,
+      "max_coordinate_std": 0.015202661318299848,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9101753350958923
+    },
+    "iium_best/amp/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0021780457421941685,
+      "max_coordinate_std": 0.015202661318299848,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9101753350958923
+    },
+    "iium_best/amp/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0021780457421941685,
+      "max_coordinate_std": 0.015202661318299848,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9101753350958923
+    },
+    "iium_best/amp/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0020523874116876915,
+      "max_coordinate_std": 0.009651936780477748,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.992485234164211
+    },
+    "iium_best/amp/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0020523874116876915,
+      "max_coordinate_std": 0.009651936780477748,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.992485234164211
+    },
+    "iium_best/amp/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0020523874116876915,
+      "max_coordinate_std": 0.009651936780477748,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.992485234164211
+    },
+    "iium_best/amp/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0007312410881758859,
+      "max_coordinate_std": 0.010065153897358663,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.03023981233267837
+    },
+    "iium_best/amp/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.004831564498625501,
+      "max_coordinate_std": 0.01357163222727375,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.1668070841488715
+    },
+    "iium_best/amp/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002561960103643003,
+      "max_coordinate_std": 0.02391463750972288,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.18482441944275027
+    },
+    "iium_best/amp/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.00489387582583841,
+      "max_coordinate_std": 0.054857581692276065,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 1.9430739324010138
+    },
+    "iium_best/amp/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0019092692952859703,
+      "max_coordinate_std": 0.020342024127405864,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9114724655392508
+    },
+    "iium_best/amp/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0019092692952859703,
+      "max_coordinate_std": 0.020342024127405864,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9114724655392508
+    },
+    "iium_best/amp/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0019092692952859703,
+      "max_coordinate_std": 0.020342024127405864,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9114724655392508
+    },
+    "iium_best/amp/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0016775281122329703,
+      "max_coordinate_std": 0.008629847821188193,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9923222628821602
+    },
+    "iium_best/amp/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0016775281122329703,
+      "max_coordinate_std": 0.008629847821188193,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9923222628821602
+    },
+    "iium_best/amp/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0016775281122329703,
+      "max_coordinate_std": 0.008629847821188193,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9923222628821602
+    },
+    "iium_best/amp/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.0016638707500857967,
+      "max_coordinate_std": 0.009651936780477748,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 1.6267938318905812
+    },
+    "iium_best/amp/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.0010156082425895772,
+      "max_coordinate_std": 0.005956999262068733,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9985830804149348
+    },
+    "iium_best/amp/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.00015627331030006119,
+      "max_coordinate_std": 0.00015627331030006119,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 0.49123130740936316
+    },
+    "iium_best/amp/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.002192709885147734,
+      "max_coordinate_std": 0.002192709885147734,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 22.518399027451615
+    },
+    "iium_best/fp32/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0009534208212701534,
+      "max_coordinate_std": 0.01197503486905305,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.027109809296132704
+    },
+    "iium_best/fp32/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0051233608835392665,
+      "max_coordinate_std": 0.020401980840051077,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.16437626689013252
+    },
+    "iium_best/fp32/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002775986144167211,
+      "max_coordinate_std": 0.0295318258820537,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.18167212450241157
+    },
+    "iium_best/fp32/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.005406057948983765,
+      "max_coordinate_std": 0.06092268490007788,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 1.9402077936923285
+    },
+    "iium_best/fp32/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0021780163846644427,
+      "max_coordinate_std": 0.015121316648774731,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9094885718434413
+    },
+    "iium_best/fp32/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0021780163846644427,
+      "max_coordinate_std": 0.015121316648774731,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9094885718434413
+    },
+    "iium_best/fp32/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0021780163846644427,
+      "max_coordinate_std": 0.015121316648774731,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9094885718434413
+    },
+    "iium_best/fp32/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.002049502625475231,
+      "max_coordinate_std": 0.009643262502815636,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9924964295907632
+    },
+    "iium_best/fp32/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.002049502625475231,
+      "max_coordinate_std": 0.009643262502815636,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9924964295907632
+    },
+    "iium_best/fp32/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.002049502625475231,
+      "max_coordinate_std": 0.009643262502815636,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9924964295907632
+    },
+    "iium_best/fp32/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0007313883262616578,
+      "max_coordinate_std": 0.010064863725703675,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.030238985226922924
+    },
+    "iium_best/fp32/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.004832122536467234,
+      "max_coordinate_std": 0.013575523181235775,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.16676708011629157
+    },
+    "iium_best/fp32/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.0025614155289346015,
+      "max_coordinate_std": 0.023895988975805943,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.18480915961071173
+    },
+    "iium_best/fp32/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.004895656183891677,
+      "max_coordinate_std": 0.055052876366108824,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 1.943970209592062
+    },
+    "iium_best/fp32/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0019036069663348528,
+      "max_coordinate_std": 0.020542744203784623,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9107924554081126
+    },
+    "iium_best/fp32/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0019036069663348528,
+      "max_coordinate_std": 0.020542744203784623,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9107924554081126
+    },
+    "iium_best/fp32/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0019036069663348528,
+      "max_coordinate_std": 0.020542744203784623,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9107924554081126
+    },
+    "iium_best/fp32/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0016778136939495543,
+      "max_coordinate_std": 0.008647229357906192,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9923336475481785
+    },
+    "iium_best/fp32/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0016778136939495543,
+      "max_coordinate_std": 0.008647229357906192,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9923336475481785
+    },
+    "iium_best/fp32/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0016778136939495543,
+      "max_coordinate_std": 0.008647229357906192,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9923336475481785
+    },
+    "iium_best/fp32/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.0016619778077292557,
+      "max_coordinate_std": 0.009643262502815636,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 1.6268030404546008
+    },
+    "iium_best/fp32/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.0010145379079821305,
+      "max_coordinate_std": 0.005951615020876761,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9985830847173508
+    },
+    "iium_best/fp32/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.00012530555204916255,
+      "max_coordinate_std": 0.00012530555204916255,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 0.49123555529875274
+    },
+    "iium_best/fp32/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0017581136834645306,
+      "max_coordinate_std": 0.0017581136834645306,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 22.518338907845198
+    },
+    "iium_last/amp/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0009526666384380274,
+      "max_coordinate_std": 0.011912221747407971,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.027126540176223655
+    },
+    "iium_last/amp/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005397997129263521,
+      "max_coordinate_std": 0.02156532888631096,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.17409800770422657
+    },
+    "iium_last/amp/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002402669506980979,
+      "max_coordinate_std": 0.01665224597981268,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.13699280341213455
+    },
+    "iium_last/amp/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.006100077521349229,
+      "max_coordinate_std": 0.25595245914504694,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 17.443236424283576
+    },
+    "iium_last/amp/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00027225383404173376,
+      "max_coordinate_std": 0.0017341970385608438,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6449139458405795
+    },
+    "iium_last/amp/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00027225383404173376,
+      "max_coordinate_std": 0.0017341970385608438,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6449139458405795
+    },
+    "iium_last/amp/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00027225383404173376,
+      "max_coordinate_std": 0.0017341970385608438,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6449139458405795
+    },
+    "iium_last/amp/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00013411495076130902,
+      "max_coordinate_std": 0.0007844979702710003,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9343986387230625
+    },
+    "iium_last/amp/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00013411495076130902,
+      "max_coordinate_std": 0.0007844979702710003,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9343986387230625
+    },
+    "iium_last/amp/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00013411495076130902,
+      "max_coordinate_std": 0.0007844979702710003,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9343986387230625
+    },
+    "iium_last/amp/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0007308827115598063,
+      "max_coordinate_std": 0.010009827849290815,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.030273026750148507
+    },
+    "iium_last/amp/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005064451818368975,
+      "max_coordinate_std": 0.015528732201365773,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.17926975786294902
+    },
+    "iium_last/amp/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002274482363415138,
+      "max_coordinate_std": 0.014083714181899173,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.1396713063669043
+    },
+    "iium_last/amp/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.005260353686555852,
+      "max_coordinate_std": 0.18314519428311904,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 17.455427117418733
+    },
+    "iium_last/amp/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00020098785713057674,
+      "max_coordinate_std": 0.001901329535228353,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6458977909764294
+    },
+    "iium_last/amp/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00020098785713057674,
+      "max_coordinate_std": 0.001901329535228353,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6458977909764294
+    },
+    "iium_last/amp/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00020098785713057674,
+      "max_coordinate_std": 0.001901329535228353,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6458977909764294
+    },
+    "iium_last/amp/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00012391340268531634,
+      "max_coordinate_std": 0.000654470177595695,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9343997814516871
+    },
+    "iium_last/amp/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00012391340268531634,
+      "max_coordinate_std": 0.000654470177595695,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9343997814516871
+    },
+    "iium_last/amp/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00012391340268531634,
+      "max_coordinate_std": 0.000654470177595695,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9343997814516871
+    },
+    "iium_last/amp/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.00011791076719607346,
+      "max_coordinate_std": 0.0007844979702710003,
+      "varying_coordinates_above_1e_minus6": 2303,
+      "rms": 1.5794303533664316
+    },
+    "iium_last/amp/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 7.365947264462647e-05,
+      "max_coordinate_std": 0.0004946467026739168,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9913123597025574
+    },
+    "iium_last/amp/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0,
+      "max_coordinate_std": 0.0,
+      "varying_coordinates_above_1e_minus6": 0,
+      "rms": 0.18896484375
+    },
+    "iium_last/amp/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0,
+      "max_coordinate_std": 0.0,
+      "varying_coordinates_above_1e_minus6": 0,
+      "rms": 26.75911521911621
+    },
+    "iium_last/fp32/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0009525857556942973,
+      "max_coordinate_std": 0.01191237537799501,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.027125060612167233
+    },
+    "iium_last/fp32/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005397604945745593,
+      "max_coordinate_std": 0.02156334415342294,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.1740741346355167
+    },
+    "iium_last/fp32/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.0024022567714717183,
+      "max_coordinate_std": 0.016660044104862156,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.13695688072028991
+    },
+    "iium_last/fp32/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.006098683574705051,
+      "max_coordinate_std": 0.25666141452820673,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 17.44110139264857
+    },
+    "iium_last/fp32/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0002678473036650142,
+      "max_coordinate_std": 0.001859061169976145,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6454883422454865
+    },
+    "iium_last/fp32/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0002678473036650142,
+      "max_coordinate_std": 0.001859061169976145,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6454883422454865
+    },
+    "iium_last/fp32/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0002678473036650142,
+      "max_coordinate_std": 0.001859061169976145,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.6454883422454865
+    },
+    "iium_last/fp32/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0001292138887383452,
+      "max_coordinate_std": 0.0007953082883638869,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.934431935831117
+    },
+    "iium_last/fp32/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0001292138887383452,
+      "max_coordinate_std": 0.0007953082883638869,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.934431935831117
+    },
+    "iium_last/fp32/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.0001292138887383452,
+      "max_coordinate_std": 0.0007953082883638869,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.934431935831117
+    },
+    "iium_last/fp32/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.000730838054986835,
+      "max_coordinate_std": 0.010010272854382865,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.03027107267482564
+    },
+    "iium_last/fp32/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005064085100911637,
+      "max_coordinate_std": 0.015525548157465856,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.1792431561060668
+    },
+    "iium_last/fp32/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.002273983723835642,
+      "max_coordinate_std": 0.014085058006782666,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.13963440486932613
+    },
+    "iium_last/fp32/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.005256329101430258,
+      "max_coordinate_std": 0.18252706910713778,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 17.45324679641736
+    },
+    "iium_last/fp32/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00019841383117812157,
+      "max_coordinate_std": 0.0019441361380927954,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.646460682047559
+    },
+    "iium_last/fp32/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00019841383117812157,
+      "max_coordinate_std": 0.0019441361380927954,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.646460682047559
+    },
+    "iium_last/fp32/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00019841383117812157,
+      "max_coordinate_std": 0.0019441361380927954,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 2.646460682047559
+    },
+    "iium_last/fp32/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00011889831449829378,
+      "max_coordinate_std": 0.0006585568650230569,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9344318479579936
+    },
+    "iium_last/fp32/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00011889831449829378,
+      "max_coordinate_std": 0.0006585568650230569,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9344318479579936
+    },
+    "iium_last/fp32/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.00011889831449829378,
+      "max_coordinate_std": 0.0006585568650230569,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9344318479579936
+    },
+    "iium_last/fp32/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.00011228554107777628,
+      "max_coordinate_std": 0.0007953082883638869,
+      "varying_coordinates_above_1e_minus6": 2303,
+      "rms": 1.5794570374000994
+    },
+    "iium_last/fp32/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 7.005064854853891e-05,
+      "max_coordinate_std": 0.0005013579159348512,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9913122620507254
+    },
+    "iium_last/fp32/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 9.83406544081057e-06,
+      "max_coordinate_std": 9.83406544081057e-06,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 0.1889725243127127
+    },
+    "iium_last/fp32/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 0.0001380391184885752,
+      "max_coordinate_std": 0.0001380391184885752,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 26.75900761322022
+    },
+    "fkg_best/amp/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0010265972169067993,
+      "max_coordinate_std": 0.01410694830144568,
+      "varying_coordinates_above_1e_minus6": 95,
+      "rms": 0.026610288855592967
+    },
+    "fkg_best/amp/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005583928561200249,
+      "max_coordinate_std": 0.025001551612658764,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.15722216755219448
+    },
+    "fkg_best/amp/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.003328955369276207,
+      "max_coordinate_std": 0.019109786339188067,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.13035633695295037
+    },
+    "fkg_best/amp/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.07369752997011311,
+      "max_coordinate_std": 2.317623203530163,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.445008559364376
+    },
+    "fkg_best/amp/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.4024826860620381,
+      "max_coordinate_std": 1.512193197641465,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.712909449631863
+    },
+    "fkg_best/amp/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.4024826860620381,
+      "max_coordinate_std": 1.512193197641465,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.712909449631863
+    },
+    "fkg_best/amp/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.4024826860620381,
+      "max_coordinate_std": 1.512193197641465,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.712909449631863
+    },
+    "fkg_best/amp/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1961820094977555,
+      "max_coordinate_std": 3.5675583164744933,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.971328557777537
+    },
+    "fkg_best/amp/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1961820094977555,
+      "max_coordinate_std": 3.5675583164744933,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.971328557777537
+    },
+    "fkg_best/amp/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1961820094977555,
+      "max_coordinate_std": 3.5675583164744933,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.971328557777537
+    },
+    "fkg_best/amp/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0007802578480000932,
+      "max_coordinate_std": 0.011874684754904814,
+      "varying_coordinates_above_1e_minus6": 94,
+      "rms": 0.030013522658805955
+    },
+    "fkg_best/amp/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005423009818179122,
+      "max_coordinate_std": 0.022253909280260206,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.16960776113487822
+    },
+    "fkg_best/amp/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.0034265733540773963,
+      "max_coordinate_std": 0.02935079340605681,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.13692170097370174
+    },
+    "fkg_best/amp/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.07183368067609987,
+      "max_coordinate_std": 1.9792624471087685,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.9122497590270195
+    },
+    "fkg_best/amp/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.39032905456747374,
+      "max_coordinate_std": 1.519531464361083,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.6933070882103072
+    },
+    "fkg_best/amp/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.39032905456747374,
+      "max_coordinate_std": 1.519531464361083,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.6933070882103072
+    },
+    "fkg_best/amp/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.39032905456747374,
+      "max_coordinate_std": 1.519531464361083,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.6933070882103072
+    },
+    "fkg_best/amp/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1883168277198002,
+      "max_coordinate_std": 3.5433154696067426,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9683727539967328
+    },
+    "fkg_best/amp/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1883168277198002,
+      "max_coordinate_std": 3.5433154696067426,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9683727539967328
+    },
+    "fkg_best/amp/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1883168277198002,
+      "max_coordinate_std": 3.5433154696067426,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9683727539967328
+    },
+    "fkg_best/amp/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.846168453732633,
+      "max_coordinate_std": 3.5675583164744933,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 1.6157781042320842
+    },
+    "fkg_best/amp/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.5242243030596205,
+      "max_coordinate_std": 2.135208139810193,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9982453796415683
+    },
+    "fkg_best/amp/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 1.2538685088209631,
+      "max_coordinate_std": 1.2538685088209631,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 1.3672627665955752
+    },
+    "fkg_best/amp/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 17.978240321064987,
+      "max_coordinate_std": 17.978240321064987,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 36.51272432140866
+    },
+    "fkg_best/fp32/backbone.stem/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0010265165973862864,
+      "max_coordinate_std": 0.014104594204903441,
+      "varying_coordinates_above_1e_minus6": 95,
+      "rms": 0.026609865555784953
+    },
+    "fkg_best/fp32/backbone.stages.0/global": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0055844961969557195,
+      "max_coordinate_std": 0.025005709067996477,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.15723793833651015
+    },
+    "fkg_best/fp32/backbone.stages.1/global": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.0033288606466005456,
+      "max_coordinate_std": 0.019110734098058135,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.13038178378527554
+    },
+    "fkg_best/fp32/backbone.stages.2/global": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.0737051553678137,
+      "max_coordinate_std": 2.317332446183945,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.4436868010355655
+    },
+    "fkg_best/fp32/backbone.stages.3/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.4023717153133159,
+      "max_coordinate_std": 1.5123515124301734,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.71279365629537
+    },
+    "fkg_best/fp32/backbone.norm_pre/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.4023717153133159,
+      "max_coordinate_std": 1.5123515124301734,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.71279365629537
+    },
+    "fkg_best/fp32/backbone.head.global_pool/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.4023717153133159,
+      "max_coordinate_std": 1.5123515124301734,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.71279365629537
+    },
+    "fkg_best/fp32/backbone.head.norm/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1961373912816724,
+      "max_coordinate_std": 3.5678264567086413,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.971401356429843
+    },
+    "fkg_best/fp32/backbone.head.fc/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1961373912816724,
+      "max_coordinate_std": 3.5678264567086413,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.971401356429843
+    },
+    "fkg_best/fp32/backbone/global": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1961373912816724,
+      "max_coordinate_std": 3.5678264567086413,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.971401356429843
+    },
+    "fkg_best/fp32/backbone.stem/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.0007801630104581281,
+      "max_coordinate_std": 0.011873075125334816,
+      "varying_coordinates_above_1e_minus6": 94,
+      "rms": 0.030012291504085544
+    },
+    "fkg_best/fp32/backbone.stages.0/local": {
+      "shape": [
+        12,
+        96
+      ],
+      "mean_coordinate_std": 0.005423431252693109,
+      "max_coordinate_std": 0.022257111939318418,
+      "varying_coordinates_above_1e_minus6": 96,
+      "rms": 0.16962613160179973
+    },
+    "fkg_best/fp32/backbone.stages.1/local": {
+      "shape": [
+        12,
+        192
+      ],
+      "mean_coordinate_std": 0.003426480019301209,
+      "max_coordinate_std": 0.029352071731713756,
+      "varying_coordinates_above_1e_minus6": 192,
+      "rms": 0.1369415635831159
+    },
+    "fkg_best/fp32/backbone.stages.2/local": {
+      "shape": [
+        12,
+        384
+      ],
+      "mean_coordinate_std": 0.0718417496736511,
+      "max_coordinate_std": 1.9791352736393901,
+      "varying_coordinates_above_1e_minus6": 384,
+      "rms": 2.910999084750381
+    },
+    "fkg_best/fp32/backbone.stages.3/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.39022165645155743,
+      "max_coordinate_std": 1.5196444328943073,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.693161196595085
+    },
+    "fkg_best/fp32/backbone.norm_pre/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.39022165645155743,
+      "max_coordinate_std": 1.5196444328943073,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.693161196595085
+    },
+    "fkg_best/fp32/backbone.head.global_pool/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 0.39022165645155743,
+      "max_coordinate_std": 1.5196444328943073,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 0.693161196595085
+    },
+    "fkg_best/fp32/backbone.head.norm/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1883033488991803,
+      "max_coordinate_std": 3.5438120620736653,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9684700905082533
+    },
+    "fkg_best/fp32/backbone.head.fc/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1883033488991803,
+      "max_coordinate_std": 3.5438120620736653,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9684700905082533
+    },
+    "fkg_best/fp32/backbone/local": {
+      "shape": [
+        12,
+        768
+      ],
+      "mean_coordinate_std": 1.1883033488991803,
+      "max_coordinate_std": 3.5438120620736653,
+      "varying_coordinates_above_1e_minus6": 768,
+      "rms": 1.9684700905082533
+    },
+    "fkg_best/fp32/fused_input/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.8461432097108875,
+      "max_coordinate_std": 3.5678264567086413,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 1.6158453779889148
+    },
+    "fkg_best/fp32/head.0/fused": {
+      "shape": [
+        12,
+        2304
+      ],
+      "mean_coordinate_std": 0.5241872979008431,
+      "max_coordinate_std": 2.1352787729341953,
+      "varying_coordinates_above_1e_minus6": 2304,
+      "rms": 0.9982451881450433
+    },
+    "fkg_best/fp32/head.2/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 1.253819376572837,
+      "max_coordinate_std": 1.253819376572837,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 1.3671497393291852
+    },
+    "fkg_best/fp32/prediction/fused": {
+      "shape": [
+        12,
+        1
+      ],
+      "mean_coordinate_std": 17.97753535558436,
+      "max_coordinate_std": 17.97753535558436,
+      "varying_coordinates_above_1e_minus6": 1,
+      "rms": 36.510249221676645
+    }
+  },
+  "gradients": {
+    "initial_iium": {
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.5197350382804871,
+      "backbone": {
+        "nonzero_tensors": 0,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 0.0
+      },
+      "head": {
+        "nonzero_tensors": 2,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 17.076524111080413
+      }
+    },
+    "iium_best": {
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.34461894631385803,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 1.0480246504908992
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 17.086021097882767
+      }
+    },
+    "iium_last": {
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.4523819088935852,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 1.108715341139064
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 16.96169216250575
+      }
+    },
+    "fkg_best": {
+      "mode": "FP32 eval-mode autograd; no optimizer step",
+      "loss": 0.030486930161714554,
+      "backbone": {
+        "nonzero_tensors": 180,
+        "gradient_tensors": 180,
+        "finite": true,
+        "l2_norm": 11.091983338946351
+      },
+      "head": {
+        "nonzero_tensors": 4,
+        "gradient_tensors": 4,
+        "finite": true,
+        "l2_norm": 11.080929882468478
+      }
+    }
+  },
+  "state_immutability": {
+    "initial_iium": {
+      "before_sha256": "fe3f19934789d2e42fb5f5b24a3bc59ffd312bfd1324ebb131224c2584c59037",
+      "after_sha256": "fe3f19934789d2e42fb5f5b24a3bc59ffd312bfd1324ebb131224c2584c59037",
+      "unchanged": true
+    },
+    "iium_best": {
+      "before_sha256": "595895e3235adee755b138705703edf16fa14f9925f6f832d7e7c6f9375dd59f",
+      "after_sha256": "595895e3235adee755b138705703edf16fa14f9925f6f832d7e7c6f9375dd59f",
+      "unchanged": true
+    },
+    "iium_last": {
+      "before_sha256": "c131e70355570739c543ec386aca5fc49322e96b984a2c3924c5a819dc27baf3",
+      "after_sha256": "c131e70355570739c543ec386aca5fc49322e96b984a2c3924c5a819dc27baf3",
+      "unchanged": true
+    },
+    "fkg_best": {
+      "before_sha256": "a481cf40118a0e2dec0b950cd03672e0394d14ad4fa3d6ffa908f177c5619e79",
+      "after_sha256": "a481cf40118a0e2dec0b950cd03672e0394d14ad4fa3d6ffa908f177c5619e79",
+      "unchanged": true
+    }
+  },
+  "trace_rows": 12,
+  "trace_matrices": 192,
+  "replay_predictions": 1620,
+  "new_optimizer_updates": 0,
+  "holdout_evaluated": false,
+  "radiographs_uploaded": false,
+  "source_sha256": {
+    "scripts/audit_cross_site_collapse.py": "943f5b794770888b3fa930804393f918ce7713a83c65a31b64e59801b32a9715",
+    "scripts/verify_cross_site_audit.py": "00ad9ec961d111114d5d26327c55168da686343fdbf3c2fae1308c57a0d4850b",
+    "src/dental_age/cross_site_audit.py": "1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b",
+    "scripts/audit_dinov3_collapse.py": "cab31d9e23f98fb4aef1fda3ebf91a75a84e8b822099113c1293e24cd66624f6",
+    "tests/test_cross_site_audit.py": "42eda152f882d7bed4753aba0e3b34650c69ded5819e6bc2c75d4fc054fd0d70"
+  },
+  "verifier": {
+    "path": "scripts/verify_cross_site_audit_v2.py",
+    "sha256": "abcb46e6c042770150771dcd94bd1e84bf41818c5abd2a3868cc98f2a59c1cba",
+    "git": {
+      "commit": "a43255e1bb386d712d462e9651d59a2988390ef4",
+      "dirty": false,
+      "remote": "https://github.com/maulnite/dental-age-estimation.git"
+    },
+    "reason": "Audit result scope flags are in immutable summary, not legacy result schema; v1 sources preserved"
+  }
+}

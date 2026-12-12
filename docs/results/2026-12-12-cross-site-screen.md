@@ -130,3 +130,8 @@ corrects the report only; original run artifacts and verification are intact.
 The subsequent [saved-checkpoint audit](../cross-site-collapse-audit-protocol.md)
 was authorized separately; the paragraphs above describe the screen's status
 at completion.
+
+**Subsequent result:** the [completed saved-checkpoint audit](2026-12-12-cross-site-collapse-audit.md)
+confirms that FP32 inference preserves the IIUM failure and localizes strong
+variation shrinkage in the late backbone. Original checkpoints and scores
+remain intact; no rescue training has started.

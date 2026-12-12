@@ -1,5 +1,30 @@
 # Experiment results
 
+## Saved cross-site checkpoint audit — completed
+
+FP32 inference preserves IIUM's near-collapse. These are **the same 270 IIUM
+fold-0 images**: source validation for IIUM, already-scored target for FKG.
+
+| Saved state | AMP MAE | FP32 MAE | AMP prediction SD | FP32 prediction SD |
+| :-- | --: | --: | --: | --: |
+| IIUM best, epoch 1 | 10.257008 | 10.256901 | 0.00217560 | 0.00200140 |
+| IIUM last, epoch 6 | 10.448387 | 10.448336 | 0 | 0.00009551 |
+| FKG best, epoch 15 | 4.887529 | 4.887764 | 12.09413635 | 12.09464079 |
+
+On 12 hash-selected IIUM training images, image-to-image feature variation
+shrinks at stages 2–3, before the regression head. IIUM-best global pooled
+coordinate SD is 0.754% of pretrained; IIUM-last 0.0475%. Source-age buffers
+and AdamW counters match; bounded gradients remain connected/finite.
+This localizes the representation failure; a causal training explanation
+needs a controlled intervention. FP32 inference does not rule out effects
+incurred during AMP training.
+
+282 pre-execution tests pass; 1,620 predictions, 192 matrices and ten restored
+numeric payloads independently verify. All four complete model states remain
+unchanged. No new optimizer update, seed, holdout or rescue training.
+
+**[Full report](docs/results/2026-12-12-cross-site-collapse-audit.md) · [Protocol](docs/cross-site-collapse-audit-protocol.md) · [Proof](docs/results/cross-site-collapse-audit-verification.json) · [W&B bo6zqusa](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/bo6zqusa)**
+
 ## Source-only cross-site screening — completed, IIUM model near-collapse
 
 Dual-view DINOv3, seed 20260903, original external pretrained initialization.
@@ -16,7 +41,8 @@ its result cannot establish learned transfer performance or site difficulty.
 Both predeclared direction-specific macro intervals versus the median baseline
 are below zero, including this failed model: a constant prior can beat another
 constant on a new population. The failure is preserved and its cause remains
-unestablished; no FP32/feature audit or rescue was run in this status check.
+unestablished at screen completion. The subsequent audit above confirms
+FP32 persistence and localizes feature shrinkage; no rescue has been run.
 
 26 epochs (20 FKG / six IIUM), 802 updates / six AMP skips, approximately
 29 min 40 s. All 277 pre-launch tests/preflight passed; 41 restored payloads

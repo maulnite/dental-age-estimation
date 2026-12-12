@@ -1,0 +1,493 @@
+{
+  "all_passed": true,
+  "verified_at": "2026-12-12T12:51:42.533011+00:00",
+  "scope": "bidirectional-cross-site-screen",
+  "run_id": "ub4ihaxg",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ub4ihaxg",
+  "clean_source_commit": "b7b86ca5785b5267a5e9e3c789909121b20e6eea",
+  "source_sha256": {
+    "scripts/audit_representation_geometry.py": "360bf15485a34b45e2dca3a5768ab6b90935c1b3ad5b9547331929b587797e7c",
+    "scripts/backbone_job.py": "4e7c8de4bc941b5eae004cc59a5bf874bac834b8f087aabcfe097781fd0e6ceb",
+    "scripts/convnext_lr_job.py": "057ab1eb8d24c5670238b51a130e4ac66644abd0ef4e4671ee745fe47ffd6895",
+    "scripts/cross_site_job.py": "6cfa25404b09fa955590f0d6e683fb2783c5874124334df0dec1421a4e8bdfc9",
+    "scripts/launch_backbone_study.py": "898a80e7cf3ca57fa5dcf523c1922595fb7e6d3d90fb01ab2b46d65f67c07fad",
+    "scripts/launch_convnext_lr.py": "5dd37742b3a81d4a6829f936d906f5605ce5da6f27d63db677faecff15150a60",
+    "scripts/launch_cross_site.py": "93b6b0a4e4627aac5849d011d9f726cd8dae46db535d170948ccbbe84942420d",
+    "scripts/preflight_backbones.py": "b661a25a5a9505069256993c72c76cd3e776bd5e8ef6561fa56b5f524b5de727",
+    "scripts/preflight_convnext_lr.py": "ce5e5050e19279ef3c6fdcf195313b204e01b266e60fa8948d8b3342f290753c",
+    "scripts/preflight_cross_site.py": "e625c33a0b6d5fe9b791d685ce20b8742c3ed57c68ed1d3cd080cb5617d22dbe",
+    "scripts/preflight_representation.py": "95c63f4be8f58111883440c08f41db2adbfe79a8240759fc59302bac0442890c",
+    "scripts/prepare_backbone_weights.py": "e25b5cd2a728870216b8c4c9c3e37026a1066f78812d731d129f8c9f6fb7000e",
+    "scripts/representation_job.py": "20ab79d52617be348fb8d59f39f24daebc51d87b04cefeac35af9d2e29ca4701",
+    "scripts/restore_run.py": "c8cf9f544b97cc6957c24a20b6657161c3ce3c3a2cdc487e6df145a7b8f98e51",
+    "scripts/run_backbone_study.py": "03bc5df39e039c14a36eae3faba4aa6876ee7ef5e1c6ef8a035ff392d60886a3",
+    "scripts/run_convnext_lr.py": "f54998edd03a27217e75a9daf1cc8e73f11ad716904225a0834be2bd5403c73d",
+    "scripts/run_cross_site.py": "e542586b5176e390163256939d298aec13f43e68be9677de53e27f69d370c977",
+    "scripts/run_representation_screen.py": "c5400814ea19193a1206e94e8bc9d835eb1db03c50ad69c866c0a24b904ee5a1",
+    "scripts/status_backbone_study.py": "dc7be539cddf1d82318e76a4b53f90f871407df0d7b87cddedd75e6632bd98b5",
+    "scripts/status_convnext_lr.py": "76cf34bafddc89ed7403e8bd4e07d0dd97a02788507a119eef1e6e3da85da16a",
+    "scripts/status_cross_site.py": "92c8089be574ca58533ca924f9404e808ccc8261d776632976a5a214990c0dd6",
+    "scripts/status_representation_screen.py": "d7a4cf17053b90e9b8337a5b8420a396727a761669250fcba0e9c1b499ece177",
+    "scripts/verify_cross_site.py": "cb0daa4e2d1a72e80f19cc3e36d957b592400bda4bfc5c420e2162d221b0684e",
+    "scripts/verify_crossfitted_ensemble.py": "6b2b6f33e3d7f42bc5c861ec392d95c635f8f2846e448c6dfe7df5961eff97fd",
+    "src/dental_age/__init__.py": "29eee518b68756b5f51113c0c875d87191c9611f77821a9f47c429cb8445eb59",
+    "src/dental_age/backbone_probes.py": "85b74fb19fd87b8e50dcd652d91e02f21a1b560449d7f3f9f4eb99aaecf52730",
+    "src/dental_age/backbone_reporting.py": "85fd4577c3728519b9c91cbfaa4c69a88d78b0acb3e0afd01bb4814a8341cf88",
+    "src/dental_age/backbone_study.py": "77036219ec539ab0b59454f56449984c2f1eb3b810e9b3ed8fc0b60d3728721f",
+    "src/dental_age/backbone_training.py": "3718227250300f3d5cc81487f89ce14b180e471b07312c52915de5d300ee6e4a",
+    "src/dental_age/backbones.py": "8de76e3cb822b0a5a38c77f8598f379cc77b7cb1c290b71cb24a6d1850994308",
+    "src/dental_age/cli.py": "112018a63d6dc185505dfae83a123b0a6cc076b3bd8c304f2ffb4f05e9d9ac2f",
+    "src/dental_age/convnext_lr.py": "f0cb0b52a46a0892ca58fd900cd64d87a5f065e83d3b3dee53942618361732af",
+    "src/dental_age/convnext_lr_training.py": "99750a4f3ae6d865c4fb0fb099ba9e9a13e53c714052889b5acdfdf298f2cf0a",
+    "src/dental_age/cross_site.py": "ea2960c1ff8f975388696ee54ada69b9269f96624879e1a29bb05a5ab09235ab",
+    "src/dental_age/cross_site_training.py": "7813c97646bc682af6735ef490898765e9dc49c996743944785237ed11f411d9",
+    "src/dental_age/cross_validation.py": "6f4145c2e38b532dc0561556c5da4b14f523b143eff0ccbb1c13facf04622953",
+    "src/dental_age/data.py": "95c912f33f95ecfbbd88ae98e5a1a52481756acebe703b86912ba222e5b50f32",
+    "src/dental_age/metrics.py": "a8e94d1fbb636f09024bda082c4afdf84d17f58c7c5cc03c1d012283c3b0be6e",
+    "src/dental_age/pixel_cache.py": "467abb8fc3ed3cc9005de97e66ae10026951578020ec6c5ffd5cbdda24dd3717",
+    "src/dental_age/provenance.py": "9fefa71feb1979fb076f880ac37034005d5d7b5bdd61b66264f8c3d132f8fdcb",
+    "src/dental_age/representation.py": "6361da87bd7ef0a9638699f9e62ee78c0aa6f4c0410175e09816c047bd3c0b96",
+    "src/dental_age/representation_study.py": "505efbe546c8aa0496125e4d9135cdecca8bdb40bd670e626dc8f15c43a5821f",
+    "src/dental_age/representation_training.py": "f6690c3a3ebb683b7a525a466f49f219ade20b665c48dfcf5973ad4f5dc10b07",
+    "src/dental_age/stable_attention.py": "ac6411a008a9f8ec5e0f8e3ed45b0d5b006b11fd5c79b9104ff59b1173d619f3",
+    "src/dental_age/three_model_ensemble.py": "aefc7be7dda8e73f7f8cccdf372ec79832c8131430cdb5bea2168a670a3d9d1a",
+    "src/dental_age/tracking.py": "823fd1add8a47fb2c91da9113b78bbe29670373bd691739c3f945cc058c84c23",
+    "src/dental_age/training.py": "3d7e524c71ef60aaa4ea7dd39f88bbf2cf59fddc9613df7ead06c8f71f84b9f6"
+  },
+  "seed": 20260903,
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "split_audit": {
+    "fkg_to_iium": {
+      "source": "fkg_ub",
+      "target": "iium",
+      "source_training_standardization": {
+        "mean": 23.962987012987014,
+        "std": 14.338217768208168
+      },
+      "source_training_median": 22.5,
+      "common_observed_age_bins": [
+        "0–10",
+        "10–18",
+        "18–30",
+        "30–45",
+        "45–60"
+      ],
+      "partitions": {
+        "train": {
+          "n": 308,
+          "groups": 307,
+          "membership_sha256": "001ab9d50aa4f4ccef68720dd0b8aa4f2677e58242861ca583a2b50953d3518c",
+          "minimum_age": 3.4,
+          "maximum_age": 72.1,
+          "age_bins": {
+            "0–10": 63,
+            "10–18": 26,
+            "18–30": 150,
+            "30–45": 36,
+            "45–60": 26,
+            "60+": 7
+          },
+          "outside_source_training_age_range": 0
+        },
+        "source_validation": {
+          "n": 75,
+          "groups": 75,
+          "membership_sha256": "ac924f0134a8adbd1b89ceecf32788c4a95e9d6af67db49861f93170679ba6f8",
+          "minimum_age": 4.9,
+          "maximum_age": 58.6,
+          "age_bins": {
+            "0–10": 15,
+            "10–18": 6,
+            "18–30": 36,
+            "30–45": 9,
+            "45–60": 9,
+            "60+": 0
+          },
+          "outside_source_training_age_range": 0
+        },
+        "target": {
+          "n": 270,
+          "groups": 266,
+          "membership_sha256": "092e4e688b3c24aa1caff82320278e860b684daceab5805c2c472af8cf5cdcf6",
+          "minimum_age": 5.0,
+          "maximum_age": 75.3,
+          "age_bins": {
+            "0–10": 9,
+            "10–18": 26,
+            "18–30": 136,
+            "30–45": 63,
+            "45–60": 28,
+            "60+": 8
+          },
+          "outside_source_training_age_range": 1
+        }
+      }
+    },
+    "iium_to_fkg": {
+      "source": "iium",
+      "target": "fkg_ub",
+      "source_training_standardization": {
+        "mean": 29.41024208566108,
+        "std": 14.02973235226183
+      },
+      "source_training_median": 25.799999999999997,
+      "common_observed_age_bins": [
+        "0–10",
+        "10–18",
+        "18–30",
+        "30–45",
+        "45–60"
+      ],
+      "partitions": {
+        "train": {
+          "n": 1074,
+          "groups": 1060,
+          "membership_sha256": "a10627fc9a0bbb97b72a2162a8cf53d6769b8473ecbf547a4d55dac35a5b9f97",
+          "minimum_age": 4.0,
+          "maximum_age": 78.3,
+          "age_bins": {
+            "0–10": 58,
+            "10–18": 106,
+            "18–30": 472,
+            "30–45": 292,
+            "45–60": 103,
+            "60+": 43
+          },
+          "outside_source_training_age_range": 0
+        },
+        "source_validation": {
+          "n": 270,
+          "groups": 266,
+          "membership_sha256": "092e4e688b3c24aa1caff82320278e860b684daceab5805c2c472af8cf5cdcf6",
+          "minimum_age": 5.0,
+          "maximum_age": 75.3,
+          "age_bins": {
+            "0–10": 9,
+            "10–18": 26,
+            "18–30": 136,
+            "30–45": 63,
+            "45–60": 28,
+            "60+": 8
+          },
+          "outside_source_training_age_range": 0
+        },
+        "target": {
+          "n": 75,
+          "groups": 75,
+          "membership_sha256": "ac924f0134a8adbd1b89ceecf32788c4a95e9d6af67db49861f93170679ba6f8",
+          "minimum_age": 4.9,
+          "maximum_age": 58.6,
+          "age_bins": {
+            "0–10": 15,
+            "10–18": 6,
+            "18–30": 36,
+            "30–45": 9,
+            "45–60": 9,
+            "60+": 0
+          },
+          "outside_source_training_age_range": 0
+        }
+      }
+    }
+  },
+  "source_only_selections": {
+    "fkg_to_iium": {
+      "best_epoch": 15,
+      "completed_epochs": 20,
+      "source_validation_mae": 2.2761637573242193,
+      "bad_epochs": 5,
+      "criterion": "source_validation_mae",
+      "target_scored_during_selection": false,
+      "selected_at": "2026-12-12T12:33:50.945114+00:00",
+      "best_sha256": "5f10d74d5384159911c9040a7f5a38c956a584042294b04410b1755d2f1b8707"
+    },
+    "iium_to_fkg": {
+      "best_epoch": 1,
+      "completed_epochs": 6,
+      "source_validation_mae": 10.25700803544786,
+      "bad_epochs": 5,
+      "criterion": "source_validation_mae",
+      "target_scored_during_selection": false,
+      "selected_at": "2026-12-12T12:49:31.041250+00:00",
+      "best_sha256": "15ed921cd090c0321bc08832bf96411f0b8a89fa8a64372f71d20c1c9a307a76"
+    }
+  },
+  "metrics": {
+    "fkg_to_iium": {
+      "source_validation": {
+        "model": {
+          "mae": 2.2761637573242193,
+          "rmse": 3.4451450842889333,
+          "r2": 0.9358387977409133,
+          "bias": 0.4587032470703125,
+          "macro_mae": 2.6606482323540583,
+          "prediction_std": 13.485076578457909,
+          "n": 75,
+          "within_1y": 0.44,
+          "within_2y": 0.6133333333333333,
+          "within_5y": 0.8666666666666667,
+          "tail_45plus_macro_mae": 4.159203592936198,
+          "historical_tail_30plus_macro_mae": 4.058240572611491
+        },
+        "source_median": {
+          "mae": 9.7,
+          "rmse": 13.689124637219624,
+          "r2": -0.012998533686434444,
+          "bias": -1.5506666666666669,
+          "macro_mae": 13.735777777777775,
+          "prediction_std": 0.0,
+          "n": 75,
+          "within_1y": 0.25333333333333335,
+          "within_2y": 0.3466666666666667,
+          "within_5y": 0.44,
+          "tail_45plus_macro_mae": 29.766666666666666,
+          "historical_tail_30plus_macro_mae": 21.644444444444442
+        }
+      },
+      "target": {
+        "model": {
+          "mae": 4.887528667449951,
+          "rmse": 6.424384887889035,
+          "r2": 0.7721344543254081,
+          "bias": 0.866587737048114,
+          "macro_mae": 5.9494912545462775,
+          "prediction_std": 12.09413634999555,
+          "n": 270,
+          "within_1y": 0.1,
+          "within_2y": 0.24814814814814815,
+          "within_5y": 0.6333333333333333,
+          "tail_45plus_macro_mae": 8.606313289914812,
+          "historical_tail_30plus_macro_mae": 8.112289938851008
+        },
+        "source_median": {
+          "mae": 10.259629629629627,
+          "rmse": 14.98583158013422,
+          "r2": -0.23987314635640367,
+          "bias": -6.59148148148148,
+          "macro_mae": 18.927452775982186,
+          "prediction_std": 0.0,
+          "n": 270,
+          "within_1y": 0.17407407407407408,
+          "within_2y": 0.2851851851851852,
+          "within_5y": 0.4740740740740741,
+          "tail_45plus_macro_mae": 36.573214285714286,
+          "historical_tail_30plus_macro_mae": 29.352513227513224
+        }
+      },
+      "common_bin_support": {
+        "age_bins": [
+          "0–10",
+          "10–18",
+          "18–30",
+          "30–45",
+          "45–60"
+        ],
+        "source_validation": {
+          "mae": 2.2761637573242193,
+          "rmse": 3.4451450842889333,
+          "r2": 0.9358387977409133,
+          "bias": 0.4587032470703125,
+          "macro_mae": 2.6606482323540583,
+          "prediction_std": 13.485076578457909,
+          "n": 75,
+          "within_1y": 0.44,
+          "within_2y": 0.6133333333333333,
+          "within_5y": 0.8666666666666667,
+          "tail_45plus_macro_mae": 4.159203592936198,
+          "historical_tail_30plus_macro_mae": 4.058240572611491
+        },
+        "target": {
+          "mae": 4.747606298577694,
+          "rmse": 6.1643566637311995,
+          "r2": 0.734646059526062,
+          "bias": 1.1822083167447388,
+          "macro_mae": 5.245392255852262,
+          "prediction_std": 11.315721866169708,
+          "n": 262,
+          "within_1y": 0.10305343511450382,
+          "within_2y": 0.25572519083969464,
+          "within_5y": 0.6412213740458015,
+          "tail_45plus_macro_mae": 7.742640331813267,
+          "historical_tail_30plus_macro_mae": 7.433441784268334
+        }
+      }
+    },
+    "iium_to_fkg": {
+      "source_validation": {
+        "model": {
+          "mae": 10.25700803544786,
+          "rmse": 14.976904264004153,
+          "r2": -0.23839635909093548,
+          "bias": -6.5727336643360275,
+          "macro_mae": 18.92401555685125,
+          "prediction_std": 0.0021755989644372665,
+          "n": 270,
+          "within_1y": 0.15925925925925927,
+          "within_2y": 0.2814814814814815,
+          "within_5y": 0.4740740740740741,
+          "tail_45plus_macro_mae": 36.552847804341994,
+          "historical_tail_30plus_macro_mae": 29.332453696185315
+        },
+        "source_median": {
+          "mae": 10.314444444444444,
+          "rmse": 13.855012463739266,
+          "r2": -0.05981338639923184,
+          "bias": -3.291481481481484,
+          "macro_mae": 18.654413560295914,
+          "prediction_std": 1.0658141036401503e-14,
+          "n": 270,
+          "within_1y": 0.05185185185185185,
+          "within_2y": 0.08518518518518518,
+          "within_5y": 0.37777777777777777,
+          "tail_45plus_macro_mae": 33.27321428571429,
+          "historical_tail_30plus_macro_mae": 26.05251322751323
+        }
+      },
+      "target": {
+        "model": {
+          "mae": 9.702096761067708,
+          "rmse": 13.687104699015794,
+          "r2": -0.0126996039116265,
+          "bias": -1.536686767578125,
+          "macro_mae": 13.736210610283745,
+          "prediction_std": 0.002150106783397208,
+          "n": 75,
+          "within_1y": 0.25333333333333335,
+          "within_2y": 0.3466666666666667,
+          "within_5y": 0.44,
+          "tail_45plus_macro_mae": 29.752169121636282,
+          "historical_tail_30plus_macro_mae": 21.62994689941406
+        },
+        "source_median": {
+          "mae": 10.792,
+          "rmse": 13.7130497458929,
+          "r2": -0.016542555662551806,
+          "bias": 1.7493333333333305,
+          "macro_mae": 14.135777777777779,
+          "prediction_std": 7.105427357601002e-15,
+          "n": 75,
+          "within_1y": 0.013333333333333334,
+          "within_2y": 0.05333333333333334,
+          "within_5y": 0.44,
+          "tail_45plus_macro_mae": 26.466666666666672,
+          "historical_tail_30plus_macro_mae": 18.34444444444445
+        }
+      },
+      "common_bin_support": {
+        "age_bins": [
+          "0–10",
+          "10–18",
+          "18–30",
+          "30–45",
+          "45–60"
+        ],
+        "source_validation": {
+          "mae": 9.244880804396766,
+          "rmse": 13.147892749679578,
+          "r2": -0.207153032015575,
+          "bias": -5.44810950592274,
+          "macro_mae": 14.027983697747256,
+          "prediction_std": 0.0021374002454980353,
+          "n": 262,
+          "within_1y": 0.16412213740458015,
+          "within_2y": 0.2900763358778626,
+          "within_5y": 0.48854961832061067,
+          "tail_45plus_macro_mae": 29.701520756312778,
+          "historical_tail_30plus_macro_mae": 22.29659311809237
+        },
+        "target": {
+          "mae": 9.702096761067708,
+          "rmse": 13.687104699015794,
+          "r2": -0.0126996039116265,
+          "bias": -1.536686767578125,
+          "macro_mae": 13.736210610283745,
+          "prediction_std": 0.002150106783397208,
+          "n": 75,
+          "within_1y": 0.25333333333333335,
+          "within_2y": 0.3466666666666667,
+          "within_5y": 0.44,
+          "tail_45plus_macro_mae": 29.752169121636282,
+          "historical_tail_30plus_macro_mae": 21.62994689941406
+        }
+      }
+    }
+  },
+  "conditional_comparisons": [
+    {
+      "direction": "fkg_to_iium",
+      "metric": "macro_mae",
+      "difference_vs_source_median": -12.977961521435908,
+      "conditional_ci95_low": -13.777891456604575,
+      "conditional_ci95_high": -12.119812483855917,
+      "model_ci95_low": 4.956063469097989,
+      "model_ci95_high": 7.070125778800155,
+      "bootstrap_draws": 1000,
+      "valid_draws": 998,
+      "resampled_groups": 266,
+      "observed_age_bins": 6,
+      "role": "co_primary_direction",
+      "multiplicity_adjusted": false
+    },
+    {
+      "direction": "fkg_to_iium",
+      "metric": "mae",
+      "difference_vs_source_median": -5.372100962179679,
+      "conditional_ci95_low": -6.561836918153728,
+      "conditional_ci95_high": -4.306874063929948,
+      "model_ci95_low": 4.397628820463365,
+      "model_ci95_high": 5.375145811520544,
+      "bootstrap_draws": 1000,
+      "valid_draws": 1000,
+      "resampled_groups": 266,
+      "observed_age_bins": 6,
+      "role": "secondary",
+      "multiplicity_adjusted": false
+    },
+    {
+      "direction": "iium_to_fkg",
+      "metric": "macro_mae",
+      "difference_vs_source_median": -0.39956716749403187,
+      "conditional_ci95_low": -0.5281813709133268,
+      "conditional_ci95_high": -0.23924458867580586,
+      "model_ci95_low": 12.818221152717834,
+      "model_ci95_high": 14.6765169761114,
+      "bootstrap_draws": 1000,
+      "valid_draws": 998,
+      "resampled_groups": 75,
+      "observed_age_bins": 5,
+      "role": "co_primary_direction",
+      "multiplicity_adjusted": false
+    },
+    {
+      "direction": "iium_to_fkg",
+      "metric": "mae",
+      "difference_vs_source_median": -1.0899032389322905,
+      "conditional_ci95_low": -1.7057253997802717,
+      "conditional_ci95_high": -0.41016506093343036,
+      "model_ci95_low": 7.702219222005207,
+      "model_ci95_high": 12.045805235799154,
+      "bootstrap_draws": 1000,
+      "valid_draws": 1000,
+      "resampled_groups": 75,
+      "observed_age_bins": 5,
+      "role": "secondary",
+      "multiplicity_adjusted": false
+    }
+  ],
+  "independent_epochs_verified": 26,
+  "optimizer_updates": 802,
+  "amp_skips": 6,
+  "restored_payloads": 41,
+  "cloud_states": {
+    "hkteq6a2": "finished",
+    "ya11ff8z": "finished",
+    "gjk9bhnb": "finished",
+    "ub4ihaxg": "finished"
+  },
+  "source_only_selection_and_training_stats_verified": true,
+  "serialized_target_replay_verified": true,
+  "holdout_evaluated": false,
+  "target_used_for_selection": false,
+  "radiographs_uploaded": false,
+  "automatic_full_cv": false
+}

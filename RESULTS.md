@@ -1,5 +1,32 @@
 # Experiment results
 
+## Source-only cross-site screening — completed, IIUM model near-collapse
+
+Dual-view DINOv3, seed 20260903, original external pretrained initialization.
+Only source validation selects checkpoints; held target scoring follows.
+These are direction-specific development subsets, separate from mixed-site OOF.
+
+| Direction | Source MAE | Target MAE | Target macro MAE | Source / target prediction SD |
+| :-- | --: | --: | --: | :-- |
+| FKG UB → IIUM | 2.2762 | 4.8875 | 5.9495 | 13.4851 / 12.0941 |
+| IIUM → FKG UB | 10.2570 | 9.7021 | 13.7362 | 0.002176 / 0.002150 |
+
+The reverse model predicts nearly the same age already on its source cohort;
+its result cannot establish learned transfer performance or site difficulty.
+Both predeclared direction-specific macro intervals versus the median baseline
+are below zero, including this failed model: a constant prior can beat another
+constant on a new population. The failure is preserved and its cause remains
+unestablished; no FP32/feature audit or rescue was run in this status check.
+
+26 epochs (20 FKG / six IIUM), 802 updates / six AMP skips, approximately
+29 min 40 s. All 277 pre-launch tests/preflight passed; 41 restored payloads
+and four finished cloud runs verify independently. No holdout, new seed or
+subsequent training suite.
+
+**[Full report](docs/results/2026-12-12-cross-site-screen.md) · [Protocol](docs/cross-site-screen-protocol.md) · [W&B ub4ihaxg](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ub4ihaxg)**
+
+![Source learning diagnostic curves](docs/assets/cross-site-source-learning.svg)
+
 ## Stage 08G.1 matched tail continuation — completed, both arms fall back
 
 Two matched five-epoch fold-0 arms, seed 20260903, from the identical verified

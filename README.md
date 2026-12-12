@@ -24,7 +24,22 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest result, 2026-12-12:** [matched guarded tail continuation](docs/results/2026-12-12-tail-screen.md)
+**Latest result, 2026-12-12:** [source-only cross-site screening](docs/results/2026-12-12-cross-site-screen.md)
+completed in **29 min 40 s**. FKG UB → IIUM has source MAE **2.2762** and
+target MAE **4.8875**. The reverse model has **near-constant predictions
+already on IIUM source validation** (SD 0.00218 years), so its target MAE
+9.7021 does not establish a learned model's transfer performance. Both valid
+outcomes are retained; the cause of near-collapse requires a technical audit.
+All **277 pre-launch tests**, preflight and independent reconstruction pass;
+**41 restored payloads / four finished cloud runs** verify. Checkpoints were
+selected using source validation only. Historical holdout remains excluded;
+no extra seed or automatic rescue was launched.
+See the [protocol](docs/cross-site-screen-protocol.md) and
+[W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ub4ihaxg).
+
+![Source-validation learning and IIUM near-collapse](docs/assets/cross-site-source-learning.svg)
+
+**Preceding result, 2026-12-12:** [matched guarded tail continuation](docs/results/2026-12-12-tail-screen.md)
 completed in **28 minutes**. Both five-epoch fold-0 arms finish, but neither
 has a safe candidate meeting the ≥0.10-year 45+ improvement threshold.
 **Both final models fall back to the unchanged base**: fold-0 MAE **2.5247**,
@@ -35,16 +50,6 @@ cloud runs** verify. Fold-correct CAM panels stay private. No full specialist
 CV was launched; the earlier fixed global+dual OOF reference remains 2.6805.
 See the [frozen protocol](docs/tail-screen-protocol.md) and
 [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/zq4odem6).
-
-**Running in the background:** [bidirectional source-only cross-site screening](docs/cross-site-screen-protocol.md).
-Two bounded dual-view jobs test FKG UB → IIUM and IIUM → FKG UB, with
-source-only normalization/selection and target evaluation afterwards.
-Both start from original external pretrained weights, seed 20260903;
-previous mixed-site fine-tuned checkpoints are recipe references only.
-All **277 tests** and both-population A100 preflight checks pass. The first
-FKG-only epoch has real updates, finite nonconstant source predictions and
-a COMMITTED resumable cloud checkpoint. [Launch evidence and status command](docs/results/2026-12-12-cross-site-launch.md);
-target results pending.
 
 **Preceding result, 2026-12-11:** stage **08F cross-fitted global/dual
 fusion** finds small, uncertain gains over fixed 50/50. Logistic MAE is

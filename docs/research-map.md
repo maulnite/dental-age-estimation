@@ -159,8 +159,12 @@ checkpoint; the opposite institution's fold-0 rows are scored afterwards.
 The source-training median and common-bin reports expose age-prior/support
 differences. This is a new, separately controlled Notebook-03-inspired family;
 not the old six-view suite or a pristine external test. One seed only.
-All 277 tests and the A100 preflight passed; the two-direction queue is
-[running detached](results/2026-12-12-cross-site-launch.md), with the first
-source-only epoch/checkpoint verified. Target results remain pending.
+The [completed screen](results/2026-12-12-cross-site-screen.md) has FKG-only
+source MAE 2.2762 / IIUM target MAE 4.8875. The IIUM-only model is nearly
+constant already on source validation (prediction SD 0.00218); its FKG target
+MAE 9.7021 does not establish learned transfer performance. All 26 epoch
+reconstructions, 41 restored payloads and four finished runs verify; 277
+pre-launch tests passed. Audit the saved IIUM model before domain-adaptation
+claims; no rescue, additional seed or later suite has been launched.
 
 See `experiment-ledger.md` for what actually ran on this server.

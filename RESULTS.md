@@ -1,17 +1,32 @@
 # Experiment results
 
-## In progress — IIUM source-only LR intervention
+## IIUM source-only LR intervention — completed, recovery criteria pass
 
-One detached job changes backbone LR **3e-5 → 3e-6**, with the failed IIUM
-run retained as its control. Original trainer, head LR 2e-4, seed 20260903,
-data, initialization and selection remain matched. All 296 tests and the
-training-only A100 preflight pass. Source-validation MAE is primary; epoch 1
-has MAE **4.8954**, prediction SD **10.7090**, 62 successful updates/six AMP
-skips and a verified cloud checkpoint. Final scores and recovery status are
-pending. No additional seed, FKG training,
-full CV or historical-holdout evaluation.
+Only backbone LR changes **3e-5 → 3e-6**, with the failed control preserved.
+The original trainer, head LR 2e-4, seed 20260903, data and selection stay fixed.
 
-**[Launch and monitor](docs/results/2026-12-12-iium-lr-repair-launch.md) · [Protocol](docs/iium-lr-repair-protocol.md) · [W&B vvse0sii](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vvse0sii)**
+| Population | N | Control MAE | New MAE | New prediction SD |
+| :-- | --: | --: | --: | --: |
+| IIUM source validation | 270 | 10.2570 | **3.1835** | 12.4755 |
+| FKG UB target | 75 | 9.7021 | **5.2965** | 9.6026 |
+
+Epoch 20 is selected after 20 epochs, 1,354 updates/six AMP skips. The source
+prediction SD stays ≥10.709 years throughout training, meeting the ≥1-year
+guard. MAE improves 7.1309 years over the source-training median, exceeding
+the ≥0.5-year guard. Primary source MAE difference versus failed control is
+**−7.0735 years**, conditional grouped interval **[−8.2144, −6.0034]**.
+This is an exploratory, single-seed follow-up with validation-selected
+checkpoints and previously evaluated target data; uncertainty omits adaptive
+selection/training variation. FKG bias **−4.2754** and 45+ macro MAE **13.8801**
+show remaining transfer limitations.
+
+37 min 47 s end to end; 296 pre-execution tests/preflight and all independent
+checks pass. **37 restored payloads / four finished cloud runs** rechecked.
+No additional seed, FKG training, full CV or historical-holdout evaluation.
+
+**[Full report](docs/results/2026-12-12-iium-lr-repair.md) · [Protocol](docs/iium-lr-repair-protocol.md) · [Proof](docs/results/iium-lr-repair-verification.json) · [W&B 6qyblmf3](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/6qyblmf3)**
+
+![Source-learning curves](docs/assets/iium-lr-repair.svg)
 
 ## Saved cross-site checkpoint audit — completed
 

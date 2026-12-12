@@ -173,10 +173,15 @@ pre-audit tests, 1,620 predictions, 192 matrices and ten new restored numeric
 payloads verify. No model-state change or optimizer update occurred. A
 separately frozen source-only IIUM optimization intervention is the next
 question. Following authorization, the
-[single-factor IIUM intervention](results/2026-12-12-iium-lr-repair-launch.md)
-is now running in the background: backbone LR 3e-5 → 3e-6, original pretrained
-restart, saved failed control, same trainer/seed/source-only data and
-selection. All 296 tests and A100 preflight pass. Final recovery and scores
-are pending; no additional seed, full CV or later suite is launched.
+[single-factor IIUM intervention](results/2026-12-12-iium-lr-repair.md)
+completed: backbone LR 3e-5 → 3e-6, original pretrained restart, saved failed
+control, same trainer/seed/source-only data and selection. Selected epoch 20
+has source MAE **3.1835** (control 10.2570), prediction SD **12.4755** and FKG
+target MAE **5.2965** (control 9.7021). Both registered source-recovery guards
+pass; target underestimation and older-age errors persist. All 296 pre-run
+tests, A100 preflight, 20 independent epoch reconstructions and 37 restored
+payloads/four finished runs verify. The next question is a separately frozen
+domain-robustness comparison using this viable IIUM control. No additional
+seed, full CV, historical holdout or later suite is launched.
 
 See `experiment-ledger.md` for what actually ran on this server.

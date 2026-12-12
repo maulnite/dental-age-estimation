@@ -24,17 +24,20 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Running, 2026-12-12:** [one IIUM source-only LR intervention](docs/results/2026-12-12-iium-lr-repair-launch.md)
-restarts from original pretrained weights with backbone LR **3e-6** versus
-the saved **3e-5** control. All other scientific settings remain matched;
-head LR stays 2e-4, seed 20260903. **296 tests and A100 preflight pass**.
-The detached run has a 20-epoch maximum and source-MAE patience 5; final
-scores/recovery are pending. Epoch 1 has source MAE **4.8954**, prediction SD
-**10.7090** and a verified first checkpoint in W&B. No extra seed, FKG
-training or historical holdout.
-[Live W&B vvse0sii](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vvse0sii).
+**Latest result, 2026-12-12:** the [IIUM source-only LR intervention](docs/results/2026-12-12-iium-lr-repair.md)
+meets both registered recovery criteria. Lowering backbone LR **3e-5 → 3e-6**
+with matched controls gives source-validation MAE **3.1835** versus **10.2570**;
+prediction SD is **12.4755 years**, with substantial spread at every epoch.
+FKG target MAE improves **9.7021 → 5.2965**, while underestimation and older-age
+errors remain. Twenty epochs, selected epoch 20, **37 min 47 s** end to end.
+All **296 pre-execution tests**, A100 preflight, **37 restored payloads / four
+finished runs** and independent verification pass. Single seed 20260903;
+source-only selection, previously evaluated target, no historical holdout or
+automatic further training. [W&B summary 6qyblmf3](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/6qyblmf3).
 
-**Latest completed result, 2026-12-12:** the [saved-checkpoint cross-site audit](docs/results/2026-12-12-cross-site-collapse-audit.md)
+![IIUM source learning and recovered prediction spread](docs/assets/iium-lr-repair.svg)
+
+**Preceding result, 2026-12-12:** the [saved-checkpoint cross-site audit](docs/results/2026-12-12-cross-site-collapse-audit.md)
 finds that **FP32 inference preserves IIUM's near-constant predictions**.
 On a fixed 12-image training panel, feature variation already shrinks in the
 late backbone: IIUM-best global pooled SD is **0.754% of pretrained**;

@@ -1,5 +1,11 @@
 # IIUM source-only LR intervention — running
 
+**Completed update:** the [verified final report](2026-12-12-iium-lr-repair.md)
+records completion at 17:13:09 UTC on 2026-12-12, selected epoch 20, source
+MAE 3.1835 and target MAE 5.2965. Both recovery guards pass; all 37 restored
+payloads/four cloud runs verify. The record below preserves the launch witness
+and the information available at that time.
+
 **One new training job is running in the background. Final scores and
 recovery status are pending.** The completed failed IIUM model stays intact
 as the control; this follow-up changes its backbone LR from **3e-5 to 3e-6**.

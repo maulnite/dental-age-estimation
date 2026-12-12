@@ -1,5 +1,24 @@
 # Experiment results
 
+## Stage 04 intensity normalization — running
+
+One new source-only IIUM → FKG arm changes only per-original-image percentile
+1–99% scaling + CLAHE (clip 2.0, grid 8×8, grayscale RGB). Normalization applies
+to train/source validation/target inference; raw crop coordinates, baseline
+augmentation, seed 20260903, backbone LR 3e-6/head 2e-4 and source-MAE checkpoint
+selection stay fixed. No population statistics are fitted. The raw model
+vvse0sii is the primary control (target macro MAE 6.3763); style 8hxdeato is
+a secondary reference (5.6879). No style+normalization combination is trained.
+
+All **336 tests** and A100 batches 2/16 pass. The 12-image IIUM training audit
+matches historical preprocessing pixels, preserves raw crops/global RNG and
+replays normalized evaluation. Four numeric preflight payloads were restored
+and rehashed before detached launch. Maximum 20 epochs/patience 5, one seed/job,
+automatic final cloud restore and independent reconstruction of eight paired
+comparisons. Final results pending; previously evaluated development target.
+
+**[Launch record](docs/results/2026-12-12-normalization-screen-launch.md) · [Protocol](docs/normalization-screen-protocol.md) · [A100 proof](configs/normalization-screen-preflight.json) · [Live W&B e4sudiaz](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e4sudiaz)**
+
 ## Stage 04 photometric style screen — completed
 
 Only training brightness/contrast/gamma changes against recovered control

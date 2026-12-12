@@ -24,7 +24,17 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest result, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen.md)
+**Running, 2026-12-12:** [Stage 04 intensity normalization](docs/results/2026-12-12-normalization-screen-launch.md)
+trains one IIUM → FKG model with per-image percentile 1–99% scaling + CLAHE.
+The raw control and completed style model are reused; only preprocessing
+changes, with raw crop coordinates, baseline augmentation, seed 20260903,
+low learning rates and source-only selection preserved. All **336 tests**
+and the restored A100 batch-2/16 preflight pass. Detached training backs up
+checkpoints and automatically verifies the final comparison. Primary target
+macro MAE contrast: normalized minus raw; style comparisons are secondary.
+Final scores pending. [Live W&B e4sudiaz](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e4sudiaz).
+
+**Latest completed result, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen.md)
 improves the primary FKG target macro MAE **6.3763 → 5.6879**; difference
 **−0.6883 years**, conditional group interval **[−1.0880, −0.2414]**.
 Target overall MAE improves **5.2965 → 4.6316**; source MAE is **3.0714**.

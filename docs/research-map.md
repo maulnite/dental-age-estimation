@@ -195,7 +195,18 @@ A100 preflight, 19 independent epoch reconstructions and **38 restored
 payloads / four finished runs** verify. Both source-difference intervals
 cross zero. This remains a single-seed exploratory result on previously
 evaluated development data; training/selection uncertainty is excluded.
-No additional seed, full CV, historical holdout, CORAL/DANN, normalization
-method or subsequent training suite is launched.
+No additional seed, full CV, historical holdout or CORAL/DANN was launched
+by that stage.
+
+**Active family, 2026-12-12:** the [intensity normalization screen](normalization-screen-protocol.md)
+trains exactly one new IIUM → FKG model, seed 20260903, with per-original-image
+percentile 1–99% + CLAHE at train/evaluation. Raw dental crop coordinates,
+baseline stochastic augmentation, low learning rates, split and source-only
+selection remain matched. Primary contrast: normalized minus saved raw
+target macro MAE; the completed style model supplies secondary comparisons.
+All 336 tests and the four-payload restored A100 preflight pass. The
+[detached run e4sudiaz](results/2026-12-12-normalization-screen-launch.md)
+is running; final scores pending. No style combination, target adaptation,
+extra seed, full CV, CORAL/DANN or subsequent training suite is launched.
 
 See `experiment-ledger.md` for what actually ran on this server.

@@ -28,9 +28,13 @@ Git contains their output-free reference copies.
 completed: fold 4 really collapsed, and all five final 08G.1 checkpoints
 equal their fallback bases. None of 25 specialist epochs was both safe and
 met the historical tail-gain threshold. The cause of collapse remains unknown.
-A bounded [matched tail continuation](docs/tail-screen-protocol.md) is being
-prepared: two arms × five epochs, one seed, one held development fold;
-private fold-correct Grad-CAM and explicit acceptance/fallback.
+A bounded [matched tail continuation](docs/tail-screen-protocol.md) is now
+**running in the background**: two arms × five epochs, seed 20260903, one held
+development fold. All 252 tests and the A100 preflight pass; the first epoch
+has real optimizer updates, finite nonconstant predictions and a COMMITTED
+resumable cloud checkpoint. Private fold-correct Grad-CAM and explicit
+acceptance/fallback follow each arm. [Launch and health check](docs/results/2026-12-12-tail-screen-launch.md);
+final results pending.
 
 **Latest completed comparison, 2026-12-11:** stage **08F cross-fitted global/dual
 fusion** finds small, uncertain gains over fixed 50/50. Logistic MAE is

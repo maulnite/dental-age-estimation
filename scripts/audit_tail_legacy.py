@@ -80,7 +80,11 @@ def source_facts():
             "historical_tail_starts_at_30": True}
         if "08g1" in name:
             cam = ast.unparse(ast.parse("".join(notebook["cells"][58]["source"])))
-            assert "load_checkpoint_model(FINAL_CHECKPOINT_PATHS[fold])" in cam
+            train_all = ast.unparse(ast.parse("".join(notebook["cells"][39]["source"])))
+            assert "CHECKPOINT_PATHS[int(fold)] = final_path" in train_all
+            assert "checkpoint_path = CHECKPOINT_PATHS[fold]" in cam
+            assert "load_checkpoint_model(checkpoint_path)" in cam
+            facts[name]["gradcam_checkpoint_lookup"] = "CHECKPOINT_PATHS[fold], populated from final_path"
     return facts
 
 
@@ -99,7 +103,7 @@ def main():
         "docs/recovery-verification.json", "notebooks/archive/08g-tailaware-dualview-oof-gradcam-wandb.ipynb",
         "notebooks/archive/08g1-staged-tail-specialization-guardrails-gradcam.ipynb"]
     sources = {p: file_hash(p) for p in paths}
-    config = {"name": "tail-legacy-audit-v1", "scope": SCOPE, "seed": 20260903,
+    config = {"name": output.name, "scope": SCOPE, "seed": 20260903,
         "tracking": {**load_config("configs/baseline.yaml")["tracking"], "group": "tail-specialization-audit-v1"}}
     with start_run(config, output, "historical-audit", config["name"]) as run:
         run.use_artifact("orieabyanm-brawijaya-university/orie-dental-age-estimation/historical-kaggle-recovery-20261207:v0")

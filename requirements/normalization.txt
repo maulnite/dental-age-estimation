@@ -1,0 +1,3 @@
+# Additional dependency for the Stage 04 percentile/CLAHE arm only.
+# Compatible with the existing project NumPy 1.24.1; do not replace shared packages.
+opencv-python-headless==4.8.1.78

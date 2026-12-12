@@ -1,0 +1,92 @@
+name: stage04-normalization-v1
+output: runs/stage04-normalization-v1
+seed: 20260903
+direction: iium_to_fkg
+new_training_jobs: 1
+backbone_lr: 3.0e-06
+head_lr: 0.0002
+changed_factors:
+- per_image_intensity_preprocessing
+epochs: 20
+patience: 5
+selection: source_validation_mae
+batch_size: 16
+cpu_threads: 4
+num_workers: 2
+gpu_memory_fraction: 0.2
+minimum_free_gpu_mib: 12288
+preflight_batches:
+- 2
+- 16
+primary_population: target
+primary_metric: macro_mae
+source_recovery_minimum_prediction_std: 1.0
+source_recovery_minimum_gain_vs_median: 0.5
+holdout_evaluated: false
+additional_training_seeds: false
+automatic_full_cv: false
+target_used_for_selection: false
+target_used_for_training: false
+parent_config: configs/iium-lr-repair.yaml
+parent_verification: docs/results/iium-lr-repair-verification.json
+historical_reference: notebooks/archive/04-domain-robust-age-regression.ipynb
+control:
+  directory: runs/iium-lr-repair-v1/model
+  run_id: vvse0sii
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-vvse0sii:v0
+  checksums_sha256: 281daf0b35bf3e175c80450da5e0351ede46e529401dd37ba571fa6fb362b77f
+parent_config_sha256: d4d59004deb68d30608e4d5392e11bb7693be36f9d860f874963c710932a337e
+parent_verification_sha256: 7acd0255076fc624858210ba69c531d3b453d008b8ce00984864aa2d0406ddc8
+historical_reference_sha256: 0f2b8906f7d4d9e377b0da560cd19e957f0808ca4e88fe054ba215cb6b1c2f19
+source_sha256:
+  src/dental_age/intensity_normalization.py: 50f6c1f27a02ee9b9da1f115c6af4145324ce58d0c0b1b87f4c5358370b82cca
+  src/dental_age/normalization_validation.py: 2b15be724fc1aea97b5da3b94fccb995c3388f0cb587ea5d7ec05055b35a7b56
+  src/dental_age/normalization_screen.py: 4cea27bdfad82e5f6389e7aa2097b149916302f838719a1cb1d7843d39418732
+  src/dental_age/normalization_training.py: a1ca635defd8ad7bad1acc4275170d8654a251d80772a1ec8d943811e9f2c9b2
+  scripts/normalization_screen.py: 4bd925d93f31a4f2efae50b9e7699e13f720e4154c8e69fd702abfca84871ba4
+  scripts/verify_normalization_screen.py: 05b09fd3496f9071dd96f175652b890f3d1eb9601ba1b253096a9b4fc41c40c2
+  tests/test_normalization_screen.py: 2a1c5a8cb88cea45322f80a75a62a5a7b7449ebca6a4f0119ee2950ae628e1a7
+  src/dental_age/cross_site_audit.py: 1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b
+preflight:
+  path: configs/normalization-screen-preflight.json
+  sha256: null
+intensity:
+  grayscale: Pillow_L
+  percentiles:
+  - 1
+  - 99
+  percentile_method: linear
+  scaling: clip_float32_to_0_1_multiply_255_truncate_uint8
+  constant_image: retain_gray_before_clahe
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size:
+  - 8
+  - 8
+  output: repeat_gray_to_RGB
+  placement: whole_original_before_crop_and_letterbox
+  geometry: crop_bbox_from_raw_image
+  apply_to:
+  - train
+  - source_validation
+  - target
+  fitted_population_statistics: false
+style_combined: false
+secondary_style_comparisons: true
+preprocessing_runtime:
+  opencv_python_headless: 4.8.1.78
+  opencv: 4.8.1
+  numpy: 1.24.1
+  opencv_threads: 1
+  opencv_opencl: false
+  opencv_build_sha256: ccb4646e7752f1cc3e8268d0d6f86b8a2f5375fab54e23a3bae1bb5fec333110
+style_config: configs/style-screen.yaml
+style_verification: docs/results/style-screen-verification.json
+dependency_spec: requirements/normalization.txt
+style_config_sha256: 990502362a6b32dc4646ac396aa0533a7913173482251ba0b11cd5052732e397
+style_verification_sha256: 3095c454158e08f32d5936f173e2181ee3a400b7c5ff12bb9b37e483aec7c76e
+dependency_spec_sha256: d57029cc4c43df688e19971d63381085116a9f9050a99182813a205fb494cbf2
+style_reference:
+  directory: runs/stage04-style-v1/model
+  run_id: 8hxdeato
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-8hxdeato:v0
+  checksums_sha256: 851c461f5f2e05f9c73634e860a65c73988211325d3a40e3b01ec9230fc455b6

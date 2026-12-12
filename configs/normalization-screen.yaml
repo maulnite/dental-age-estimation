@@ -49,7 +49,11 @@ source_sha256:
   src/dental_age/cross_site_audit.py: 1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b
 preflight:
   path: configs/normalization-screen-preflight.json
-  sha256: null
+  sha256: 86ac792da348e04a26bc4e9cb9b9c842eb7bd6a18c65ea05405ddc4e0088adfc
+  directory: runs/normalization-screen-preflight-v1
+  run_id: yva10sf2
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/normalization-screen-preflight-v1:v0
+  checksums_sha256: 4aad947362f765bdd978abf076bf815b3412945bdbc37c619ebe8ecdbd629687
 intensity:
   grayscale: Pillow_L
   percentiles:

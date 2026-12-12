@@ -1,0 +1,172 @@
+{
+  "all_passed": true,
+  "created_at": "2026-12-12T19:02:26.176323+00:00",
+  "git": {
+    "commit": "a403b4780b68b01077d15e92403a02ae5ce3b736",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    },
+    "intensity_preprocessing": {
+      "opencv_python_headless": "4.8.1.78",
+      "opencv": "4.8.1",
+      "numpy": "1.24.1",
+      "opencv_threads": 1,
+      "opencv_opencl": false,
+      "opencv_build_sha256": "ccb4646e7752f1cc3e8268d0d6f86b8a2f5375fab54e23a3bae1bb5fec333110"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/intensity_normalization.py": "50f6c1f27a02ee9b9da1f115c6af4145324ce58d0c0b1b87f4c5358370b82cca",
+    "src/dental_age/normalization_validation.py": "2b15be724fc1aea97b5da3b94fccb995c3388f0cb587ea5d7ec05055b35a7b56",
+    "src/dental_age/normalization_screen.py": "4cea27bdfad82e5f6389e7aa2097b149916302f838719a1cb1d7843d39418732",
+    "src/dental_age/normalization_training.py": "a1ca635defd8ad7bad1acc4275170d8654a251d80772a1ec8d943811e9f2c9b2",
+    "scripts/normalization_screen.py": "4bd925d93f31a4f2efae50b9e7699e13f720e4154c8e69fd702abfca84871ba4",
+    "scripts/verify_normalization_screen.py": "05b09fd3496f9071dd96f175652b890f3d1eb9601ba1b253096a9b4fc41c40c2",
+    "tests/test_normalization_screen.py": "2a1c5a8cb88cea45322f80a75a62a5a7b7449ebca6a4f0119ee2950ae628e1a7",
+    "src/dental_age/cross_site_audit.py": "1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "seed": 20260903,
+  "initialization_backbone_sha256": "9fa205243f9d6d46437605008000aace63d6387df308ed620609417bbd6100fa",
+  "source_training_standardization": {
+    "mean": 29.41024208566108,
+    "std": 14.02973235226183
+  },
+  "scientific_changes": {
+    "image.intensity.apply_to": {
+      "control": null,
+      "candidate": [
+        "train",
+        "source_validation",
+        "target"
+      ]
+    },
+    "image.intensity.clahe_clip_limit": {
+      "control": null,
+      "candidate": 2.0
+    },
+    "image.intensity.clahe_tile_grid_size": {
+      "control": null,
+      "candidate": [
+        8,
+        8
+      ]
+    },
+    "image.intensity.constant_image": {
+      "control": null,
+      "candidate": "retain_gray_before_clahe"
+    },
+    "image.intensity.fitted_population_statistics": {
+      "control": null,
+      "candidate": false
+    },
+    "image.intensity.geometry": {
+      "control": null,
+      "candidate": "crop_bbox_from_raw_image"
+    },
+    "image.intensity.grayscale": {
+      "control": null,
+      "candidate": "Pillow_L"
+    },
+    "image.intensity.output": {
+      "control": null,
+      "candidate": "repeat_gray_to_RGB"
+    },
+    "image.intensity.percentile_method": {
+      "control": null,
+      "candidate": "linear"
+    },
+    "image.intensity.percentiles": {
+      "control": null,
+      "candidate": [
+        1,
+        99
+      ]
+    },
+    "image.intensity.placement": {
+      "control": null,
+      "candidate": "whole_original_before_crop_and_letterbox"
+    },
+    "image.intensity.scaling": {
+      "control": null,
+      "candidate": "clip_float32_to_0_1_multiply_255_truncate_uint8"
+    },
+    "image.preprocessing": {
+      "control": null,
+      "candidate": "percentile_clahe_v1"
+    }
+  },
+  "checks": [
+    {
+      "batch_size": 2,
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 1551025152
+    },
+    {
+      "batch_size": 16,
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 8675583488
+    }
+  ],
+  "preprocessing_audit": {
+    "all_passed": true,
+    "seed": 20260903,
+    "training_only_rows": 12,
+    "rows_per_age_bin": 2,
+    "notebook_pixel_parity": true,
+    "raw_crop_coordinates_preserved": true,
+    "baseline_affine_autocontrast_rng_unchanged": true,
+    "evaluation_replay_bitwise_equal": true,
+    "evaluation_matches_manual_reference": true,
+    "all_normalized_rows_changed_and_finite": true,
+    "shape_per_image": [
+      2,
+      3,
+      320,
+      640
+    ],
+    "per_original_image_only": true,
+    "runtime": {
+      "opencv_python_headless": "4.8.1.78",
+      "opencv": "4.8.1",
+      "numpy": "1.24.1",
+      "opencv_threads": 1,
+      "opencv_opencl": false,
+      "opencv_build_sha256": "ccb4646e7752f1cc3e8268d0d6f86b8a2f5375fab54e23a3bae1bb5fec333110"
+    },
+    "normalized_mean_abs_change": {
+      "minimum": 0.3100615441799164,
+      "mean": 0.34992223729689914,
+      "maximum": 0.38383206725120544
+    },
+    "radiographs_uploaded": false
+  },
+  "no_target_inference_or_selection": true,
+  "holdout_evaluated": false,
+  "technical_weights_discarded": true
+}

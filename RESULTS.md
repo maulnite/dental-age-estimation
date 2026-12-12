@@ -1,5 +1,28 @@
 # Experiment results
 
+## Stage 08G.1 matched tail continuation — completed, both arms fall back
+
+Two matched five-epoch fold-0 arms, seed 20260903, from the identical verified
+08E base. These are **345-image fold-0 scores**, separate from full OOF below.
+
+| Model | MAE | 45+ macro MAE | Final decision |
+| :-- | --: | --: | :-- |
+| Unchanged base | 2.5247 | 6.3074 | Reference |
+| Best-safe LDS-only candidate (epoch 3) | 2.6261 | 6.3455 | Reject; return base |
+| Best-safe mild-tail candidate (epoch 4) | 2.6421 | 6.6285 | Reject; return base |
+
+Neither arm has a safe epoch meeting the ≥0.10-year tail improvement threshold.
+Mild-tail epoch 3 improves tail error but violates the overall-MAE guard.
+Both final model tensors/predictions equal the base; all six guarded paired
+differences and conditional intervals are zero as a consequence of fallback.
+This does not establish equivalence of the trained candidates. All 252 tests
+and the A100 preflight passed; ten independent epoch reconstructions and
+**59 restored payloads / six finished cloud runs** verify. Runtime: 28 minutes.
+Private fold-correct CAM panels were generated; no radiographs uploaded,
+holdout evaluated, additional seed or full specialist CV launched.
+
+**[Full report](docs/results/2026-12-12-tail-screen.md) · [Frozen protocol](docs/tail-screen-protocol.md) · [W&B zq4odem6](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/zq4odem6)**
+
 ## Stage 08F cross-fitted global/dual fusion — completed
 
 Four methods use saved 08E predictions, with 20 rule fits over the five

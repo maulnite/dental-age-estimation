@@ -115,8 +115,11 @@ conditional interval crossing zero. Piecewise has the lowest point estimate
 the reference. The [08G/08G.1 audit](results/2026-12-12-tail-legacy-audit.md)
 now verifies collapse, all 25 guard decisions, and identical final/base tensors
 in all five folds. Its collapse cause remains unestablished. The bounded
-[matched continuation screen](tail-screen-protocol.md) uses two five-epoch
-fold-0 arms; full five-fold promotion remains separate.
+[matched continuation screen](results/2026-12-12-tail-screen.md) also completed:
+two five-epoch fold-0 arms, neither with a safe + tail-qualified epoch.
+Both return the unchanged base (fold-0 MAE 2.5247, 45+ macro MAE 6.3074).
+All ten epoch decisions, 59 payloads and six cloud runs verify; private CAM
+panels are fold-correct. No full five-fold specialist promotion was launched.
 Multi-seed work remains deferred; these are not exact
 historical-score replays or fully nested estimates.
 
@@ -141,9 +144,10 @@ historical-score replays or fully nested estimates.
    its extra gain over fixed mixing is small and uncertain.
    08E is complete under its matched single/dual five-fold protocol, including
    fixed fusion and the historical fixed gate. 08F cross-fitted fusion is
-   complete, with small uncertain gains versus fixed global+dual. No later
-   specialist phase starts automatically.
-6. Port remaining mechanism ablations and 08G.1 only after baseline artifacts
-   are verified. Do not run all historical training by default.
+   complete, with small uncertain gains versus fixed global+dual. The 08G/08G.1
+   audit and bounded 08G.1 matched continuation are complete; both continuations
+   fall back to base. These settings are not promoted to full specialist CV.
+6. Remaining mechanism ablations require separate questions and matched
+   controls. Do not run all historical training by default.
 
 See `experiment-ledger.md` for what actually ran on this server.

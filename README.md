@@ -24,19 +24,19 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Current work, 2026-12-12:** [08G/08G.1 historical audit](docs/results/2026-12-12-tail-legacy-audit.md)
-completed: fold 4 really collapsed, and all five final 08G.1 checkpoints
-equal their fallback bases. None of 25 specialist epochs was both safe and
-met the historical tail-gain threshold. The cause of collapse remains unknown.
-A bounded [matched tail continuation](docs/tail-screen-protocol.md) is now
-**running in the background**: two arms × five epochs, seed 20260903, one held
-development fold. All 252 tests and the A100 preflight pass; the first epoch
-has real optimizer updates, finite nonconstant predictions and a COMMITTED
-resumable cloud checkpoint. Private fold-correct Grad-CAM and explicit
-acceptance/fallback follow each arm. [Launch and health check](docs/results/2026-12-12-tail-screen-launch.md);
-final results pending.
+**Latest result, 2026-12-12:** [matched guarded tail continuation](docs/results/2026-12-12-tail-screen.md)
+completed in **28 minutes**. Both five-epoch fold-0 arms finish, but neither
+has a safe candidate meeting the ≥0.10-year 45+ improvement threshold.
+**Both final models fall back to the unchanged base**: fold-0 MAE **2.5247**,
+45+ macro MAE **6.3074**. No collapse occurred; the one tail-improving
+mild-tail epoch exceeded the overall-MAE safety limit. All 252 pre-launch
+tests and the A100 preflight passed; **59 restored payloads / six finished
+cloud runs** verify. Fold-correct CAM panels stay private. No full specialist
+CV was launched; the earlier fixed global+dual OOF reference remains 2.6805.
+See the [frozen protocol](docs/tail-screen-protocol.md) and
+[W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/zq4odem6).
 
-**Latest completed comparison, 2026-12-11:** stage **08F cross-fitted global/dual
+**Preceding result, 2026-12-11:** stage **08F cross-fitted global/dual
 fusion** finds small, uncertain gains over fixed 50/50. Logistic MAE is
 **2.6788** versus fixed **2.6805**; the primary difference **−0.0017 years**,
 conditional grouped CI **[−0.0072,+0.0021]**, crosses zero. Piecewise routing

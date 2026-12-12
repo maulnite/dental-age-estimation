@@ -63,7 +63,13 @@ base:
   run_id: bb346444
   artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-representation-dualview_320-f0-bb346444:v0
   checksums_sha256: e0a5e3f01c285ae5cb0133ad0dcff832d6e410414c5a9dccaaa1ca46ee51670e
-preflight: null
+preflight:
+  path: configs/tail-screen-preflight.json
+  sha256: acd09f192d2217c3e14141f4af6bd7c1dacc6e548302d0e811f6d31715802ce3
+  directory: runs/tail-screen-preflight-v1
+  run_id: xo8gee14
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/tail-screen-preflight-v1:v0
+  checksums_sha256: 14780a04b7db39a29564b27b428325027f43edfd368a4273c601e7c05e55478d
 parent_representation_sha256: 7b61900fd5326cc60c656067379ea34b1d8bc2dee585f7e20f6d1bec9fa45115
 parent_verification_sha256: 4593af3111c433127d14101e41db346ce9f8ebf112da305fe6af99c943da4a10
 fusion_verification_sha256: 62cc3a4ababed7660383452c1ecf4f7b725f68003e0eab763a75916e84bc69a8

@@ -1,0 +1,46 @@
+name: iium-lr-repair-v1
+output: runs/iium-lr-repair-v1
+seed: 20260903
+direction: iium_to_fkg
+new_training_jobs: 1
+backbone_lr: 3.0e-06
+control_backbone_lr: 3.0e-05
+head_lr: 0.0002
+changed_factors:
+- training.backbone_learning_rate
+epochs: 20
+patience: 5
+selection: source_validation_mae
+batch_size: 16
+cpu_threads: 4
+num_workers: 2
+gpu_memory_fraction: 0.2
+minimum_free_gpu_mib: 12288
+preflight_batches:
+- 2
+- 16
+source_recovery_minimum_prediction_std: 1.0
+source_recovery_minimum_gain_vs_median: 0.5
+holdout_evaluated: false
+additional_training_seeds: false
+automatic_full_cv: false
+target_used_for_selection: false
+parent_config: configs/cross-site-screen.yaml
+parent_verification: docs/results/cross-site-verification.json
+audit_verification: docs/results/cross-site-collapse-audit-verification.json
+control:
+  directory: runs/stage03-cross-site-dualview-v1/jobs/iium_to_fkg
+  run_id: gjk9bhnb
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-gjk9bhnb:v0
+  checksums_sha256: a1f6adf610673f5a48a907dbdaa05233b3565b5a04b832a45236991233deb16a
+parent_config_sha256: 52dc8814a330828957907f8f725d4fc6773bee24be0bbadc41706431205d28f9
+parent_verification_sha256: 20a69e430584cbdfc9eccb07fbc7d32a9ae500e106f3e4bdea13077d27a35b0b
+audit_verification_sha256: ea5dac058b304b2c213ad94b877a8ef65a3f06824315749ba8078898a37d5972
+source_sha256:
+  src/dental_age/iium_lr_repair.py: 1331c6383202bcceac741453c4a106882c7096344931983ed579cfe78ab8dcf4
+  scripts/iium_lr_repair.py: d4b8490916925408808c07ab7e1cdb863a89445be2f9aae26201d422d5a251e0
+  scripts/verify_iium_lr_repair.py: 7f7b0e3863bd0335723a0cdbdae492c11c87c554ad66ed5a75e5c5656c31dd87
+  tests/test_iium_lr_repair.py: efbc9a61704fba3e7e723ba9570240e5f00161a848bac34d11d4b20af57cb5d6
+preflight:
+  path: configs/iium-lr-repair-preflight.json
+  sha256: null

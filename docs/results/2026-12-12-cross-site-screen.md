@@ -44,8 +44,8 @@ very different true ages: source predictions span only **22.5118–22.5255**,
 target predictions **22.5084–22.5187**. Its source R² is **−0.2384**, and
 the final epoch's source prediction SD is exactly zero in the saved AMP
 inference outputs. This near-constant behavior appears on source validation
-from epoch 1; it precedes target scoring. IIUM has 404 real optimizer updates
-and four AMP skips. The underlying cause remains **unestablished**; no FP32
+from epoch 1; it precedes target scoring. IIUM has 406 real optimizer updates
+and two AMP skips. The underlying cause remains **unestablished**; no FP32
 or feature-level collapse audit was performed in this status check.
 
 The FKG model has source MAE **2.2762**, versus its source-median baseline
@@ -121,3 +121,12 @@ The original notebook, prior 08E/08F results and frozen configs remain unchanged
 The next useful step is a technical audit of the saved IIUM model in FP32 and
 its features before interpreting domain-adaptation experiments. No retraining,
 rescue settings, additional seed or later suite was launched by this check.
+
+**Counter erratum, 2026-12-12:** the saved IIUM history has 66 updates/two
+skips at epoch 1 and 68/zero at each of epochs 2–6: **406 updates/two skips**.
+The initial prose incorrectly assigned 404/four to IIUM. FKG totals are
+396/four, leaving the original verified combined 802/six unchanged. This
+corrects the report only; original run artifacts and verification are intact.
+The subsequent [saved-checkpoint audit](../cross-site-collapse-audit-protocol.md)
+was authorized separately; the paragraphs above describe the screen's status
+at completion.

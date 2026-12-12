@@ -1,0 +1,47 @@
+name: cross-site-collapse-audit-v1
+scope: cross-site-saved-checkpoint-technical-audit
+output: runs/cross-site-collapse-audit-v1
+seed: 20260903
+cpu_threads: 4
+gpu_memory_fraction: 0.2
+minimum_free_gpu_mib: 12288
+trace_rows: 12
+trace_batch_size: 2
+gradient_rows: 2
+replay_rows: 270
+replay_batch_size: 16
+max_optimizer_updates: 0
+holdout_evaluated: false
+additional_training_seeds: false
+models:
+- initial_iium
+- iium_best
+- iium_last
+- fkg_best
+parent_config: configs/cross-site-screen.yaml
+parent_verification: docs/results/cross-site-verification.json
+parents:
+  iium_to_fkg:
+    directory: runs/stage03-cross-site-dualview-v1/jobs/iium_to_fkg
+    run_id: gjk9bhnb
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-gjk9bhnb:v0
+    checksums_sha256: a1f6adf610673f5a48a907dbdaa05233b3565b5a04b832a45236991233deb16a
+  fkg_to_iium:
+    directory: runs/stage03-cross-site-dualview-v1/jobs/fkg_to_iium
+    run_id: ya11ff8z
+    artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-fkg_to_iium-ya11ff8z:v0
+    checksums_sha256: 2725f45fbec93cd0881a666b32283107af3fcaa2eb535cdd11d9d6fa8ec117e7
+tracking:
+  entity: orieabyanm-brawijaya-university
+  project: orie-dental-age-estimation
+  base_url: https://api.wandb.ai
+  mode: online
+  group: cross-site-collapse-audit-v1
+parent_config_sha256: 52dc8814a330828957907f8f725d4fc6773bee24be0bbadc41706431205d28f9
+parent_verification_sha256: 20a69e430584cbdfc9eccb07fbc7d32a9ae500e106f3e4bdea13077d27a35b0b
+source_sha256:
+  scripts/audit_cross_site_collapse.py: 943f5b794770888b3fa930804393f918ce7713a83c65a31b64e59801b32a9715
+  scripts/verify_cross_site_audit.py: 00ad9ec961d111114d5d26327c55168da686343fdbf3c2fae1308c57a0d4850b
+  src/dental_age/cross_site_audit.py: 1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b
+  scripts/audit_dinov3_collapse.py: cab31d9e23f98fb4aef1fda3ebf91a75a84e8b822099113c1293e24cd66624f6
+  tests/test_cross_site_audit.py: 42eda152f882d7bed4753aba0e3b34650c69ded5819e6bc2c75d4fc054fd0d70

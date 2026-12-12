@@ -150,4 +150,14 @@ historical-score replays or fully nested estimates.
 6. Remaining mechanism ablations require separate questions and matched
    controls. Do not run all historical training by default.
 
+**Next bounded family, 2026-12-12:** the
+[source-only cross-site screen](cross-site-screen-protocol.md) asks whether
+the selected dual-view architecture transfers between FKG UB and IIUM.
+Two new source-only jobs start from original external pretrained weights,
+not mixed-site fine-tuned weights. Source fold-0 MAE alone selects each
+checkpoint; the opposite institution's fold-0 rows are scored afterwards.
+The source-training median and common-bin reports expose age-prior/support
+differences. This is a new, separately controlled Notebook-03-inspired family;
+not the old six-view suite or a pristine external test. One seed only.
+
 See `experiment-ledger.md` for what actually ran on this server.

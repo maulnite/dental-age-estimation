@@ -36,6 +36,13 @@ CV was launched; the earlier fixed global+dual OOF reference remains 2.6805.
 See the [frozen protocol](docs/tail-screen-protocol.md) and
 [W&B summary](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/zq4odem6).
 
+**Next family:** [bidirectional source-only cross-site screening](docs/cross-site-screen-protocol.md).
+Two bounded dual-view jobs test FKG UB → IIUM and IIUM → FKG UB, with
+source-only normalization/selection and target evaluation afterwards.
+Original external pretrained weights are used, with seed 20260903;
+previous mixed-site fine-tuned checkpoints are recipe references only.
+Implementation/testing and GPU preflight precede background launch.
+
 **Preceding result, 2026-12-11:** stage **08F cross-fitted global/dual
 fusion** finds small, uncertain gains over fixed 50/50. Logistic MAE is
 **2.6788** versus fixed **2.6805**; the primary difference **−0.0017 years**,

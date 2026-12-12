@@ -1,5 +1,24 @@
 # Experiment results
 
+## Stage 04 photometric style screen — running, final comparison pending
+
+One new source-only IIUM → FKG job changes only training brightness/contrast/
+gamma. Recovered run vvse0sii is the saved matched control: source MAE 3.1835,
+target MAE 5.2965, target macro MAE **6.3763**. Backbone LR 3e-6/head 2e-4,
+original pretrained restart, source-only age statistics, seed 20260903,
+dual-view geometry, split and source-MAE checkpoint selection remain fixed.
+The single primary exploratory contrast is target macro MAE, style minus
+control; target overall MAE and two source metrics are secondary.
+
+All **311 tests** pass; the independent model verifier was rehearsed on
+all 20 saved control epochs. A100 batches 2/16 pass, and all **four numeric
+preflight payloads** were cloud-restored and rehashed. The detached job
+backs up improved checkpoints and automatically restores/reconstructs its
+final model and comparison. Budget: 20 epochs/patience 5, one seed/job.
+Previously evaluated development target; historical holdout excluded.
+
+**[Launch record](docs/results/2026-12-12-style-screen-launch.md) · [Protocol](docs/style-screen-protocol.md) · [A100 proof](configs/style-screen-preflight.json) · [Live W&B 8hxdeato](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/8hxdeato)**
+
 ## IIUM source-only LR intervention — completed, recovery criteria pass
 
 Only backbone LR changes **3e-5 → 3e-6**, with the failed control preserved.

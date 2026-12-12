@@ -24,7 +24,16 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest result, 2026-12-12:** the [IIUM source-only LR intervention](docs/results/2026-12-12-iium-lr-repair.md)
+**Running, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen-launch.md)
+trains one IIUM → FKG arm against the recovered low-LR control. Only training
+brightness/contrast/gamma changes; geometry, source-only selection, seed
+20260903 and all other scientific controls stay fixed. All **311 tests** and
+the restored A100 batch-2/16 preflight pass. Training runs in a detached
+background session with checkpoint backup and automatic final verification.
+Primary exploratory comparison: FKG target macro MAE against control **6.3763**;
+final results are pending. [Live W&B 8hxdeato](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/8hxdeato).
+
+**Latest completed result, 2026-12-12:** the [IIUM source-only LR intervention](docs/results/2026-12-12-iium-lr-repair.md)
 meets both registered recovery criteria. Lowering backbone LR **3e-5 → 3e-6**
 with matched controls gives source-validation MAE **3.1835** versus **10.2570**;
 prediction SD is **12.4755 years**, with substantial spread at every epoch.

@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-12-12T12:23:20.348641+00:00",
+  "launch": {
+    "launched_at": "2026-12-12T12:22:00.921935+00:00",
+    "pid": 55889,
+    "start_ticks": "622453317",
+    "git": {
+      "commit": "2f9baa4a72e375ccc0b4e9d8b66a68e111850c2f",
+      "dirty": false,
+      "remote": "https://github.com/maulnite/dental-age-estimation.git"
+    },
+    "spec": "configs/cross-site-screen.yaml",
+    "output": "runs/stage03-cross-site-dualview-v1",
+    "log": "artifacts/cross-site-controller.log",
+    "new_training_jobs": 2
+  },
+  "controller_parent_pid": 1,
+  "controller_session_id": 55889,
+  "first_run_id": "ya11ff8z",
+  "wandb_url": "https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/ya11ff8z",
+  "first_source_validation_epoch": {
+    "epoch": 1.0,
+    "train_loss": 0.1924263416946708,
+    "mae": 7.146126042683919,
+    "rmse": 10.574336537978152,
+    "r2": 0.3955453574425834,
+    "bias": -1.5479469655354818,
+    "macro_mae": 10.090935163709853,
+    "prediction_std": 6.638647675061806,
+    "n": 75.0,
+    "within_1y": 0.1066666666666666,
+    "within_2y": 0.1733333333333333,
+    "within_5y": 0.6666666666666666,
+    "tail_45plus_macro_mae": 25.75820121765137,
+    "historical_tail_30plus_macro_mae": 17.711921458774142,
+    "selection_score": 7.146126042683919,
+    "optimizer_updates": 18.0,
+    "amp_skips": 2.0,
+    "backbone_lr": 2.98214809386295e-05,
+    "head_lr": 0.0001987749898892,
+    "seconds": 24.520916333422065
+  },
+  "first_checkpoint": "orieabyanm-brawijaya-university/orie-dental-age-estimation/cross-site-checkpoint-ya11ff8z:v0",
+  "first_checkpoint_state": "COMMITTED",
+  "first_checkpoint_remote_digest": "tFAeSI4l8PjrXqQdQhDa0g==",
+  "first_checkpoint_matches_current_local_best": true,
+  "first_checkpoint_sha256": "be4e9c8b49592a2a2a0d9116be1770201cf6e2a81561a9820f0ee3f0cee42411",
+  "local_best_may_have_advanced": false,
+  "target_predictions_present_at_witness": false,
+  "holdout_evaluated": false,
+  "additional_training_seeds": false,
+  "training_seed": 20260903
+}

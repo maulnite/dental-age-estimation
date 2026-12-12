@@ -159,5 +159,8 @@ checkpoint; the opposite institution's fold-0 rows are scored afterwards.
 The source-training median and common-bin reports expose age-prior/support
 differences. This is a new, separately controlled Notebook-03-inspired family;
 not the old six-view suite or a pristine external test. One seed only.
+All 277 tests and the A100 preflight passed; the two-direction queue is
+[running detached](results/2026-12-12-cross-site-launch.md), with the first
+source-only epoch/checkpoint verified. Target results remain pending.
 
 See `experiment-ledger.md` for what actually ran on this server.

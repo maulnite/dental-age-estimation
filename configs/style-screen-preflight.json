@@ -1,0 +1,137 @@
+{
+  "all_passed": true,
+  "created_at": "2026-12-12T18:01:16.069762+00:00",
+  "git": {
+    "commit": "72bff6ace68887d1970b880348474b8a4204f02a",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/style_augmentation.py": "0fdb7adbe22dd5952adb4cc46a684d2183664cb74c83e34e234bc29489e262c4",
+    "src/dental_age/style_validation.py": "c07fed914364c8d8c1b8e176dd9515f939336c16f22bd6bca27526b5b46dc603",
+    "src/dental_age/style_screen.py": "b8e7cb5e536b89bdb33e48a69635670f8098fd47abadb1488e4eedcad1af0e45",
+    "src/dental_age/style_training.py": "aed1120b4b8dc12d29da2566752c21ac452a7a3718a1b24b47c336b01649796f",
+    "scripts/style_screen.py": "6b414a9921ff80d56a41f85937c017407ffbef9f87211ba162a9de54e12208ea",
+    "scripts/verify_style_screen.py": "0c2caa11fa0cac57d5f038311899ae4850fdc8975e23393e322a22b51a2a2971",
+    "tests/test_style_screen.py": "c862123cdbba644944f69676b66ebaac9da164d77252fcf7ef60d96b189dbe36",
+    "src/dental_age/cross_site_audit.py": "1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "seed": 20260903,
+  "initialization_backbone_sha256": "9fa205243f9d6d46437605008000aace63d6387df308ed620609417bbd6100fa",
+  "source_training_standardization": {
+    "mean": 29.41024208566108,
+    "std": 14.02973235226183
+  },
+  "scientific_changes": {
+    "image.augmentation": {
+      "control": "baseline",
+      "candidate": "photometric_style_v1"
+    },
+    "image.style.brightness": {
+      "control": null,
+      "candidate": [
+        0.75,
+        1.25
+      ]
+    },
+    "image.style.contrast": {
+      "control": null,
+      "candidate": [
+        0.7,
+        1.3
+      ]
+    },
+    "image.style.gamma": {
+      "control": null,
+      "candidate": [
+        0.75,
+        1.3
+      ]
+    },
+    "image.style.gamma_probability": {
+      "control": null,
+      "candidate": 0.6
+    },
+    "image.style.order": {
+      "control": null,
+      "candidate": "random_brightness_contrast_then_gamma"
+    },
+    "image.style.placement": {
+      "control": null,
+      "candidate": "after_baseline_affine_autocontrast_before_tensor_normalization"
+    },
+    "image.style.rng": {
+      "control": null,
+      "candidate": "sha256_seed_epoch_sample_id_local_python_rng_v1"
+    },
+    "image.style.synchronized_views": {
+      "control": null,
+      "candidate": true
+    }
+  },
+  "checks": [
+    {
+      "batch_size": 2,
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 1551025152
+    },
+    {
+      "batch_size": 16,
+      "successful_updates": 2,
+      "amp_skips": 1,
+      "both_parameter_groups_changed": true,
+      "zero_head_predicts_source_mean": true,
+      "serialized_replay_bitwise_equal": true,
+      "peak_allocated_bytes": 8675583488
+    }
+  ],
+  "augmentation_audit": {
+    "all_passed": true,
+    "seed": 20260903,
+    "training_only_rows": 12,
+    "rows_per_age_bin": 2,
+    "evaluation_tensors_and_rng_bitwise_equal": true,
+    "identity_style_tensors_bitwise_equal": true,
+    "baseline_affine_autocontrast_rng_unchanged": true,
+    "all_augmented_rows_changed_and_finite": true,
+    "epoch_specific_parameters_verified": true,
+    "shape_per_image": [
+      2,
+      3,
+      320,
+      640
+    ],
+    "normalized_mean_abs_change": {
+      "minimum": 0.07792779803276062,
+      "mean": 0.29607221608360607,
+      "maximum": 0.5620824098587036
+    },
+    "radiographs_uploaded": false
+  },
+  "no_target_inference_or_selection": true,
+  "holdout_evaluated": false,
+  "technical_weights_discarded": true
+}

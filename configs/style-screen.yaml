@@ -64,4 +64,8 @@ source_sha256:
   src/dental_age/cross_site_audit.py: 1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b
 preflight:
   path: configs/style-screen-preflight.json
-  sha256: null
+  sha256: fd935e752e2fc6592b87d50cd432feadba6be920b6a3bf8165ae51ccc0be2630
+  directory: runs/style-screen-preflight-v1
+  run_id: 0wkhnc18
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/style-screen-preflight-v1:v0
+  checksums_sha256: 623de5bae5a2f94bb682bdb08429989dcaba3c9a89d1b7272a82c615b45bc390

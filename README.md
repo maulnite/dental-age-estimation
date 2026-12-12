@@ -24,7 +24,15 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Latest completed result, 2026-12-11:** stage **08F cross-fitted global/dual
+**Current work, 2026-12-12:** [08G/08G.1 historical audit](docs/results/2026-12-12-tail-legacy-audit.md)
+completed: fold 4 really collapsed, and all five final 08G.1 checkpoints
+equal their fallback bases. None of 25 specialist epochs was both safe and
+met the historical tail-gain threshold. The cause of collapse remains unknown.
+A bounded [matched tail continuation](docs/tail-screen-protocol.md) is being
+prepared: two arms × five epochs, one seed, one held development fold;
+private fold-correct Grad-CAM and explicit acceptance/fallback.
+
+**Latest completed comparison, 2026-12-11:** stage **08F cross-fitted global/dual
 fusion** finds small, uncertain gains over fixed 50/50. Logistic MAE is
 **2.6788** versus fixed **2.6805**; the primary difference **−0.0017 years**,
 conditional grouped CI **[−0.0072,+0.0021]**, crosses zero. Piecewise routing

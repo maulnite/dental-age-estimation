@@ -112,8 +112,11 @@ also completed: logistic MAE **2.6788** versus fixed **2.6805**, primary
 conditional interval crossing zero. Piecewise has the lowest point estimate
 **2.6703**, but its interval versus fixed also crosses zero. All 20 rules,
 50 payloads and five finished cloud runs verify; the fixed blend remains
-the reference. Audit the 08G/08G.1 tail-specialization branch next, before
-freezing any new image training.
+the reference. The [08G/08G.1 audit](results/2026-12-12-tail-legacy-audit.md)
+now verifies collapse, all 25 guard decisions, and identical final/base tensors
+in all five folds. Its collapse cause remains unestablished. The bounded
+[matched continuation screen](tail-screen-protocol.md) uses two five-epoch
+fold-0 arms; full five-fold promotion remains separate.
 Multi-seed work remains deferred; these are not exact
 historical-score replays or fully nested estimates.
 

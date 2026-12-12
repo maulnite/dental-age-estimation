@@ -1,0 +1,67 @@
+name: stage04-style-v1
+output: runs/stage04-style-v1
+seed: 20260903
+direction: iium_to_fkg
+new_training_jobs: 1
+backbone_lr: 3.0e-06
+head_lr: 0.0002
+changed_factors:
+- training_photometric_augmentation
+style:
+  brightness:
+  - 0.75
+  - 1.25
+  contrast:
+  - 0.7
+  - 1.3
+  gamma:
+  - 0.75
+  - 1.3
+  gamma_probability: 0.6
+  order: random_brightness_contrast_then_gamma
+  placement: after_baseline_affine_autocontrast_before_tensor_normalization
+  rng: sha256_seed_epoch_sample_id_local_python_rng_v1
+  synchronized_views: true
+epochs: 20
+patience: 5
+selection: source_validation_mae
+batch_size: 16
+cpu_threads: 4
+num_workers: 2
+gpu_memory_fraction: 0.2
+minimum_free_gpu_mib: 12288
+preflight_batches:
+- 2
+- 16
+primary_population: target
+primary_metric: macro_mae
+source_recovery_minimum_prediction_std: 1.0
+source_recovery_minimum_gain_vs_median: 0.5
+holdout_evaluated: false
+additional_training_seeds: false
+automatic_full_cv: false
+target_used_for_selection: false
+target_used_for_training: false
+parent_config: configs/iium-lr-repair.yaml
+parent_verification: docs/results/iium-lr-repair-verification.json
+historical_reference: notebooks/archive/04-domain-robust-age-regression.ipynb
+control:
+  directory: runs/iium-lr-repair-v1/model
+  run_id: vvse0sii
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-vvse0sii:v0
+  checksums_sha256: 281daf0b35bf3e175c80450da5e0351ede46e529401dd37ba571fa6fb362b77f
+parent_config_sha256: d4d59004deb68d30608e4d5392e11bb7693be36f9d860f874963c710932a337e
+parent_verification_sha256: 7acd0255076fc624858210ba69c531d3b453d008b8ce00984864aa2d0406ddc8
+historical_reference_sha256: 0f2b8906f7d4d9e377b0da560cd19e957f0808ca4e88fe054ba215cb6b1c2f19
+source_sha256:
+  src/dental_age/style_augmentation.py: 0fdb7adbe22dd5952adb4cc46a684d2183664cb74c83e34e234bc29489e262c4
+  src/dental_age/style_validation.py: c07fed914364c8d8c1b8e176dd9515f939336c16f22bd6bca27526b5b46dc603
+  src/dental_age/style_screen.py: b8e7cb5e536b89bdb33e48a69635670f8098fd47abadb1488e4eedcad1af0e45
+  src/dental_age/style_training.py: aed1120b4b8dc12d29da2566752c21ac452a7a3718a1b24b47c336b01649796f
+  scripts/style_screen.py: 6b414a9921ff80d56a41f85937c017407ffbef9f87211ba162a9de54e12208ea
+  scripts/verify_style_screen.py: 0c2caa11fa0cac57d5f038311899ae4850fdc8975e23393e322a22b51a2a2971
+  tests/test_style_screen.py: c862123cdbba644944f69676b66ebaac9da164d77252fcf7ef60d96b189dbe36
+  src/dental_age/cross_site_audit.py: 1bcb984dc3fdc1570291589bd254a30a609b1d3248c384d003fd6e744540950b
+preflight:
+  path: configs/style-screen-preflight.json
+  sha256: null

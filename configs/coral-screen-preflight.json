@@ -1,0 +1,219 @@
+{
+  "all_passed": true,
+  "created_at": "2026-12-13T05:57:59.699473+00:00",
+  "git": {
+    "commit": "bd065a2f4049fef65b215d1a410cf7486105ea17",
+    "dirty": false,
+    "remote": "https://github.com/maulnite/dental-age-estimation.git"
+  },
+  "environment": {
+    "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+    "executable": "/home/nafisnaufal1426/orie/dental-age-estimation/.venv/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.24.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.2.1",
+      "Pillow": "9.4.0",
+      "PyYAML": "6.0.3",
+      "torch": "1.13.1+cu116",
+      "torchvision": "0.14.1+cu116",
+      "timm": "1.0.30",
+      "wandb": "0.23.1",
+      "huggingface-hub": "0.36.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "source_sha256": {
+    "src/dental_age/coral.py": "21f63ce8baa0830398978428371dbc746ae9705c71ad8b273720f1f1344d39a9",
+    "src/dental_age/coral_training.py": "3b002e729f08270853458cc0f17dadc50ead5c6007bd9e4dfd246e736cdebf60",
+    "src/dental_age/coral_screen.py": "79855d7ead36b67432acb5f2c7dc3c00c25c77e746881582e7474ebc26f877e6",
+    "src/dental_age/coral_validation.py": "e819e85b7d507f44c3f086733953e83ae435950b4b18f74d0499ef47c8b8c043",
+    "scripts/coral_screen.py": "dd7415cac1e1e671ccf344ceffedd50bf54151e57d0bc92c78b3f6e7798b23d2",
+    "scripts/verify_coral_screen.py": "643bd84feee8f81dfbd195148a7410a85f3b267e5cb6a5e3577a93a4b414d4f1",
+    "tests/test_coral_screen.py": "8546435e22d7481d431b38dcf1d72682665302f972f222dfe9928e5a95d125bb",
+    "docs/coral-screen-protocol.md": "62aa635b301601201969064e3ad383c2fe1b0c1260909cce8cd86d0387385651"
+  },
+  "manifest_sha256": "375169d0dfd5dee6589bfcdf18cd5d40aca0ea96cff35ca395bc03b7c1d65e43",
+  "seed": 20260903,
+  "initialization_backbone_sha256": "9fa205243f9d6d46437605008000aace63d6387df308ed620609417bbd6100fa",
+  "source_training_standardization": {
+    "mean": 29.41024208566108,
+    "std": 14.02973235226183
+  },
+  "scientific_changes": {
+    "uda": {
+      "control": null,
+      "candidate": {
+        "method": "coral",
+        "weight": 0.1,
+        "feature_views": [
+          "global",
+          "local"
+        ],
+        "feature_dimension": 768,
+        "covariance": "unbiased_n_minus_1_fp32",
+        "view_reduction": "mean",
+        "normalization": "squared_frobenius_divided_by_4d_squared",
+        "target_batch_size": 8,
+        "target_workers": 0,
+        "target_folds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "target_site": "fkg_ub",
+        "target_labels": false,
+        "target_style": true,
+        "target_batchnorm_updates": false,
+        "loader_seed_offset": 40000,
+        "cpu_seed_offset": 50000,
+        "cuda_seed_offset": 60000,
+        "source_rng_isolated": true,
+        "target_head_forward": false,
+        "age_loss": "raw_huber_delta5_divided_by_source_std_squared",
+        "coral_loss_scaling": "raw_feature_covariance_no_age_std_rescaling"
+      }
+    }
+  },
+  "checks": [
+    {
+      "batch_size": 2,
+      "target_batch_size": 8,
+      "zero_weight_bitwise_parity": true,
+      "nonzero_coral_updates_backbone": true,
+      "serialized_replay_bitwise_equal": true,
+      "source_mean_initialization": true,
+      "no_batchnorm_or_backbone_buffers": true,
+      "baseline": {
+        "successful_updates": 2,
+        "amp_skips": 1,
+        "snapshot_sha256": "964eb23444aa1fe729cdaa3661783110c36f308ba8bde7db8a4f6e4bf79f52d4",
+        "peak_allocated_bytes": 1435104256,
+        "backbone_changed": true,
+        "loss_components": [],
+        "alignment_backbone_gradient_norm": null
+      },
+      "zero_weight": {
+        "successful_updates": 2,
+        "amp_skips": 1,
+        "snapshot_sha256": "964eb23444aa1fe729cdaa3661783110c36f308ba8bde7db8a4f6e4bf79f52d4",
+        "peak_allocated_bytes": 1733304832,
+        "backbone_changed": true,
+        "loss_components": [],
+        "alignment_backbone_gradient_norm": null
+      },
+      "coral": {
+        "successful_updates": 2,
+        "amp_skips": 1,
+        "snapshot_sha256": "d6651ec45c3a270a012fc69e8edfc648a889e5b4032f18d1069659040fd82fb8",
+        "peak_allocated_bytes": 5502819840,
+        "backbone_changed": true,
+        "loss_components": [
+          {
+            "age_loss": 0.04402229189872742,
+            "coral_loss": 0.0012367762392386794,
+            "weighted_coral_to_age_ratio": 0.0028094318695366383
+          },
+          {
+            "age_loss": 0.04402229189872742,
+            "coral_loss": 0.00114946358371526,
+            "weighted_coral_to_age_ratio": 0.0026110943872481585
+          },
+          {
+            "age_loss": 0.00013062625657767057,
+            "coral_loss": 0.0003824954619631171,
+            "weighted_coral_to_age_ratio": 0.2928166687488556
+          }
+        ],
+        "alignment_backbone_gradient_norm": 0.33215025067329407
+      }
+    },
+    {
+      "batch_size": 16,
+      "target_batch_size": 8,
+      "zero_weight_bitwise_parity": true,
+      "nonzero_coral_updates_backbone": true,
+      "serialized_replay_bitwise_equal": true,
+      "source_mean_initialization": true,
+      "no_batchnorm_or_backbone_buffers": true,
+      "baseline": {
+        "successful_updates": 2,
+        "amp_skips": 1,
+        "snapshot_sha256": "61d73e697b228d6bc61215d64e7306c64290e3e7b812cafd0b49c6efa158fb66",
+        "peak_allocated_bytes": 8566166528,
+        "backbone_changed": true,
+        "loss_components": [],
+        "alignment_backbone_gradient_norm": null
+      },
+      "zero_weight": {
+        "successful_updates": 2,
+        "amp_skips": 1,
+        "snapshot_sha256": "61d73e697b228d6bc61215d64e7306c64290e3e7b812cafd0b49c6efa158fb66",
+        "peak_allocated_bytes": 8787592192,
+        "backbone_changed": true,
+        "loss_components": [],
+        "alignment_backbone_gradient_norm": null
+      },
+      "coral": {
+        "successful_updates": 2,
+        "amp_skips": 1,
+        "snapshot_sha256": "e2ba0410e34d5cb3ba3b9813ad5556e5a8144cb7dae61ea327eeeac4d6dfbed6",
+        "peak_allocated_bytes": 12679030784,
+        "backbone_changed": true,
+        "loss_components": [
+          {
+            "age_loss": 0.35297533869743347,
+            "coral_loss": 0.0007965146796777844,
+            "weighted_coral_to_age_ratio": 0.0002256573352497071
+          },
+          {
+            "age_loss": 0.35297533869743347,
+            "coral_loss": 0.0007250721100717783,
+            "weighted_coral_to_age_ratio": 0.0002054172073258087
+          },
+          {
+            "age_loss": 0.3117621839046478,
+            "coral_loss": 0.0002988615306094289,
+            "weighted_coral_to_age_ratio": 9.586202213540673e-05
+          }
+        ],
+        "alignment_backbone_gradient_norm": 0.033593736588954926
+      }
+    }
+  ],
+  "numerical_audit": {
+    "independent_numpy_covariance_parity": true,
+    "both_feature_branches_receive_nonzero_finite_gradients": true,
+    "covariance_dtype": "float32",
+    "normalization": "1/(4*d*d)",
+    "views_reduced_by_mean": true
+  },
+  "adaptation_audit": {
+    "n": 308,
+    "groups": 307,
+    "columns": [
+      "sample_id",
+      "image_path",
+      "group_id"
+    ],
+    "membership_sha256": "a580822a718325d41ef7c0cb5bd11dee180bf02f56274feeaa4adec893703c41",
+    "folds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "site": "fkg_ub",
+    "all_development": true,
+    "target_labels_passed_to_training": false,
+    "disjoint_from_source_train_source_validation_target_evaluation": true,
+    "target_evaluation_n": 75,
+    "historical_age_stratified_split": true,
+    "holdout_evaluated": false
+  },
+  "no_target_evaluation_inference_or_selection": true,
+  "holdout_evaluated": false,
+  "technical_weights_discarded": true
+}

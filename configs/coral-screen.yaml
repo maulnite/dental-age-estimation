@@ -83,4 +83,10 @@ source_sha256:
   scripts/verify_coral_screen.py: 643bd84feee8f81dfbd195148a7410a85f3b267e5cb6a5e3577a93a4b414d4f1
   tests/test_coral_screen.py: 8546435e22d7481d431b38dcf1d72682665302f972f222dfe9928e5a95d125bb
   docs/coral-screen-protocol.md: 62aa635b301601201969064e3ad383c2fe1b0c1260909cce8cd86d0387385651
-preflight: null
+preflight:
+  run_id: cj2blnwm
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/coral-screen-preflight-v1:v0
+  directory: runs/coral-screen-preflight-v1
+  checksums_sha256: c669211926504e8ef3882da8823359f4fdb2eef9b10d95397ecb06530e3b5adb
+  path: configs/coral-screen-preflight.json
+  sha256: e6d30c0cfe29b840e376423f695687172da7572780865e7d3718708f8866387f

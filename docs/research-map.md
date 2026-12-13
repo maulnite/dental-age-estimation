@@ -225,3 +225,5 @@ primary control; rawvvse0sii is secondary. Source MAE still selects checkpoints;
 primary endpoint is post-selection target macro-MAE difference versus style.
 Technical zero-weight equivalence must pass before reusing the control.
 Preflight/scientific launch are pending; no CORAL result is claimed here.
+
+**CORAL background launch, 2026-12-13:** [launch report](results/2026-12-13-coral-screen-launch.md), [W&B vep5ww91](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vep5ww91), clean `44a8364`. All 358 tests and restored zero-weight-equivalence preflight pass. First epoch source MAE 5.9422, 62 updates/6 AMP skips; 540 target exposures cover 308 label-free adaptation images. First cloud checkpoint verified, target-evaluation predictions absent. One detached job/max 20 epochs/patience 5; final transfer comparisons pending. Source selection, no evaluation-target training, extra seed/full CV or historical holdout.

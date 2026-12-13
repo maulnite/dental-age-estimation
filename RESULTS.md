@@ -1,5 +1,16 @@
 # Experiment results
 
+## Stage 04 CORAL UDA — running, final results pending
+
+**Active, 2026-12-13:** [Stage 04 CORAL UDA](docs/results/2026-12-13-coral-screen-launch.md)
+is running as one detached IIUM → FKG job, seed 20260903. It adds covariance
+alignment to the completed style control using 308 unlabeled FKG adaptation
+images; 75 disjoint evaluation images stay outside training. Source-only MAE
+selects checkpoints. All 358 tests and restored A100 zero-weight parity preflight
+pass. First epoch: source MAE **5.9422**, 62 real updates/6 AMP
+skips; 540 target exposures cover all 308 adaptation images. The first cloud
+checkpoint is verified. **Final target comparisons are pending.** [W&B vep5ww91](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vep5ww91).
+
 ## Stage 04 intensity normalization — completed, source/target tradeoff
 
 Only per-original-image percentile 1–99% + CLAHE preprocessing changes;

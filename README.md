@@ -24,6 +24,15 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
+**Active, 2026-12-13:** [Stage 04 CORAL UDA](docs/results/2026-12-13-coral-screen-launch.md)
+is running as one detached IIUM → FKG job, seed 20260903. It adds covariance
+alignment to the completed style control using 308 unlabeled FKG adaptation
+images; 75 disjoint evaluation images stay outside training. Source-only MAE
+selects checkpoints. All 358 tests and restored A100 zero-weight parity preflight
+pass. First epoch: source MAE **5.9422**, 62 real updates/6 AMP
+skips; 540 target exposures cover all 308 adaptation images. The first cloud
+checkpoint is verified. **Final target comparisons are pending.** [W&B vep5ww91](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/vep5ww91).
+
 **Latest result, completed 2026-12-12; published 2026-12-13:**
 [Stage 04 intensity normalization](docs/results/2026-12-12-normalization-screen.md)
 improves primary FKG target macro MAE **6.3763 → 5.1722** against raw;
@@ -34,8 +43,8 @@ There is a source/target tradeoff: IIUM source MAE worsens to **3.5013**
 zero. Fifteen epochs, selected epoch 10, **36 min 08 s** end to end.
 All **336 pre-execution tests**, A100 preflight, **53 restored payloads /
 five finished runs** and independent verification pass. One-seed exploratory
-development result; all controls are retained, no automatic method promotion
-or further training. [W&B summary uok31fwh](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/uok31fwh).
+development result; all controls are retained and no method is automatically
+promoted. [W&B summary uok31fwh](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/uok31fwh).
 
 ![Source learning and target age-bin errors](docs/assets/normalization-screen.svg)
 

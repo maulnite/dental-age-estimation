@@ -214,3 +214,14 @@ and the source/target tradeoff; no automatic promotion, style combination,
 target adaptation, extra seed, full CV, CORAL/DANN or later suite is launched.
 
 See `experiment-ledger.md` for what actually ran on this server.
+
+**Next authorized branch, 2026-12-13:** the bounded
+[CORAL UDA protocol](coral-screen-protocol.md) adds label-free covariance
+alignment to the completed style recipe. One IIUM → FKG job, original
+pretrained restart, seed20260903. Supervised source1074/validation270 are
+unchanged; FKG folds1–4 provide308 unlabeled adaptation images, disjoint from
+75 fold0 evaluation images and both source partitions. Style8hxdeato is the
+primary control; rawvvse0sii is secondary. Source MAE still selects checkpoints;
+primary endpoint is post-selection target macro-MAE difference versus style.
+Technical zero-weight equivalence must pass before reusing the control.
+Preflight/scientific launch are pending; no CORAL result is claimed here.

@@ -1,0 +1,86 @@
+seed: 20260903
+direction: iium_to_fkg
+new_training_jobs: 1
+backbone_lr: 3.0e-06
+head_lr: 0.0002
+epochs: 20
+patience: 5
+selection: source_validation_mae
+batch_size: 16
+cpu_threads: 4
+num_workers: 2
+gpu_memory_fraction: 0.2
+minimum_free_gpu_mib: 12288
+preflight_batches:
+- 2
+- 16
+holdout_evaluated: false
+additional_training_seeds: false
+automatic_full_cv: false
+target_used_for_selection: false
+name: stage04-coral-v1
+output: runs/stage04-coral-v1
+changed_factors:
+- unlabeled_target_covariance_alignment
+uda:
+  method: coral
+  weight: 0.1
+  feature_views:
+  - global
+  - local
+  feature_dimension: 768
+  covariance: unbiased_n_minus_1_fp32
+  view_reduction: mean
+  normalization: squared_frobenius_divided_by_4d_squared
+  target_batch_size: 8
+  target_workers: 0
+  target_folds:
+  - 1
+  - 2
+  - 3
+  - 4
+  target_site: fkg_ub
+  target_labels: false
+  target_style: true
+  target_batchnorm_updates: false
+  loader_seed_offset: 40000
+  cpu_seed_offset: 50000
+  cuda_seed_offset: 60000
+  source_rng_isolated: true
+  target_head_forward: false
+  age_loss: raw_huber_delta5_divided_by_source_std_squared
+  coral_loss_scaling: raw_feature_covariance_no_age_std_rescaling
+primary_population: target
+primary_metric: macro_mae
+primary_reference: style
+target_adaptation_images_used_for_training: true
+target_labels_used_for_training: false
+target_evaluation_used_for_training: false
+parent_config: configs/style-screen.yaml
+parent_verification: docs/results/style-screen-verification.json
+raw_verification: docs/results/iium-lr-repair-verification.json
+historical_reference: notebooks/archive/04-domain-robust-age-regression.ipynb
+control:
+  directory: runs/stage04-style-v1/model
+  run_id: 8hxdeato
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-8hxdeato:v0
+  checksums_sha256: 851c461f5f2e05f9c73634e860a65c73988211325d3a40e3b01ec9230fc455b6
+raw_reference:
+  directory: runs/iium-lr-repair-v1/model
+  run_id: vvse0sii
+  artifact: orieabyanm-brawijaya-university/orie-dental-age-estimation/server-cross-site-iium_to_fkg-vvse0sii:v0
+  checksums_sha256: 281daf0b35bf3e175c80450da5e0351ede46e529401dd37ba571fa6fb362b77f
+parent_config_sha256: 990502362a6b32dc4646ac396aa0533a7913173482251ba0b11cd5052732e397
+parent_verification_sha256: 3095c454158e08f32d5936f173e2181ee3a400b7c5ff12bb9b37e483aec7c76e
+historical_reference_sha256: 0f2b8906f7d4d9e377b0da560cd19e957f0808ca4e88fe054ba215cb6b1c2f19
+raw_verification_sha256: 7acd0255076fc624858210ba69c531d3b453d008b8ce00984864aa2d0406ddc8
+source_sha256:
+  src/dental_age/coral.py: 21f63ce8baa0830398978428371dbc746ae9705c71ad8b273720f1f1344d39a9
+  src/dental_age/coral_training.py: 3b002e729f08270853458cc0f17dadc50ead5c6007bd9e4dfd246e736cdebf60
+  src/dental_age/coral_screen.py: 79855d7ead36b67432acb5f2c7dc3c00c25c77e746881582e7474ebc26f877e6
+  src/dental_age/coral_validation.py: e819e85b7d507f44c3f086733953e83ae435950b4b18f74d0499ef47c8b8c043
+  scripts/coral_screen.py: dd7415cac1e1e671ccf344ceffedd50bf54151e57d0bc92c78b3f6e7798b23d2
+  scripts/verify_coral_screen.py: 643bd84feee8f81dfbd195148a7410a85f3b267e5cb6a5e3577a93a4b414d4f1
+  tests/test_coral_screen.py: 8546435e22d7481d431b38dcf1d72682665302f972f222dfe9928e5a95d125bb
+  docs/coral-screen-protocol.md: 62aa635b301601201969064e3ad383c2fe1b0c1260909cce8cd86d0387385651
+preflight: null

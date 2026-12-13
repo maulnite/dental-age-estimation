@@ -1,5 +1,13 @@
 # Stage 04 intensity normalization — running
 
+**Completed update:** the [verified final report](2026-12-12-normalization-screen.md)
+records completion at **19:40:08 UTC, 2026-12-12**, selected epoch 10 after
+15 epochs. Target MAE is 4.0152 and primary target macro MAE 5.1722 versus
+raw 6.3763, conditional difference interval [−1.8007,−0.5961]. Source MAE
+worsens to 3.5013. All 53 restored payloads/five finished runs verify;
+publication rechecked 2026-12-13. The record below preserves the launch
+witness and the information available at that time.
+
 **One new scientific training job is running in the background. Final scores
 are pending.** This Notebook-04-inspired arm tests per-image percentile
 scaling + CLAHE against the verified viable raw control, keeping its training

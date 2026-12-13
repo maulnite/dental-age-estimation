@@ -1,23 +1,39 @@
 # Experiment results
 
-## Stage 04 intensity normalization — running
+## Stage 04 intensity normalization — completed, source/target tradeoff
 
-One new source-only IIUM → FKG arm changes only per-original-image percentile
-1–99% scaling + CLAHE (clip 2.0, grid 8×8, grayscale RGB). Normalization applies
-to train/source validation/target inference; raw crop coordinates, baseline
-augmentation, seed 20260903, backbone LR 3e-6/head 2e-4 and source-MAE checkpoint
-selection stay fixed. No population statistics are fitted. The raw model
-vvse0sii is the primary control (target macro MAE 6.3763); style 8hxdeato is
-a secondary reference (5.6879). No style+normalization combination is trained.
+Only per-original-image percentile 1–99% + CLAHE preprocessing changes;
+raw crop geometry, baseline augmentation, seed 20260903, low learning rates,
+split and source-only checkpoint selection stay fixed. Raw/style models are
+reused unchanged. No style+normalization combination is trained.
 
-All **336 tests** and A100 batches 2/16 pass. The 12-image IIUM training audit
-matches historical preprocessing pixels, preserves raw crops/global RNG and
-replays normalized evaluation. Four numeric preflight payloads were restored
-and rehashed before detached launch. Maximum 20 epochs/patience 5, one seed/job,
-automatic final cloud restore and independent reconstruction of eight paired
-comparisons. Final results pending; previously evaluated development target.
+| Measure | Raw control | Style reference | Normalized |
+| :-- | --: | --: | --: |
+| FKG target macro MAE | 6.3763 | 5.6879 | **5.1722** |
+| FKG target overall MAE | 5.2965 | 4.6316 | **4.0152** |
+| IIUM source MAE | 3.1835 | **3.0714** | 3.5013 |
+| IIUM source macro MAE | 3.9845 | **3.7586** | 4.5346 |
 
-**[Launch record](docs/results/2026-12-12-normalization-screen-launch.md) · [Protocol](docs/normalization-screen-protocol.md) · [A100 proof](configs/normalization-screen-preflight.json) · [Live W&B e4sudiaz](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e4sudiaz)**
+The primary normalized-minus-raw target macro-MAE difference is **−1.2041
+years**, conditional paired-group 95% interval **[−1.8007, −0.5961]**.
+Source MAE worsens by **+0.3178**, interval **[+0.0827,+0.5301]**. Against
+style, target overall MAE improves by −0.6164, interval [−1.0683,−0.1877],
+but macro-MAE difference −0.5158 has interval **[−1.0718,+0.0340]**, crossing
+zero. Seven comparisons are secondary/unadjusted. Target adult bins improve;
+both younger-bin errors worsen. Bias remains −2.2802 and 45+ macro MAE 11.8418.
+
+Source selects epoch **10**, early stopping at **15**; target scored only
+after selection. **36 min 08 s**, 1,014 real updates/six AMP skips. All **336
+pre-execution tests**, A100 preflight, 15-epoch independent reconstruction
+and **53 restored payloads / five finished cloud runs** verify. Completed
+2026-12-12, rechecked/published 2026-12-13. Conditional intervals omit seed/
+selection/adaptive-history uncertainty; one-seed previously evaluated
+development data. All three models retained; no automatic promotion or further
+training, additional seed, full CV or historical-holdout evaluation.
+
+**[Full report](docs/results/2026-12-12-normalization-screen.md) · [Protocol](docs/normalization-screen-protocol.md) · [Proof](docs/results/normalization-screen-verification.json) · [W&B uok31fwh](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/uok31fwh)**
+
+![Source learning and target age-bin errors](docs/assets/normalization-screen.svg)
 
 ## Stage 04 photometric style screen — completed
 

@@ -24,17 +24,22 @@ cross-site transfer, imbalanced age regression, pretrained backbones,
 dual-view models, ensembles, and Grad-CAM. The original files stay intact;
 Git contains their output-free reference copies.
 
-**Running, 2026-12-12:** [Stage 04 intensity normalization](docs/results/2026-12-12-normalization-screen-launch.md)
-trains one IIUM → FKG model with per-image percentile 1–99% scaling + CLAHE.
-The raw control and completed style model are reused; only preprocessing
-changes, with raw crop coordinates, baseline augmentation, seed 20260903,
-low learning rates and source-only selection preserved. All **336 tests**
-and the restored A100 batch-2/16 preflight pass. Detached training backs up
-checkpoints and automatically verifies the final comparison. Primary target
-macro MAE contrast: normalized minus raw; style comparisons are secondary.
-Final scores pending. [Live W&B e4sudiaz](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/e4sudiaz).
+**Latest result, completed 2026-12-12; published 2026-12-13:**
+[Stage 04 intensity normalization](docs/results/2026-12-12-normalization-screen.md)
+improves primary FKG target macro MAE **6.3763 → 5.1722** against raw;
+difference **−1.2041 years**, conditional group interval **[−1.8007, −0.5961]**.
+Target overall MAE is **4.0152**, versus raw **5.2965** and style **4.6316**.
+There is a source/target tradeoff: IIUM source MAE worsens to **3.5013**
+(raw 3.1835; style 3.0714), and the macro-MAE interval versus style crosses
+zero. Fifteen epochs, selected epoch 10, **36 min 08 s** end to end.
+All **336 pre-execution tests**, A100 preflight, **53 restored payloads /
+five finished runs** and independent verification pass. One-seed exploratory
+development result; all controls are retained, no automatic method promotion
+or further training. [W&B summary uok31fwh](https://wandb.ai/orieabyanm-brawijaya-university/orie-dental-age-estimation/runs/uok31fwh).
 
-**Latest completed result, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen.md)
+![Source learning and target age-bin errors](docs/assets/normalization-screen.svg)
+
+**Preceding result, 2026-12-12:** [Stage 04 photometric style augmentation](docs/results/2026-12-12-style-screen.md)
 improves the primary FKG target macro MAE **6.3763 → 5.6879**; difference
 **−0.6883 years**, conditional group interval **[−1.0880, −0.2414]**.
 Target overall MAE improves **5.2965 → 4.6316**; source MAE is **3.0714**.
